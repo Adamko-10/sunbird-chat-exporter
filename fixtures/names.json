@@ -1,0 +1,3053 @@
+{
+ "safe": [
+  {
+   "raw": "",
+   "got": "file"
+  },
+  {
+   "raw": ".",
+   "got": "file"
+  },
+  {
+   "raw": "..",
+   "got": "file"
+  },
+  {
+   "raw": "CON",
+   "got": "_CON"
+  },
+  {
+   "raw": "con.txt",
+   "got": "_con.txt"
+  },
+  {
+   "raw": "com1.zip",
+   "got": "_com1.zip"
+  },
+  {
+   "raw": "lpt9",
+   "got": "_lpt9"
+  },
+  {
+   "raw": "_",
+   "got": "file"
+  },
+  {
+   "raw": "- .",
+   "got": "file"
+  },
+  {
+   "raw": "🏮.png",
+   "got": "_.png"
+  },
+  {
+   "raw": "../../etc/passwd",
+   "got": "_.._etc_passwd"
+  },
+  {
+   "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "got": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpeg",
+   "got": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpeg"
+  },
+  {
+   "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa .jpeg",
+   "got": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpeg"
+  },
+  {
+   "raw": "x.yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "got": "x.yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  {
+   "raw": "Zażółć gęślą jaźń.pdf",
+   "got": "Zazolc gesla jazn.pdf"
+  },
+  {
+   "raw": "ıconǄNULﷺǄ\\",
+   "got": "iconDZNUL_ _ _ _DZ_"
+  },
+  {
+   "raw": "-éı™",
+   "got": "-eiTM"
+  },
+  {
+   "raw": "ﬁı.txt",
+   "got": "fii.txt"
+  },
+  {
+   "raw": "aﬁ🏮con",
+   "got": "afi_con"
+  },
+  {
+   "raw": "..é\n..ß?",
+   "got": "e_..ss_"
+  },
+  {
+   "raw": "ﬁ  漢字",
+   "got": "fi _"
+  },
+  {
+   "raw": "\nﷺ?",
+   "got": "file"
+  },
+  {
+   "raw": "éıcon漢字",
+   "got": "eicon_"
+  },
+  {
+   "raw": "ｆｕｌｌNUL ß.jpeg",
+   "got": "fullNUL ss.jpeg"
+  },
+  {
+   "raw": "①",
+   "got": "1"
+  },
+  {
+   "raw": "-éǄ",
+   "got": "-eDZ"
+  },
+  {
+   "raw": "™.jpeg",
+   "got": "TM.jpeg"
+  },
+  {
+   "raw": "Ⅷ",
+   "got": "VIII"
+  },
+  {
+   "raw": "🏮ﬁ½.jpegxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "_fi1_2.jpegxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxǄ\t:Ǆ",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxDZ_DZ"
+  },
+  {
+   "raw": " .jpegxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ",
+   "got": "jpegxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "/ấßNUL-.jpeg",
+   "got": "_assNUL-.jpeg"
+  },
+  {
+   "raw": ".",
+   "got": "file"
+  },
+  {
+   "raw": ".jpegNULcon",
+   "got": "jpegNULcon"
+  },
+  {
+   "raw": "ß漢字한漢字",
+   "got": "ss_"
+  },
+  {
+   "raw": "?한½Ǆ①",
+   "got": "_1_2DZ1"
+  },
+  {
+   "raw": "conﷺa?",
+   "got": "con_ _ _ _a_"
+  },
+  {
+   "raw": "™é.ﷺNULŁódź",
+   "got": "TMe._ _ _ _NULLodz"
+  },
+  {
+   "raw": "ấcon",
+   "got": "acon"
+  },
+  {
+   "raw": "..한™ⅧßⅧ",
+   "got": "_TMVIIIssVIII"
+  },
+  {
+   "raw": "한..-é-a",
+   "got": "_..-e-a"
+  },
+  {
+   "raw": ":\n?-ấ.",
+   "got": "_-a"
+  },
+  {
+   "raw": "½NUL  ấ  ",
+   "got": "1_2NUL a"
+  },
+  {
+   "raw": "\n.jpeg𝒳  ﬁ\\",
+   "got": "_.jpegX fi_"
+  },
+  {
+   "raw": "\\漢字한",
+   "got": "file"
+  },
+  {
+   "raw": "™_™",
+   "got": "TM_TM"
+  },
+  {
+   "raw": "-①",
+   "got": "-1"
+  },
+  {
+   "raw": "NUL🏮한/𝒳",
+   "got": "NUL_X"
+  },
+  {
+   "raw": ":_-.jpeg..",
+   "got": "_-.jpeg"
+  },
+  {
+   "raw": "\\.🏮𝒳🏮ﬁ",
+   "got": "_._X_fi"
+  },
+  {
+   "raw": "é  漢字ŁódźǄıấ",
+   "got": "e _LodzDZia"
+  },
+  {
+   "raw": "\t",
+   "got": "file"
+  },
+  {
+   "raw": "conéⅧ/ıa  ",
+   "got": "coneVIII_ia"
+  },
+  {
+   "raw": "\\.jpeg\n",
+   "got": "_.jpeg_"
+  },
+  {
+   "raw": "\t?🏮\tﷺ",
+   "got": "file"
+  },
+  {
+   "raw": "™_NUL",
+   "got": "TM_NUL"
+  },
+  {
+   "raw": "🏮:",
+   "got": "file"
+  },
+  {
+   "raw": "\n..",
+   "got": "file"
+  },
+  {
+   "raw": ":①½漢字½..Łódź",
+   "got": "_11_2_1_2..Lodz"
+  },
+  {
+   "raw": "ﷺ.ấ",
+   "got": "_ _ _ _.a"
+  },
+  {
+   "raw": "Ⅷ𝒳é",
+   "got": "VIIIXe"
+  },
+  {
+   "raw": "Ⅷ",
+   "got": "VIII"
+  },
+  {
+   "raw": "ı.",
+   "got": "i"
+  },
+  {
+   "raw": "ß..  \n",
+   "got": "ss.. _"
+  },
+  {
+   "raw": "ｆｕｌｌı",
+   "got": "fulli"
+  },
+  {
+   "raw": "é\\Ǆ\tấ-",
+   "got": "e_DZ_a-"
+  },
+  {
+   "raw": "ｆｕｌｌ.txtß",
+   "got": "full.txtss"
+  },
+  {
+   "raw": " ..🏮𝒳",
+   "got": "_X"
+  },
+  {
+   "raw": "ﷺ",
+   "got": "file"
+  },
+  {
+   "raw": "\ta?①\tNUL漢字",
+   "got": "_a_1_NUL_"
+  },
+  {
+   "raw": "\\①한..",
+   "got": "_1_"
+  },
+  {
+   "raw": "-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx①𝒳    ",
+   "got": "-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1X"
+  },
+  {
+   "raw": ".jpegǄ  ",
+   "got": "jpegDZ"
+  },
+  {
+   "raw": "NULﷺⅧ",
+   "got": "NUL_ _ _ _VIII"
+  },
+  {
+   "raw": "\n™한ﬁ漢字ấ𝒳",
+   "got": "_TM_fi_aX"
+  },
+  {
+   "raw": "_  ",
+   "got": "file"
+  },
+  {
+   "raw": "½..",
+   "got": "1_2"
+  },
+  {
+   "raw": "ấ漢字",
+   "got": "a_"
+  },
+  {
+   "raw": "\t/\t:",
+   "got": "file"
+  },
+  {
+   "raw": "ﬁxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:",
+   "got": "fixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "raw": "NUL_漢字acon/",
+   "got": "NUL_acon_"
+  },
+  {
+   "raw": "é①𝒳\n:con",
+   "got": "e1X_con"
+  },
+  {
+   "raw": "  ™?/ß/",
+   "got": "TM_ss_"
+  },
+  {
+   "raw": "Ⅷ™①ß",
+   "got": "VIIITM1ss"
+  },
+  {
+   "raw": "Łódź",
+   "got": "Lodz"
+  },
+  {
+   "raw": "con_ßấxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx™ﬁ",
+   "got": "con_ssaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxTMfi"
+  },
+  {
+   "raw": "Łódź/con",
+   "got": "Lodz_con"
+  },
+  {
+   "raw": "Ǆ.txt..\t-",
+   "got": "DZ.txt.._-"
+  },
+  {
+   "raw": "ﬁ  ½\\",
+   "got": "fi 1_2_"
+  },
+  {
+   "raw": "\\",
+   "got": "file"
+  },
+  {
+   "raw": "éß",
+   "got": "ess"
+  },
+  {
+   "raw": "Łódź",
+   "got": "Lodz"
+  },
+  {
+   "raw": "ßǄｆｕｌｌﬁ-...jpeg",
+   "got": "ssDZfullfi-...jpeg"
+  },
+  {
+   "raw": "Ǆ  ﷺ",
+   "got": "DZ _ _ _ _"
+  },
+  {
+   "raw": "𝒳",
+   "got": "X"
+  },
+  {
+   "raw": ":ﷺấa",
+   "got": "_ _ _ _aa"
+  },
+  {
+   "raw": "①.jpeg™™Ǆ.",
+   "got": "1.jpegTMTMDZ"
+  },
+  {
+   "raw": "-.Ⅷa",
+   "got": "-.VIIIa"
+  },
+  {
+   "raw": "--éﬁⅧé",
+   "got": "--efiVIIIe"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt NUL:",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt NUL_"
+  },
+  {
+   "raw": "ấ™½①\\/.txt",
+   "got": "aTM1_21_.txt"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -..Łódź½  ",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -..Lodz1_2"
+  },
+  {
+   "raw": "𝒳Łódźấ",
+   "got": "XLodza"
+  },
+  {
+   "raw": "한🏮™",
+   "got": "_TM"
+  },
+  {
+   "raw": ".:ı  \té.",
+   "got": "_i _e"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": ":ßﬁ",
+   "got": "_ssfi"
+  },
+  {
+   "raw": "Łódźấ",
+   "got": "Lodza"
+  },
+  {
+   "raw": ".ｆｕｌｌ.txtıxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "full.txtixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "🏮con한\tｆｕｌｌ漢字/",
+   "got": "_con_full_"
+  },
+  {
+   "raw": "漢字ﷺ½",
+   "got": "_ _ _ _1_2"
+  },
+  {
+   "raw": "①",
+   "got": "1"
+  },
+  {
+   "raw": "  ..txtⅧxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "txtVIIIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "\n𝒳① ß",
+   "got": "_X1 ss"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxﬁ한é.txt",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxfi_e.txt"
+  },
+  {
+   "raw": ".jpeg/ấấấ",
+   "got": "jpeg_aaa"
+  },
+  {
+   "raw": ".™",
+   "got": "TM"
+  },
+  {
+   "raw": "ﷺ𝒳",
+   "got": "_ _ _ _X"
+  },
+  {
+   "raw": "ｆｕｌｌ\n",
+   "got": "full_"
+  },
+  {
+   "raw": "ﬁ",
+   "got": "fi"
+  },
+  {
+   "raw": "Ⅷ𝒳",
+   "got": "VIIIX"
+  },
+  {
+   "raw": ".txt.jpegŁódźé\n  é",
+   "got": "txt.jpegLodze_ e"
+  },
+  {
+   "raw": "①漢字  𝒳ấ",
+   "got": "1_ Xa"
+  },
+  {
+   "raw": "/  漢字ﷺı",
+   "got": "_ _ _ _ _i"
+  },
+  {
+   "raw": "NULNUL𝒳-ｆｕｌｌ?",
+   "got": "NULNULX-full_"
+  },
+  {
+   "raw": "..①/.txt①..ｆｕｌｌ",
+   "got": "1_.txt1..full"
+  },
+  {
+   "raw": ":ﷺ½a",
+   "got": "_ _ _ _1_2a"
+  },
+  {
+   "raw": "NULxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxŁódź\\①..",
+   "got": "NULxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxLodz_1"
+  },
+  {
+   "raw": "Ⅷ™..①ấ",
+   "got": "VIIITM..1a"
+  },
+  {
+   "raw": "ßcon🏮é.ｆｕｌｌß",
+   "got": "sscon_e.fullss"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  𝒳NUL ",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx XNUL"
+  },
+  {
+   "raw": ".txt①🏮",
+   "got": "txt1_"
+  },
+  {
+   "raw": "\nNUL?",
+   "got": "_NUL_"
+  },
+  {
+   "raw": "_한Ⅷ.txtxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 漢字",
+   "got": "_VIII.txtxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx _"
+  },
+  {
+   "raw": "𝒳.jpeg..-éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx™",
+   "got": "X.jpeg..-exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxTM"
+  },
+  {
+   "raw": "ß. .txt.ﷺ™",
+   "got": "ss. .txt._ _ _ _TM"
+  },
+  {
+   "raw": "ấ.NULⅧ漢字",
+   "got": "a.NULVIII_"
+  },
+  {
+   "raw": "é-.jpeg..a-",
+   "got": "e-.jpeg..a-"
+  },
+  {
+   "raw": "𝒳",
+   "got": "X"
+  },
+  {
+   "raw": ".",
+   "got": "file"
+  },
+  {
+   "raw": "ßｆｕｌｌ?",
+   "got": "ssfull_"
+  },
+  {
+   "raw": "Ⅷ𝒳xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxNUL...jpeg",
+   "got": "VIIIXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxNUL...jpeg"
+  },
+  {
+   "raw": "aß🏮.txté.漢字",
+   "got": "ass_.txte._"
+  },
+  {
+   "raw": "/NULNUL",
+   "got": "_NULNUL"
+  },
+  {
+   "raw": "?NUL",
+   "got": "_NUL"
+  },
+  {
+   "raw": "\t",
+   "got": "file"
+  },
+  {
+   "raw": "한_",
+   "got": "file"
+  },
+  {
+   "raw": "_𝒳🏮\\",
+   "got": "_X_"
+  },
+  {
+   "raw": "① Ǆ\n①한漢字",
+   "got": "1 DZ_1_"
+  },
+  {
+   "raw": " ½ıß",
+   "got": "1_2iss"
+  },
+  {
+   "raw": "  .txt𝒳™①_한",
+   "got": "txtXTM1_"
+  },
+  {
+   "raw": "𝒳\\",
+   "got": "X_"
+  },
+  {
+   "raw": "..𝒳é.™",
+   "got": "Xe.TM"
+  },
+  {
+   "raw": "ﬁǄấaı",
+   "got": "fiDZaai"
+  },
+  {
+   "raw": "ｆｕｌｌconß",
+   "got": "fullconss"
+  },
+  {
+   "raw": "-..ıxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx한",
+   "got": "-..ixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "raw": "½ﷺ/ß  ",
+   "got": "1_2_ _ _ _ss"
+  },
+  {
+   "raw": "_",
+   "got": "file"
+  },
+  {
+   "raw": "🏮con한𝒳ﷺǄé",
+   "got": "_con_X_ _ _ _DZe"
+  },
+  {
+   "raw": "ｆｕｌｌ.txt",
+   "got": "full.txt"
+  },
+  {
+   "raw": " ",
+   "got": "file"
+  },
+  {
+   "raw": "①",
+   "got": "1"
+  },
+  {
+   "raw": ".jpega ..",
+   "got": "jpega"
+  },
+  {
+   "raw": ".txt\nｆｕｌｌấ.jpeg_ ",
+   "got": "txt_fulla.jpeg_"
+  },
+  {
+   "raw": "ấa.",
+   "got": "aa"
+  },
+  {
+   "raw": "ﷺcon/con",
+   "got": "_ _ _ _con_con"
+  },
+  {
+   "raw": "?",
+   "got": "file"
+  },
+  {
+   "raw": "  ấ\\..aŁódź",
+   "got": "a_..aLodz"
+  },
+  {
+   "raw": "🏮\tｆｕｌｌ한",
+   "got": "_full_"
+  },
+  {
+   "raw": "½ .txtǄa\t\t",
+   "got": "1_2 .txtDZa_"
+  },
+  {
+   "raw": "ﷺ½ﬁ.txt",
+   "got": "_ _ _ _1_2fi.txt"
+  },
+  {
+   "raw": ".txtⅧ",
+   "got": "txtVIII"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx½:",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1_2_"
+  },
+  {
+   "raw": "NUL🏮½\\_.™",
+   "got": "NUL_1_2_.TM"
+  },
+  {
+   "raw": "ééﬁ한?",
+   "got": "eefi_"
+  },
+  {
+   "raw": "-①",
+   "got": "-1"
+  },
+  {
+   "raw": "   _ß",
+   "got": "_ss"
+  },
+  {
+   "raw": "ﬁ\na",
+   "got": "fi_a"
+  },
+  {
+   "raw": "-𝒳conŁódź_𝒳/",
+   "got": "-XconLodz_X_"
+  },
+  {
+   "raw": "..",
+   "got": "file"
+  },
+  {
+   "raw": "ﷺ①/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "_ _ _ _1_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "🏮\t漢字🏮  ",
+   "got": "file"
+  },
+  {
+   "raw": "  한🏮é",
+   "got": "_e"
+  },
+  {
+   "raw": ".jpeg한..ıǄⅧ",
+   "got": "jpeg_..iDZVIII"
+  },
+  {
+   "raw": "NUL",
+   "got": "_NUL"
+  },
+  {
+   "raw": "ıấ.½\n",
+   "got": "ia.1_2_"
+  },
+  {
+   "raw": "™",
+   "got": "TM"
+  },
+  {
+   "raw": ".™½.  Łódź",
+   "got": "TM1_2. Lodz"
+  },
+  {
+   "raw": "..ß..한é",
+   "got": "ss.._e"
+  },
+  {
+   "raw": ".ﷺ",
+   "got": "file"
+  },
+  {
+   "raw": "\n𝒳con",
+   "got": "_Xcon"
+  },
+  {
+   "raw": "ﷺ한-",
+   "got": "file"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx한  ",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "raw": "\\\\ﬁßcon\\",
+   "got": "_fisscon_"
+  },
+  {
+   "raw": "™ⅧⅧcon",
+   "got": "TMVIIIVIIIcon"
+  },
+  {
+   "raw": "𝒳\tßﷺŁódź",
+   "got": "X_ss_ _ _ _Lodz"
+  },
+  {
+   "raw": "𝒳  Łódź  ﬁấ..",
+   "got": "X Lodz fia"
+  },
+  {
+   "raw": "ｆｕｌｌ\n①",
+   "got": "full_1"
+  },
+  {
+   "raw": "_①™🏮:a",
+   "got": "_1TM_a"
+  },
+  {
+   "raw": "ß",
+   "got": "ss"
+  },
+  {
+   "raw": "?Łódź",
+   "got": "_Lodz"
+  },
+  {
+   "raw": "con.jpega",
+   "got": "_con.jpega"
+  },
+  {
+   "raw": "①漢字",
+   "got": "1_"
+  },
+  {
+   "raw": "/axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "_axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "Ⅷ",
+   "got": "VIII"
+  },
+  {
+   "raw": "ıﬁ",
+   "got": "ifi"
+  },
+  {
+   "raw": ".txt\\\\ﷺ  _",
+   "got": "txt_ _ _ _ _"
+  },
+  {
+   "raw": "½Łódźa.",
+   "got": "1_2Lodza"
+  },
+  {
+   "raw": ":",
+   "got": "file"
+  },
+  {
+   "raw": "漢字ấ",
+   "got": "_a"
+  },
+  {
+   "raw": ".jpega",
+   "got": "jpega"
+  },
+  {
+   "raw": ".jpeg.txtǄéŁódźNUL",
+   "got": "jpeg.txtDZeLodzNUL"
+  },
+  {
+   "raw": "\n",
+   "got": "file"
+  },
+  {
+   "raw": "🏮_a.txt",
+   "got": "_a.txt"
+  },
+  {
+   "raw": "é\\/ｆｕｌｌ_ﷺ",
+   "got": "e_full_ _ _ _"
+  },
+  {
+   "raw": ".\nǄ",
+   "got": "_DZ"
+  },
+  {
+   "raw": "™漢字ﬁ/con",
+   "got": "TM_fi_con"
+  },
+  {
+   "raw": "NUL",
+   "got": "_NUL"
+  },
+  {
+   "raw": "Ǆ",
+   "got": "DZ"
+  },
+  {
+   "raw": "NUL .txt𝒳ﷺ🏮",
+   "got": "NUL .txtX_ _ _ _"
+  },
+  {
+   "raw": "🏮",
+   "got": "file"
+  },
+  {
+   "raw": "™conßﷺ\n",
+   "got": "TMconss_ _ _ _"
+  },
+  {
+   "raw": ".a\t..?漢字ﷺ",
+   "got": "a_.._ _ _ _"
+  },
+  {
+   "raw": "漢字.ﷺ  🏮ｆｕｌｌ:",
+   "got": "_._ _ _ _ _full_"
+  },
+  {
+   "raw": "ß.jpeg.jpeg.txt/ıxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "ss.jpeg.jpeg.txt_ixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "①½",
+   "got": "11_2"
+  },
+  {
+   "raw": "._ấ-½",
+   "got": "_a-1_2"
+  },
+  {
+   "raw": "?\tﬁ",
+   "got": "_fi"
+  },
+  {
+   "raw": ".txt acon..ｆｕｌｌ\\",
+   "got": "txt acon..full_"
+  },
+  {
+   "raw": "?-.NUL",
+   "got": "_-.NUL"
+  },
+  {
+   "raw": "Ⅷxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxéı  Ⅷ",
+   "got": "VIIIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxei VIII"
+  },
+  {
+   "raw": "𝒳½a.jpegŁódź™",
+   "got": "X1_2a.jpegLodzTM"
+  },
+  {
+   "raw": " ıNUL𝒳한-",
+   "got": "iNULX_-"
+  },
+  {
+   "raw": "𝒳Ⅷ.txt漢字",
+   "got": "XVIII.txt_"
+  },
+  {
+   "raw": "𝒳\tı",
+   "got": "X_i"
+  },
+  {
+   "raw": ".",
+   "got": "file"
+  },
+  {
+   "raw": "aｆｕｌｌé_™ß",
+   "got": "afulle_TMss"
+  },
+  {
+   "raw": "™?/.jpeg ",
+   "got": "TM_.jpeg"
+  },
+  {
+   "raw": "\t",
+   "got": "file"
+  },
+  {
+   "raw": "™ﬁ①é?",
+   "got": "TMfi1e_"
+  },
+  {
+   "raw": "ß.txtﷺ\t漢字aｆｕｌｌ",
+   "got": "ss.txt_ _ _ _afull"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": ":conxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx①ı",
+   "got": "_conxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1i"
+  },
+  {
+   "raw": "-aaß",
+   "got": "-aass"
+  },
+  {
+   "raw": "𝒳ﷺ.①ıNUL\n",
+   "got": "X_ _ _ _.1iNUL_"
+  },
+  {
+   "raw": "a™",
+   "got": "aTM"
+  },
+  {
+   "raw": "Ⅷ\nß",
+   "got": "VIII_ss"
+  },
+  {
+   "raw": "①ﬁß_conéß",
+   "got": "1fiss_coness"
+  },
+  {
+   "raw": "..漢字",
+   "got": "file"
+  },
+  {
+   "raw": "한",
+   "got": "file"
+  },
+  {
+   "raw": "éa𝒳",
+   "got": "eaX"
+  },
+  {
+   "raw": "ﷺ\nı①",
+   "got": "_ _ _ _i1"
+  },
+  {
+   "raw": "éｆｕｌｌ🏮:  ..",
+   "got": "efull_"
+  },
+  {
+   "raw": "\\..ﬁ",
+   "got": "_..fi"
+  },
+  {
+   "raw": " 한Ⅷấxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_",
+   "got": "_VIIIaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "raw": "한\\ß",
+   "got": "_ss"
+  },
+  {
+   "raw": ".txtßŁódź.jpeg",
+   "got": "txtssLodz.jpeg"
+  },
+  {
+   "raw": "Łódź",
+   "got": "Lodz"
+  },
+  {
+   "raw": "..ấ한: ",
+   "got": "a_"
+  },
+  {
+   "raw": "漢字Łódź",
+   "got": "_Lodz"
+  },
+  {
+   "raw": "\t漢字Ⅷ",
+   "got": "_VIII"
+  },
+  {
+   "raw": "ﷺ™",
+   "got": "_ _ _ _TM"
+  },
+  {
+   "raw": "ﬁ.é  Ⅷ  ",
+   "got": "fi.e VIII"
+  },
+  {
+   "raw": ".ｆｕｌｌé",
+   "got": "fulle"
+  },
+  {
+   "raw": "éｆｕｌｌ\n",
+   "got": "efull_"
+  },
+  {
+   "raw": "NUL",
+   "got": "_NUL"
+  },
+  {
+   "raw": "NUL\\Łódź.jpegconNULǄ",
+   "got": "NUL_Lodz.jpegconNULDZ"
+  },
+  {
+   "raw": "ｆｕｌｌŁódź/🏮éé①",
+   "got": "fullLodz_ee1"
+  },
+  {
+   "raw": "𝒳--",
+   "got": "X--"
+  },
+  {
+   "raw": "/",
+   "got": "file"
+  },
+  {
+   "raw": "™NULǄ\\  é",
+   "got": "TMNULDZ_ e"
+  },
+  {
+   "raw": "🏮漢字 aǄ....",
+   "got": "_ aDZ"
+  },
+  {
+   "raw": ".①ı\\.txtⅧﬁ",
+   "got": "1i_.txtVIIIfi"
+  },
+  {
+   "raw": ".漢字 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "_ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "ßŁódź",
+   "got": "ssLodz"
+  },
+  {
+   "raw": "_\nấ漢字?",
+   "got": "_a_"
+  },
+  {
+   "raw": "①_Ǆ..txtNUL",
+   "got": "1_DZ..txtNUL"
+  },
+  {
+   "raw": "ß🏮ﬁ",
+   "got": "ss_fi"
+  },
+  {
+   "raw": "𝒳",
+   "got": "X"
+  },
+  {
+   "raw": "™漢字xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "TM_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "-한a",
+   "got": "-_a"
+  },
+  {
+   "raw": "\\漢字xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa🏮a.txt",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa_a.txt"
+  },
+  {
+   "raw": ".jpegı_",
+   "got": "jpegi_"
+  },
+  {
+   "raw": "漢字",
+   "got": "file"
+  },
+  {
+   "raw": "\n①é_\n한",
+   "got": "_1e_"
+  },
+  {
+   "raw": "ấa/.",
+   "got": "aa_"
+  },
+  {
+   "raw": "ｆｕｌｌ한",
+   "got": "full_"
+  },
+  {
+   "raw": "ﬁﷺıNUL....é",
+   "got": "fi_ _ _ _iNUL....e"
+  },
+  {
+   "raw": "ß𝒳Ǆ.\\",
+   "got": "ssXDZ._"
+  },
+  {
+   "raw": "ﬁ\\ 𝒳½Ⅷ𝒳",
+   "got": "fi_ X1_2VIIIX"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "한ß?ｆｕｌｌ",
+   "got": "_ss_full"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": "\t",
+   "got": "file"
+  },
+  {
+   "raw": "/🏮™  ß",
+   "got": "_TM ss"
+  },
+  {
+   "raw": "coné\\①ấ",
+   "got": "cone_1a"
+  },
+  {
+   "raw": "ấa½ a.txt",
+   "got": "aa1_2 a.txt"
+  },
+  {
+   "raw": "?",
+   "got": "file"
+  },
+  {
+   "raw": "éa..aｆｕｌｌé",
+   "got": "ea..afulle"
+  },
+  {
+   "raw": "é漢字é𝒳écon",
+   "got": "e_eXecon"
+  },
+  {
+   "raw": "\\..\t\t",
+   "got": "file"
+  },
+  {
+   "raw": "漢字.jpeg™",
+   "got": "_.jpegTM"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "ﷺ①a-NUL",
+   "got": "_ _ _ _1a-NUL"
+  },
+  {
+   "raw": "?ﬁﷺ ",
+   "got": "_fi_ _ _ _"
+  },
+  {
+   "raw": "-/",
+   "got": "file"
+  },
+  {
+   "raw": "  ",
+   "got": "file"
+  },
+  {
+   "raw": "é.ıxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "e.ixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "🏮.ﬁ™漢字ｆｕｌｌｆｕｌｌ",
+   "got": "_.fiTM_fullfull"
+  },
+  {
+   "raw": ".txt?",
+   "got": "txt_"
+  },
+  {
+   "raw": "Łódź",
+   "got": "Lodz"
+  },
+  {
+   "raw": "é?é🏮",
+   "got": "e_e_"
+  },
+  {
+   "raw": "NUL™éŁódź",
+   "got": "NULTMeLodz"
+  },
+  {
+   "raw": ".",
+   "got": "file"
+  },
+  {
+   "raw": "\\ﷺ:𝒳",
+   "got": "_ _ _ _X"
+  },
+  {
+   "raw": "?Ǆcon①ｆｕｌｌ-",
+   "got": "_DZcon1full-"
+  },
+  {
+   "raw": ":Ⅷaé",
+   "got": "_VIIIae"
+  },
+  {
+   "raw": "🏮ﷺ.jpeg漢字a",
+   "got": "_ _ _ _.jpeg_a"
+  },
+  {
+   "raw": "..™",
+   "got": "TM"
+  },
+  {
+   "raw": "🏮é",
+   "got": "_e"
+  },
+  {
+   "raw": "🏮 ",
+   "got": "file"
+  },
+  {
+   "raw": "  /é.txtı",
+   "got": "_e.txti"
+  },
+  {
+   "raw": "éﷺ",
+   "got": "e_ _ _ _"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\tß漢字NUL NUL",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_ss_NUL NUL"
+  },
+  {
+   "raw": "éŁódźıｆｕｌｌé漢字",
+   "got": "eLodzifulle_"
+  },
+  {
+   "raw": "Łódź",
+   "got": "Lodz"
+  },
+  {
+   "raw": "?\nﷺ?ﬁ ",
+   "got": "_ _ _ _fi"
+  },
+  {
+   "raw": "①\\",
+   "got": "1_"
+  },
+  {
+   "raw": "Ⅷ:con",
+   "got": "VIII_con"
+  },
+  {
+   "raw": "½",
+   "got": "1_2"
+  },
+  {
+   "raw": "ấ™",
+   "got": "aTM"
+  },
+  {
+   "raw": ":①Ǆﷺ",
+   "got": "_1DZ_ _ _ _"
+  },
+  {
+   "raw": ":\\\n\\",
+   "got": "file"
+  },
+  {
+   "raw": "../\n.jpeg",
+   "got": "_.jpeg"
+  },
+  {
+   "raw": "™.jpeg  ../½\t",
+   "got": "TM.jpeg .._1_2_"
+  },
+  {
+   "raw": ".txtﬁﬁǄ🏮",
+   "got": "txtfifiDZ_"
+  },
+  {
+   "raw": "ß/éﬁ\\",
+   "got": "ss_efi_"
+  },
+  {
+   "raw": "🏮 🏮한",
+   "got": "file"
+  },
+  {
+   "raw": "\n...",
+   "got": "file"
+  },
+  {
+   "raw": " Łódź漢字ı½:🏮",
+   "got": "Lodz_i1_2_"
+  },
+  {
+   "raw": "Łódź\n🏮ß",
+   "got": "Lodz_ss"
+  },
+  {
+   "raw": " \tﬁı½",
+   "got": "_fii1_2"
+  },
+  {
+   "raw": "ｆｕｌｌ",
+   "got": "full"
+  },
+  {
+   "raw": "a",
+   "got": "a"
+  },
+  {
+   "raw": "é.ßcon①½.txt",
+   "got": "e.sscon11_2.txt"
+  },
+  {
+   "raw": "?한ｆｕｌｌ",
+   "got": "_full"
+  },
+  {
+   "raw": "🏮?ßıấ",
+   "got": "_ssia"
+  },
+  {
+   "raw": ":",
+   "got": "file"
+  },
+  {
+   "raw": "\t/.ấ",
+   "got": "_.a"
+  },
+  {
+   "raw": "🏮",
+   "got": "file"
+  },
+  {
+   "raw": "①Łódź한",
+   "got": "1Lodz_"
+  },
+  {
+   "raw": ".txt①🏮Łódź\n",
+   "got": "txt1_Lodz_"
+  },
+  {
+   "raw": "①éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.",
+   "got": "1exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "\n:..axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "_..axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "éconéﬁ.",
+   "got": "econefi"
+  },
+  {
+   "raw": "ﷺŁódź𝒳ﬁﷺé",
+   "got": "_ _ _ _LodzXfi_ _ _ _e"
+  },
+  {
+   "raw": "é\t½é?\n",
+   "got": "e_1_2e_"
+  },
+  {
+   "raw": "ı?ﷺ漢字𝒳.jpeg①",
+   "got": "i_ _ _ _X.jpeg1"
+  },
+  {
+   "raw": ".txt한/\n?\\",
+   "got": "txt_"
+  },
+  {
+   "raw": "NUL漢字ｆｕｌｌ\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/con",
+   "got": "NUL_full_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_con"
+  },
+  {
+   "raw": ".jpegﷺ",
+   "got": "jpeg_ _ _ _"
+  },
+  {
+   "raw": "𝒳?Ǆ한NUL:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "X_DZ_NUL_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "ﬁ",
+   "got": "fi"
+  },
+  {
+   "raw": "\t\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxß..½",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxss..1_2"
+  },
+  {
+   "raw": "Ǆ?",
+   "got": "DZ_"
+  },
+  {
+   "raw": "Łódźı½NUL",
+   "got": "Lodzi1_2NUL"
+  },
+  {
+   "raw": ":éﷺ?",
+   "got": "_e_ _ _ _"
+  },
+  {
+   "raw": "𝒳_Łódźấé  ",
+   "got": "X_Lodzae"
+  },
+  {
+   "raw": "ı..𝒳",
+   "got": "i..X"
+  },
+  {
+   "raw": "aı漢字.txt",
+   "got": "ai_.txt"
+  },
+  {
+   "raw": "Ǆ:ấﬁ한éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "DZ_afi_exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "①™ﬁ",
+   "got": "1TMfi"
+  },
+  {
+   "raw": ".jpeg   ",
+   "got": "jpeg"
+  },
+  {
+   "raw": "Ⅷé①ﬁ🏮①ı",
+   "got": "VIIIe1fi_1i"
+  },
+  {
+   "raw": "- ....",
+   "got": "file"
+  },
+  {
+   "raw": "  ",
+   "got": "file"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": "/-.jpeg\\",
+   "got": "_-.jpeg_"
+  },
+  {
+   "raw": ".𝒳ấﬁ",
+   "got": "Xafi"
+  },
+  {
+   "raw": "é.jpeg",
+   "got": "e.jpeg"
+  },
+  {
+   "raw": "_:?",
+   "got": "file"
+  },
+  {
+   "raw": "™",
+   "got": "TM"
+  },
+  {
+   "raw": "™ß",
+   "got": "TMss"
+  },
+  {
+   "raw": "ßéﬁ?é ",
+   "got": "ssefi_e"
+  },
+  {
+   "raw": ".txtaﷺ",
+   "got": "txta_ _ _ _"
+  },
+  {
+   "raw": "Ǆ.txt𝒳-ấ",
+   "got": "DZ.txtX-a"
+  },
+  {
+   "raw": "_é:",
+   "got": "_e_"
+  },
+  {
+   "raw": "a?™/ ",
+   "got": "a_TM_"
+  },
+  {
+   "raw": "\\한xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxıı🏮ấ",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxii_a"
+  },
+  {
+   "raw": "é?.txt.jpeg漢字ﷺ",
+   "got": "e_.txt.jpeg_ _ _ _"
+  },
+  {
+   "raw": "/ ",
+   "got": "file"
+  },
+  {
+   "raw": "..jpeg",
+   "got": "jpeg"
+  },
+  {
+   "raw": "-™½",
+   "got": "-TM1_2"
+  },
+  {
+   "raw": ".txt  ",
+   "got": "txt"
+  },
+  {
+   "raw": "™ｆｕｌｌ.txtŁódź🏮",
+   "got": "TMfull.txtLodz_"
+  },
+  {
+   "raw": "ｆｕｌｌ\tŁódź",
+   "got": "full_Lodz"
+  },
+  {
+   "raw": "/:ấ.Ⅷﬁß",
+   "got": "_a.VIIIfiss"
+  },
+  {
+   "raw": "con한.txt",
+   "got": "con_.txt"
+  },
+  {
+   "raw": "ıﬁ..",
+   "got": "ifi"
+  },
+  {
+   "raw": "\\é:①ß",
+   "got": "_e_1ss"
+  },
+  {
+   "raw": "™½con:\t™",
+   "got": "TM1_2con_TM"
+  },
+  {
+   "raw": ".jpeg",
+   "got": "jpeg"
+  },
+  {
+   "raw": "ß.txtŁódź",
+   "got": "ss.txtLodz"
+  },
+  {
+   "raw": "한?Łódź?é",
+   "got": "_Lodz_e"
+  },
+  {
+   "raw": "𝒳ｆｕｌｌŁódźｆｕｌｌấ\n",
+   "got": "XfullLodzfulla_"
+  },
+  {
+   "raw": "\\𝒳aıcon",
+   "got": "_Xaicon"
+  },
+  {
+   "raw": "é :",
+   "got": "e _"
+  },
+  {
+   "raw": "①①\nŁódź-:𝒳",
+   "got": "11_Lodz-_X"
+  },
+  {
+   "raw": "..:½é ",
+   "got": "_1_2e"
+  },
+  {
+   "raw": "ﷺⅧ",
+   "got": "_ _ _ _VIII"
+  },
+  {
+   "raw": "Ǆ?",
+   "got": "DZ_"
+  },
+  {
+   "raw": "?-",
+   "got": "file"
+  },
+  {
+   "raw": ".jpeg",
+   "got": "jpeg"
+  },
+  {
+   "raw": "한axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxß",
+   "got": "_axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxss"
+  },
+  {
+   "raw": "\tﬁ™ｆｕｌｌı",
+   "got": "_fiTMfulli"
+  },
+  {
+   "raw": "🏮.jpegấ\\",
+   "got": "_.jpega_"
+  },
+  {
+   "raw": "ßﷺxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxNUL한  \n",
+   "got": "ss_ _ _ _xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxNUL_ _"
+  },
+  {
+   "raw": "ｆｕｌｌﬁⅧ:-ｆｕｌｌ?",
+   "got": "fullfiVIII_-full_"
+  },
+  {
+   "raw": "_  ıé한한",
+   "got": "_ ie_"
+  },
+  {
+   "raw": "  한..ｆｕｌｌ?",
+   "got": "_..full_"
+  },
+  {
+   "raw": "éconé½",
+   "got": "econe1_2"
+  },
+  {
+   "raw": "ấ.jpeg",
+   "got": "a.jpeg"
+  },
+  {
+   "raw": ".ấ\né__\t",
+   "got": "a_e_"
+  },
+  {
+   "raw": "_ǄconNUL漢字",
+   "got": "_DZconNUL_"
+  },
+  {
+   "raw": "½  _.txtﷺ\t",
+   "got": "1_2 _.txt_ _ _ _"
+  },
+  {
+   "raw": "½  ﬁ",
+   "got": "1_2 fi"
+  },
+  {
+   "raw": "aŁódźấß①.jpeg",
+   "got": "aLodzass1.jpeg"
+  },
+  {
+   "raw": "Ⅷ.txt한.txt",
+   "got": "VIII.txt_.txt"
+  },
+  {
+   "raw": "conxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "conxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "Ǆ½?NUL",
+   "got": "DZ1_2_NUL"
+  },
+  {
+   "raw": ".cona\\....",
+   "got": "cona_"
+  },
+  {
+   "raw": "ﷺﬁ한①//",
+   "got": "_ _ _ _fi_1_"
+  },
+  {
+   "raw": "NULß①",
+   "got": "NULss1"
+  },
+  {
+   "raw": "écon한漢字",
+   "got": "econ_"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": ".con:",
+   "got": "con_"
+  },
+  {
+   "raw": ".jpegǄNUL™Łódź.txt  ",
+   "got": "jpegDZNULTMLodz.txt"
+  },
+  {
+   "raw": "\\Ⅷ:🏮½",
+   "got": "_VIII_1_2"
+  },
+  {
+   "raw": "™",
+   "got": "TM"
+  },
+  {
+   "raw": "™../",
+   "got": "TM.._"
+  },
+  {
+   "raw": "ı🏮-?",
+   "got": "i_-_"
+  },
+  {
+   "raw": "🏮Ǆ .jpegǄı™",
+   "got": "_DZ .jpegDZiTM"
+  },
+  {
+   "raw": "ﬁ/_  ",
+   "got": "fi_"
+  },
+  {
+   "raw": "\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?  ",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "raw": "Ⅷconéｆｕｌｌ🏮",
+   "got": "VIIIconefull_"
+  },
+  {
+   "raw": "™:①①ı\n한",
+   "got": "TM_11i_"
+  },
+  {
+   "raw": ":\nｆｕｌｌ𝒳con",
+   "got": "_fullXcon"
+  },
+  {
+   "raw": "\n\ncon½\\",
+   "got": "_con1_2_"
+  },
+  {
+   "raw": "ｆｕｌｌ-éa/",
+   "got": "full-ea_"
+  },
+  {
+   "raw": "漢字  :.jpeg™ấﬁ",
+   "got": "_ _.jpegTMafi"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa?",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa_"
+  },
+  {
+   "raw": "ı\tNUL𝒳™",
+   "got": "i_NULXTM"
+  },
+  {
+   "raw": "con",
+   "got": "_con"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\ a",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_ a"
+  },
+  {
+   "raw": "/ấ",
+   "got": "_a"
+  },
+  {
+   "raw": "/a:Ⅷ",
+   "got": "_a_VIII"
+  },
+  {
+   "raw": "é...Ǆ.txt",
+   "got": "e...DZ.txt"
+  },
+  {
+   "raw": "𝒳NUL𝒳½Ǆ\\",
+   "got": "XNULX1_2DZ_"
+  },
+  {
+   "raw": "_½ß/",
+   "got": "_1_2ss_"
+  },
+  {
+   "raw": "ß",
+   "got": "ss"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": ".txt..  ™ ấ:",
+   "got": "txt.. TM a_"
+  },
+  {
+   "raw": " xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\tßé",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_sse"
+  },
+  {
+   "raw": "\n½ ı",
+   "got": "_1_2 i"
+  },
+  {
+   "raw": "..con한aa",
+   "got": "con_aa"
+  },
+  {
+   "raw": "?",
+   "got": "file"
+  },
+  {
+   "raw": "ﬁ",
+   "got": "fi"
+  },
+  {
+   "raw": "\t/𝒳",
+   "got": "_X"
+  },
+  {
+   "raw": " ",
+   "got": "file"
+  },
+  {
+   "raw": "ấé  ßcon",
+   "got": "ae sscon"
+  },
+  {
+   "raw": "\\",
+   "got": "file"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx🏮\t:ｆｕｌｌ",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_full"
+  },
+  {
+   "raw": "①ßǄŁódź",
+   "got": "1ssDZLodz"
+  },
+  {
+   "raw": "한--",
+   "got": "file"
+  },
+  {
+   "raw": ":.txt_ｆｕｌｌé",
+   "got": "_.txt_fulle"
+  },
+  {
+   "raw": "é.txtｆｕｌｌ",
+   "got": "e.txtfull"
+  },
+  {
+   "raw": "①",
+   "got": "1"
+  },
+  {
+   "raw": "ﬁ\t漢字",
+   "got": "fi_"
+  },
+  {
+   "raw": "  𝒳🏮漢字ﬁ.txt",
+   "got": "X_fi.txt"
+  },
+  {
+   "raw": "con.ﷺé𝒳",
+   "got": "_con._ _ _ _eX"
+  },
+  {
+   "raw": "ıNUL",
+   "got": "iNUL"
+  },
+  {
+   "raw": "漢字ﷺ",
+   "got": "file"
+  },
+  {
+   "raw": "漢字  ı",
+   "got": "_ i"
+  },
+  {
+   "raw": "a",
+   "got": "a"
+  },
+  {
+   "raw": "Ǆ🏮_Łódźé𝒳",
+   "got": "DZ_LodzeX"
+  },
+  {
+   "raw": ".",
+   "got": "file"
+  },
+  {
+   "raw": "ßⅧǄ_ấ",
+   "got": "ssVIIIDZ_a"
+  },
+  {
+   "raw": "\tﬁßﬁ",
+   "got": "_fissfi"
+  },
+  {
+   "raw": "?a.\tcon",
+   "got": "_a._con"
+  },
+  {
+   "raw": "/𝒳  ?½..  ",
+   "got": "_X _1_2"
+  },
+  {
+   "raw": "½  éấa_",
+   "got": "1_2 eaa_"
+  },
+  {
+   "raw": "\t①Ǆ?ấ-Łódź",
+   "got": "_1DZ_a-Lodz"
+  },
+  {
+   "raw": "𝒳🏮Ǆ™𝒳",
+   "got": "X_DZTMX"
+  },
+  {
+   "raw": ":™ßấŁódź",
+   "got": "_TMssaLodz"
+  },
+  {
+   "raw": "Łódź한.é",
+   "got": "Lodz_.e"
+  },
+  {
+   "raw": "ﷺŁódź™",
+   "got": "_ _ _ _LodzTM"
+  },
+  {
+   "raw": "Ǆ:ｆｕｌｌ/é",
+   "got": "DZ_full_e"
+  },
+  {
+   "raw": "..™.?ấ:",
+   "got": "TM._a_"
+  },
+  {
+   "raw": "ß:ﷺŁódź",
+   "got": "ss_ _ _ _Lodz"
+  },
+  {
+   "raw": "ｆｕｌｌé",
+   "got": "fulle"
+  },
+  {
+   "raw": "½½é",
+   "got": "1_21_2e"
+  },
+  {
+   "raw": " \txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxŁódź",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxLodz"
+  },
+  {
+   "raw": "NULǄß𝒳\\",
+   "got": "NULDZssX_"
+  },
+  {
+   "raw": "漢字?①𝒳Ⅷ",
+   "got": "_1XVIII"
+  },
+  {
+   "raw": "\\½\t½  ",
+   "got": "_1_2_1_2"
+  },
+  {
+   "raw": "..Ǆ NUL",
+   "got": "DZ NUL"
+  },
+  {
+   "raw": "\\Łódź",
+   "got": "_Lodz"
+  },
+  {
+   "raw": "ﬁé..",
+   "got": "fie"
+  },
+  {
+   "raw": "  ①.jpeg/½-  ",
+   "got": "1.jpeg_1_2-"
+  },
+  {
+   "raw": "ßéⅧŁódźNULﬁﷺ",
+   "got": "sseVIIILodzNULfi_ _ _ _"
+  },
+  {
+   "raw": "🏮ßéNUL™",
+   "got": "_sseNULTM"
+  },
+  {
+   "raw": ":/½?/",
+   "got": "_1_2_"
+  },
+  {
+   "raw": "aǄ\n",
+   "got": "aDZ_"
+  },
+  {
+   "raw": "  ééŁódź한?",
+   "got": "eeLodz_"
+  },
+  {
+   "raw": ".",
+   "got": "file"
+  },
+  {
+   "raw": "한①",
+   "got": "_1"
+  },
+  {
+   "raw": "-:",
+   "got": "file"
+  },
+  {
+   "raw": "../ﷺ™ßxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxﷺ",
+   "got": "_ _ _ _TMssxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_ _ _ _"
+  },
+  {
+   "raw": "ⅧNULaﷺ.",
+   "got": "VIIINULa_ _ _ _"
+  },
+  {
+   "raw": "한-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/.é?",
+   "got": "_-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_.e_"
+  },
+  {
+   "raw": "🏮",
+   "got": "file"
+  },
+  {
+   "raw": "\\ /\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxéNUL",
+   "got": "_ _xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxeNUL"
+  },
+  {
+   "raw": "™conß½ﷺ",
+   "got": "TMconss1_2_ _ _ _"
+  },
+  {
+   "raw": "é\\",
+   "got": "e_"
+  },
+  {
+   "raw": "ßcon𝒳_ǄŁódź",
+   "got": "ssconX_DZLodz"
+  },
+  {
+   "raw": " /.™",
+   "got": "_.TM"
+  },
+  {
+   "raw": "™.txt🏮ﬁﬁ",
+   "got": "TM.txt_fifi"
+  },
+  {
+   "raw": "™-한",
+   "got": "TM-_"
+  },
+  {
+   "raw": "_🏮",
+   "got": "file"
+  },
+  {
+   "raw": "Ǆ①..",
+   "got": "DZ1"
+  },
+  {
+   "raw": "𝒳🏮.jpegconǄ",
+   "got": "X_.jpegconDZ"
+  },
+  {
+   "raw": "ß?.ßấ",
+   "got": "ss_.ssa"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx𝒳\tấ\t",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX_a_"
+  },
+  {
+   "raw": "ß①ß\tcon",
+   "got": "ss1ss_con"
+  },
+  {
+   "raw": "ｆｕｌｌé",
+   "got": "fulle"
+  },
+  {
+   "raw": "①𝒳漢字ß",
+   "got": "1X_ss"
+  },
+  {
+   "raw": "/éｆｕｌｌｆｕｌｌﷺ",
+   "got": "_efullfull_ _ _ _"
+  },
+  {
+   "raw": "-",
+   "got": "file"
+  },
+  {
+   "raw": "?\tⅧ\\\\",
+   "got": "_VIII_"
+  },
+  {
+   "raw": " NUL",
+   "got": "_NUL"
+  },
+  {
+   "raw": "-ấ...\\ﬁ",
+   "got": "-a..._fi"
+  },
+  {
+   "raw": ".txt..ı/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx../",
+   "got": "txt..i_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.._"
+  },
+  {
+   "raw": "한",
+   "got": "file"
+  },
+  {
+   "raw": "漢字½ấ..",
+   "got": "_1_2a"
+  },
+  {
+   "raw": "ﷺé  \n",
+   "got": "_ _ _ _e _"
+  },
+  {
+   "raw": "  aấ𝒳\t",
+   "got": "aaX_"
+  },
+  {
+   "raw": "ıxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "ixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "한",
+   "got": "file"
+  },
+  {
+   "raw": "™🏮ｆｕｌｌ漢字",
+   "got": "TM_full_"
+  },
+  {
+   "raw": "𝒳",
+   "got": "X"
+  },
+  {
+   "raw": ".ßấ",
+   "got": "ssa"
+  },
+  {
+   "raw": "Ⅷa?",
+   "got": "VIIIa_"
+  },
+  {
+   "raw": "ŁódźNUL™",
+   "got": "LodzNULTM"
+  },
+  {
+   "raw": "Ⅷ①",
+   "got": "VIII1"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxŁódźNUL.jpeg\n",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxLodzNUL.jpeg_"
+  },
+  {
+   "raw": "ｆｕｌｌ\\ﬁxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxⅧⅧ",
+   "got": "full_fixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxVIIIVIII"
+  },
+  {
+   "raw": "é?é.",
+   "got": "e_e"
+  },
+  {
+   "raw": "?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-"
+  },
+  {
+   "raw": "conǄ",
+   "got": "conDZ"
+  },
+  {
+   "raw": "_.™Łódźｆｕｌｌ:con",
+   "got": "_.TMLodzfull_con"
+  },
+  {
+   "raw": "①ß\n",
+   "got": "1ss_"
+  },
+  {
+   "raw": "éǄ漢字ấ",
+   "got": "eDZ_a"
+  },
+  {
+   "raw": "..",
+   "got": "file"
+  },
+  {
+   "raw": "한 漢字ｆｕｌｌ..Ǆ",
+   "got": "_ _full..DZ"
+  },
+  {
+   "raw": " ?\\-.ｆｕｌｌ",
+   "got": "_-.full"
+  },
+  {
+   "raw": ".txt",
+   "got": "txt"
+  },
+  {
+   "raw": "...jpeg.txtⅧ  ",
+   "got": "jpeg.txtVIII"
+  },
+  {
+   "raw": " \nﷺ  Ǆ™",
+   "got": "_ _ _ _ DZTM"
+  },
+  {
+   "raw": "a",
+   "got": "a"
+  },
+  {
+   "raw": ":NULxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_ ",
+   "got": "_NULxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": "_ \t_ǄNUL½",
+   "got": "_ _DZNUL1_2"
+  },
+  {
+   "raw": " \naⅧßé",
+   "got": "_aVIIIsse"
+  },
+  {
+   "raw": "🏮™éấ",
+   "got": "_TMea"
+  },
+  {
+   "raw": "①\n①①漢字\t™",
+   "got": "1_11_TM"
+  },
+  {
+   "raw": ":",
+   "got": "file"
+  },
+  {
+   "raw": "ß",
+   "got": "ss"
+  },
+  {
+   "raw": "Ǆ",
+   "got": "DZ"
+  },
+  {
+   "raw": "..🏮ﬁ.",
+   "got": "_fi"
+  },
+  {
+   "raw": "NUL\tǄ½",
+   "got": "NUL_DZ1_2"
+  },
+  {
+   "raw": "?\tß漢字.jpegấ:",
+   "got": "_ss_.jpega_"
+  },
+  {
+   "raw": "\tｆｕｌｌ?_",
+   "got": "_full_"
+  },
+  {
+   "raw": "NUL\n  \n\n🏮",
+   "got": "NUL_ _"
+  },
+  {
+   "raw": "  ",
+   "got": "file"
+  },
+  {
+   "raw": "a™①ﷺ:_ß",
+   "got": "aTM1_ _ _ _ss"
+  },
+  {
+   "raw": " 🏮xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxǄﬁ",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxDZfi"
+  },
+  {
+   "raw": ".½漢字🏮-ı",
+   "got": "1_2_-i"
+  },
+  {
+   "raw": " .Ⅷ\t𝒳\t..",
+   "got": "VIII_X_"
+  },
+  {
+   "raw": ":",
+   "got": "file"
+  },
+  {
+   "raw": "  漢字.:ı",
+   "got": "_._i"
+  },
+  {
+   "raw": "🏮ǄǄｆｕｌｌ?NUL①",
+   "got": "_DZDZfull_NUL1"
+  },
+  {
+   "raw": "./①  _",
+   "got": "_1 _"
+  },
+  {
+   "raw": ".  \\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "ｆｕｌｌⅧｆｕｌｌNUL",
+   "got": "fullVIIIfullNUL"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé-",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe-"
+  },
+  {
+   "raw": "ấ漢字\t\naﬁŁódź",
+   "got": "a_afiLodz"
+  },
+  {
+   "raw": "ｆｕｌｌﷺ",
+   "got": "full_ _ _ _"
+  },
+  {
+   "raw": ".  ?é:ｆｕｌｌ\n",
+   "got": "_e_full_"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": ".jpeg\\ấéﷺ/ｆｕｌｌ",
+   "got": "jpeg_ae_ _ _ _full"
+  },
+  {
+   "raw": "Ǆ\\\n",
+   "got": "DZ_"
+  },
+  {
+   "raw": "ấﬁấé.jpeg\\",
+   "got": "afiae.jpeg_"
+  },
+  {
+   "raw": "\n™..é\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "_TM..e_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "한Ǆ_é:",
+   "got": "_DZ_e_"
+  },
+  {
+   "raw": ":\\-™_ß",
+   "got": "_-TM_ss"
+  },
+  {
+   "raw": "ıﬁ:  \t",
+   "got": "ifi_ _"
+  },
+  {
+   "raw": "①한.jpeg.jpeg..🏮",
+   "got": "1_.jpeg.jpeg.._"
+  },
+  {
+   "raw": "-한",
+   "got": "file"
+  },
+  {
+   "raw": "\téⅧNUL-acon",
+   "got": "_eVIIINUL-acon"
+  },
+  {
+   "raw": "ấ_.🏮",
+   "got": "a_._"
+  },
+  {
+   "raw": "Ⅷﬁ𝒳Ⅷ",
+   "got": "VIIIfiXVIII"
+  },
+  {
+   "raw": "..",
+   "got": "file"
+  },
+  {
+   "raw": ".txt\ncon한..: ",
+   "got": "txt_con_.._"
+  },
+  {
+   "raw": "ß",
+   "got": "ss"
+  },
+  {
+   "raw": "Łódź™",
+   "got": "LodzTM"
+  },
+  {
+   "raw": "ấ.txté🏮",
+   "got": "a.txte_"
+  },
+  {
+   "raw": ":.jpeg",
+   "got": "_.jpeg"
+  },
+  {
+   "raw": "a?ı",
+   "got": "a_i"
+  },
+  {
+   "raw": "-\\é??漢字",
+   "got": "-_e_"
+  },
+  {
+   "raw": "ﬁ\tﬁ½-",
+   "got": "fi_fi1_2-"
+  },
+  {
+   "raw": "½é  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-.txtﬁ",
+   "got": "1_2e xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-.txtfi"
+  },
+  {
+   "raw": "ﷺ/.𝒳..",
+   "got": "_ _ _ _.X"
+  },
+  {
+   "raw": ".txt.txt\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:",
+   "got": "txt.txt_ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "raw": "ﷺ",
+   "got": "file"
+  },
+  {
+   "raw": "_½/é",
+   "got": "_1_2_e"
+  },
+  {
+   "raw": ".½\n①.\n",
+   "got": "1_2_1._"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": "-.jpeg",
+   "got": "-.jpeg"
+  },
+  {
+   "raw": "-ấı-..ｆｕｌｌ..",
+   "got": "-ai-..full"
+  },
+  {
+   "raw": "a",
+   "got": "a"
+  },
+  {
+   "raw": "ﷺ.",
+   "got": "file"
+  },
+  {
+   "raw": "𝒳\tấ..é🏮\n",
+   "got": "X_a..e_"
+  },
+  {
+   "raw": ".txt_Ⅷxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--:",
+   "got": "txt_VIIIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--_"
+  },
+  {
+   "raw": "aǄǄ",
+   "got": "aDZDZ"
+  },
+  {
+   "raw": "\t",
+   "got": "file"
+  },
+  {
+   "raw": "aﬁ",
+   "got": "afi"
+  },
+  {
+   "raw": ":_",
+   "got": "file"
+  },
+  {
+   "raw": ".txt\tNUL-\t",
+   "got": "txt_NUL-_"
+  },
+  {
+   "raw": ".jpeg\\",
+   "got": "jpeg_"
+  },
+  {
+   "raw": "ấ",
+   "got": "a"
+  },
+  {
+   "raw": ":𝒳ｆｕｌｌ.jpeg.jpeg",
+   "got": "_Xfull.jpeg.jpeg"
+  },
+  {
+   "raw": "\\ｆｕｌｌ_",
+   "got": "_full_"
+  },
+  {
+   "raw": "ﷺé\\🏮   ",
+   "got": "_ _ _ _e_"
+  },
+  {
+   "raw": "  漢字\\",
+   "got": "file"
+  },
+  {
+   "raw": "漢字con\n\\🏮Ⅷ:",
+   "got": "_con_VIII_"
+  },
+  {
+   "raw": "漢字\t",
+   "got": "file"
+  },
+  {
+   "raw": " ™①ı①Łódź",
+   "got": "TM1i1Lodz"
+  },
+  {
+   "raw": "NULıı  \\",
+   "got": "NULii _"
+  },
+  {
+   "raw": "-.txt..\\Ǆ",
+   "got": "-.txt.._DZ"
+  },
+  {
+   "raw": "_Ⅷ½",
+   "got": "_VIII1_2"
+  },
+  {
+   "raw": "🏮한½🏮..  ",
+   "got": "_1_2_"
+  },
+  {
+   "raw": "ﷺ𝒳-½",
+   "got": "_ _ _ _X-1_2"
+  },
+  {
+   "raw": ".jpeg①",
+   "got": "jpeg1"
+  },
+  {
+   "raw": "ıxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxｆｕｌｌ.aŁódź-",
+   "got": "ixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxfull.aLodz-"
+  },
+  {
+   "raw": " ",
+   "got": "file"
+  },
+  {
+   "raw": "漢字..é½\\Ǆ\\",
+   "got": "_..e1_2_DZ_"
+  },
+  {
+   "raw": "한.𝒳漢字한™",
+   "got": "_.X_TM"
+  },
+  {
+   "raw": "Ǆ",
+   "got": "DZ"
+  },
+  {
+   "raw": ".txt漢字ﷺǄ①\t",
+   "got": "txt_ _ _ _DZ1_"
+  },
+  {
+   "raw": "ﷺ\\Ǆa漢字",
+   "got": "_ _ _ _DZa_"
+  },
+  {
+   "raw": "a",
+   "got": "a"
+  },
+  {
+   "raw": "ǄǄﬁ½\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx①",
+   "got": "DZDZfi1_2_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1"
+  },
+  {
+   "raw": "ⅧŁódź",
+   "got": "VIIILodz"
+  },
+  {
+   "raw": "/Ǆa ",
+   "got": "_DZa"
+  },
+  {
+   "raw": "Ⅷ",
+   "got": "VIII"
+  },
+  {
+   "raw": "...NUL",
+   "got": "_NUL"
+  },
+  {
+   "raw": "con",
+   "got": "_con"
+  },
+  {
+   "raw": "™..NULｆｕｌｌa",
+   "got": "TM..NULfulla"
+  },
+  {
+   "raw": "...txté🏮Ⅷ",
+   "got": "txte_VIII"
+  },
+  {
+   "raw": "\\a_/𝒳Łódź漢字",
+   "got": "_a_XLodz_"
+  },
+  {
+   "raw": ".txtéNUL",
+   "got": "txteNUL"
+  },
+  {
+   "raw": "?aé™",
+   "got": "_aeTM"
+  },
+  {
+   "raw": "..?🏮™ǄNUL",
+   "got": "_TMDZNUL"
+  },
+  {
+   "raw": "?🏮.txt™",
+   "got": "_.txtTM"
+  },
+  {
+   "raw": "한①ｆｕｌｌｆｕｌｌa",
+   "got": "_1fullfulla"
+  },
+  {
+   "raw": "ﷺ",
+   "got": "file"
+  },
+  {
+   "raw": "..™🏮.txtNUL",
+   "got": "TM_.txtNUL"
+  },
+  {
+   "raw": "ｆｕｌｌ",
+   "got": "full"
+  },
+  {
+   "raw": ".jpegǄﬁ",
+   "got": "jpegDZfi"
+  },
+  {
+   "raw": "é½_ｆｕｌｌa",
+   "got": "e1_2_fulla"
+  },
+  {
+   "raw": "  .jpegNULaǄ한",
+   "got": "jpegNULaDZ_"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxﷺ.\nßxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_ _ _ _._ssxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "con🏮",
+   "got": "con_"
+  },
+  {
+   "raw": ".txt  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "txt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "🏮",
+   "got": "file"
+  },
+  {
+   "raw": "NUL:.jpeg  .jpegấ",
+   "got": "NUL_.jpeg .jpega"
+  },
+  {
+   "raw": "①conŁódź/",
+   "got": "1conLodz_"
+  },
+  {
+   "raw": "é.jpeg\nNULßxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxﷺ",
+   "got": "e.jpeg_NULssxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_ _ _ _"
+  },
+  {
+   "raw": "𝒳é  ",
+   "got": "Xe"
+  },
+  {
+   "raw": "ｆｕｌｌ\t\\ ",
+   "got": "full_"
+  },
+  {
+   "raw": "Ǆ .txt",
+   "got": "DZ .txt"
+  },
+  {
+   "raw": "ßı\tǄ\n",
+   "got": "ssi_DZ_"
+  },
+  {
+   "raw": "ßß",
+   "got": "ssss"
+  },
+  {
+   "raw": "ß\t-",
+   "got": "ss_-"
+  },
+  {
+   "raw": "NUL 🏮",
+   "got": "NUL _"
+  },
+  {
+   "raw": "é",
+   "got": "e"
+  },
+  {
+   "raw": "  \t",
+   "got": "file"
+  },
+  {
+   "raw": "한éấ  ",
+   "got": "_ea"
+  },
+  {
+   "raw": "漢字.jpeg½_..a①",
+   "got": "_.jpeg1_2_..a1"
+  },
+  {
+   "raw": ".jpegⅧ漢字?",
+   "got": "jpegVIII_"
+  },
+  {
+   "raw": "🏮\n",
+   "got": "file"
+  },
+  {
+   "raw": "é\n",
+   "got": "e_"
+  },
+  {
+   "raw": "ﬁ",
+   "got": "fi"
+  },
+  {
+   "raw": "Ⅷ?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxß.-  ",
+   "got": "VIII_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxss.-"
+  },
+  {
+   "raw": "\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxﷺ.éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx𝒳",
+   "got": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_ _ _ _.exxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX"
+  },
+  {
+   "raw": "ｆｕｌｌ\t",
+   "got": "full_"
+  },
+  {
+   "raw": "  🏮",
+   "got": "file"
+  },
+  {
+   "raw": "ﷺé..-con",
+   "got": "_ _ _ _e..-con"
+  },
+  {
+   "raw": "ｆｕｌｌŁódźé  ",
+   "got": "fullLodze"
+  },
+  {
+   "raw": "𝒳",
+   "got": "X"
+  },
+  {
+   "raw": "™ﬁǄconxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "TMfiDZconxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "𝒳ﷺxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx½Ⅷß",
+   "got": "X_ _ _ _xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1_2VIIIss"
+  },
+  {
+   "raw": "..Ⅷ/..",
+   "got": "VIII_"
+  },
+  {
+   "raw": "  ﬁı_-🏮",
+   "got": "fii_-_"
+  },
+  {
+   "raw": "-",
+   "got": "file"
+  }
+ ],
+ "unique": [
+  {
+   "name": "a.jpg",
+   "got": "a.jpg"
+  },
+  {
+   "name": "A.JPG",
+   "got": "A (2).JPG"
+  },
+  {
+   "name": "a.jpg",
+   "got": "a (3).jpg"
+  },
+  {
+   "name": "a (2).jpg",
+   "got": "a (2) (2).jpg"
+  },
+  {
+   "name": "noext",
+   "got": "noext"
+  },
+  {
+   "name": "noext",
+   "got": "noext (2)"
+  },
+  {
+   "name": ".hidden",
+   "got": ".hidden"
+  },
+  {
+   "name": ".hidden",
+   "got": ".hidden (2)"
+  },
+  {
+   "name": "x.averylongextension",
+   "got": "x.averylongextension"
+  },
+  {
+   "name": "x.averylongextension",
+   "got": "x.averylongextension (2)"
+  },
+  {
+   "name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.jpg",
+   "got": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.jpg"
+  },
+  {
+   "name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.jpg",
+   "got": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb (2).jpg"
+  }
+ ],
+ "stamp": {
+  "ms": 1796128496789,
+  "got": "2026-12-01 13.34.56 marigold_fox - image0.jpg",
+  "empty": "2026-12-01 13.34.56 unknown - file"
+ },
+ "exportNames": [
+  {
+   "raw": "[ChatExporter] a_b_1.txt",
+   "got": "[ChatExporter] a_b_1.txt"
+  },
+  {
+   "raw": "a/b\\c:d.html",
+   "got": "a_b_c_d.html"
+  },
+  {
+   "raw": "x",
+   "got": "x.txt"
+  },
+  {
+   "raw": "con.json",
+   "got": "_con.json"
+  },
+  {
+   "raw": "...",
+   "got": "chat-export.txt"
+  },
+  {
+   "raw": "",
+   "got": "chat-export.txt"
+  },
+  {
+   "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.html",
+   "got": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.html"
+  },
+  {
+   "raw": "name. ",
+   "got": "name.txt"
+  },
+  {
+   "raw": "tab\tname.txt",
+   "got": "tab_name.txt"
+  },
+  {
+   "raw": " lead.txt",
+   "got": "lead.txt"
+  },
+  {
+   "raw": "x.exe",
+   "got": "x.exe.txt"
+  },
+  {
+   "raw": "a.TXT",
+   "got": "a.TXT"
+  },
+  {
+   "raw": "🏮.json",
+   "got": "🏮.json"
+  },
+  {
+   "raw": "nul",
+   "got": "_nul.txt"
+  }
+ ],
+ "urls": [
+  {
+   "url": "https://cdn.discordapp.com/a/b.png?x=1",
+   "ok": true
+  },
+  {
+   "url": "http://cdn.discordapp.com/a",
+   "ok": false
+  },
+  {
+   "url": "https://media.discordapp.net/x",
+   "ok": true
+  },
+  {
+   "url": "https://discordapp.net/x",
+   "ok": false
+  },
+  {
+   "url": "https://evil.example.com/cdn.discordapp.com",
+   "ok": false
+  },
+  {
+   "url": "https://cdn.discordapp.com.evil.example.com/",
+   "ok": false
+  },
+  {
+   "url": "https://cdn.discordapp.com@evil.example.com/",
+   "ok": false
+  },
+  {
+   "url": "https://CDN.discord.com/x",
+   "ok": true
+  },
+  {
+   "url": "nonsense",
+   "ok": false
+  },
+  {
+   "url": "https://x.discordapp.net:443/y",
+   "ok": true
+  },
+  {
+   "url": "file:///c:/x",
+   "ok": false
+  },
+  {
+   "url": "",
+   "ok": false
+  }
+ ],
+ "fileNames": [
+  {
+   "raw": "a/b:c*d",
+   "got": "a_b_c_d"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx🏮",
+   "got": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx�"
+  },
+  {
+   "raw": "line\nbreak\r\n?",
+   "got": "line_break_"
+  },
+  {
+   "raw": "",
+   "got": ""
+  }
+ ]
+}

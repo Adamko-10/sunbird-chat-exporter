@@ -1,0 +1,728 @@
+{
+  "channel": {
+    "id": "1335187900203008009",
+    "name": "Paper Lantern Club - general",
+    "guild_id": "1335187891814400001",
+    "type": 0
+  },
+  "exportedAt": "2026-12-01T12:34:56.789Z",
+  "range": {
+    "after": null,
+    "before": null
+  },
+  "onlyFrom": null,
+  "messageCount": 19,
+  "messages": [
+    {
+      "type": 0,
+      "content": "Morning! **Bold**, *thin*, __under__, ~~gone~~ and ||secret||",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-14T08:00:00.120000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1548966534032916504",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1548966534032916504"
+    },
+    {
+      "type": 0,
+      "content": "second one, grouped\nwith a line\n> quoted words\n# Big\n-# tiny",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-14T08:02:00.000000+00:00",
+      "edited_timestamp": "2026-09-14T08:03:00.000000+00:00",
+      "flags": 0,
+      "components": [],
+      "id": "1548967036846080025",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1548967036846080025"
+    },
+    {
+      "type": 0,
+      "content": "not grouped anymore? <@731419508736000003> <@!1017705922560000006> <@551312739532800002> <@&1335550279680000007> <#1335187900203008012> <#123> <t:1789372800:R>",
+      "mentions": [
+        {
+          "id": "731419508736000003",
+          "username": "tin_whistle",
+          "global_name": null,
+          "discriminator": "0",
+          "avatar": "99887766554433221100ffeeddccbbaa"
+        }
+      ],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-14T08:09:00.001000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1548968798457954330",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1548968798457954330"
+    },
+    {
+      "type": 0,
+      "content": "links: https://example.com/a. (see https://example.org/wiki/Foo_(bar)) and <https://example.net/x?y=1&z=2>",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-14T21:59:59.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549177922256896027",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle",
+        "global_name": null,
+        "discriminator": "4821",
+        "avatar": null
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549177922256896027"
+    },
+    {
+      "type": 0,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [
+        {
+          "type": "rich",
+          "title": "Build #12",
+          "url": "https://ci.example.com/12",
+          "description": "All **green**, see https://ci.example.com/12/log",
+          "color": 65280,
+          "author": {
+            "name": "CI & co",
+            "url": "https://ci.example.com"
+          },
+          "footer": {
+            "text": "footer https://foot.example.com"
+          },
+          "fields": [
+            {
+              "name": "Time",
+              "value": "3m `12`s",
+              "inline": true
+            },
+            {
+              "name": "",
+              "value": "https://field.example.com/1"
+            }
+          ],
+          "thumbnail": {
+            "url": "https://img.example.com/t.png",
+            "proxy_url": "https://proxy.example.com/t.png",
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "type": "image",
+          "url": "https://img.example.com/i.png",
+          "thumbnail": {
+            "url": "https://img.example.com/i.png"
+          }
+        },
+        {
+          "type": "gifv",
+          "url": "https://gif.example.com/v",
+          "video": {
+            "url": "https://gif.example.com/v.mp4"
+          },
+          "thumbnail": {
+            "url": "https://gif.example.com/v.png"
+          }
+        }
+      ],
+      "timestamp": "2026-09-15T00:00:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [
+        {
+          "type": 1,
+          "components": [
+            {
+              "type": 2,
+              "style": 5,
+              "label": "Open",
+              "url": "https://button.example.com/go"
+            },
+            {
+              "type": 2,
+              "style": 1,
+              "custom_id": "x"
+            }
+          ]
+        }
+      ],
+      "id": "1549208125440000028",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "839411092684800005",
+        "username": "BeaconBot",
+        "global_name": null,
+        "discriminator": "0042",
+        "avatar": null,
+        "bot": true
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028"
+    },
+    {
+      "type": 0,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [
+        {
+          "id": "1544134695321600029",
+          "filename": "lantern (1).png",
+          "size": 11,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3",
+          "content_type": "image/png",
+          "width": 640,
+          "height": 480,
+          "saved_as": "2026-09-15 11.00.00 tin_whistle - lantern (1).png"
+        },
+        {
+          "id": "1544134695321600030",
+          "filename": "Zażółć gęślą.pdf",
+          "size": 8,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600030/Za%C5%BC%C3%B3%C5%82%C4%87%20g%C4%99%C5%9Bl%C4%85.pdf?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600030/Za%C5%BC%C3%B3%C5%82%C4%87%20g%C4%99%C5%9Bl%C4%85.pdf?ex=1&is=2&hm=3",
+          "content_type": "application/pdf",
+          "saved_as": "2026-09-15 11.00.00 tin_whistle - Zazolc gesla.pdf"
+        }
+      ],
+      "embeds": [],
+      "timestamp": "2026-09-15T09:00:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549344020889600031",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle",
+        "global_name": null,
+        "discriminator": "0",
+        "avatar": "99887766554433221100ffeeddccbbaa"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344020889600031"
+    },
+    {
+      "type": 0,
+      "content": "same picture",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [
+        {
+          "id": "1544134695321600032",
+          "filename": "lantern (1).png",
+          "size": 11,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3",
+          "content_type": "image/png",
+          "width": 640,
+          "height": 480,
+          "saved_as": "2026-09-15 11.01.00 marigold_fox - lantern (1).png"
+        }
+      ],
+      "embeds": [],
+      "timestamp": "2026-09-15T09:01:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549344272547840033",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344272547840033"
+    },
+    {
+      "type": 0,
+      "content": "clip and a missing one",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [
+        {
+          "id": "1544134695321600034",
+          "filename": "clip.mp4",
+          "size": 16,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3",
+          "content_type": "video/mp4",
+          "duration_secs": 3.25,
+          "waveform": "AAAA",
+          "saved_as": "2026-09-15 11.02.00 marigold_fox - clip.mp4"
+        },
+        {
+          "id": "1544134695321600035",
+          "filename": "lost.zip",
+          "size": 1536,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3",
+          "saved_as": "2026-09-15 11.02.00 marigold_fox - lost.zip"
+        }
+      ],
+      "embeds": [],
+      "timestamp": "2026-09-15T09:02:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549344524206080036",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344524206080036"
+    },
+    {
+      "type": 19,
+      "content": "answering",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T09:03:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549344775864320037",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle",
+        "global_name": null,
+        "discriminator": "4821",
+        "avatar": null
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_reference": {
+        "message_id": "1548966534032916504"
+      },
+      "referenced_message": {
+        "id": "1548966534032916504",
+        "content": "Morning! xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx🏮🏮",
+        "author": {
+          "id": "551312739532800002",
+          "username": "marigold_fox",
+          "global_name": "Marigold <3",
+          "discriminator": "0",
+          "avatar": "a_11223344556677889900aabbccddeeff"
+        },
+        "attachments": []
+      },
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344775864320037"
+    },
+    {
+      "type": 19,
+      "content": "answering a ghost",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T09:04:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549345027522560038",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle",
+        "global_name": null,
+        "discriminator": "4821",
+        "avatar": null
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "referenced_message": null,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549345027522560038"
+    },
+    {
+      "type": 7,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T10:00:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549359120384000039",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "1017705922560000006",
+        "username": "pebble_left",
+        "global_name": "Pebble",
+        "discriminator": "0",
+        "avatar": null
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549359120384000039"
+    },
+    {
+      "type": 6,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T10:01:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549359372042240040",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549359372042240040"
+    },
+    {
+      "type": 18,
+      "content": "which glue?",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T10:02:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549359623700480041",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549359623700480041"
+    },
+    {
+      "type": 0,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T11:00:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549374219878400043",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle",
+        "global_name": null,
+        "discriminator": "0",
+        "avatar": "99887766554433221100ffeeddccbbaa"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_snapshots": [
+        {
+          "message": {
+            "content": "forwarded text https://fwd.example.com/a_b",
+            "embeds": [],
+            "attachments": [
+              {
+                "id": "1544134695321600042",
+                "filename": "fwd.txt",
+                "size": 14,
+                "url": "https://cdn.discordapp.com/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3",
+                "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3",
+                "content_type": "text/plain; charset=utf-8",
+                "saved_as": "2026-09-15 13.00.00 tin_whistle - fwd.txt"
+              }
+            ],
+            "mentions": [],
+            "timestamp": "2026-09-01T00:00:00.000000+00:00"
+          }
+        }
+      ],
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549374219878400043"
+    },
+    {
+      "type": 0,
+      "content": "stickers + reactions <a:wave_hi:111222333444555666> <:lamp:111222333444555667>",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T12:00:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549389319372800044",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle",
+        "global_name": null,
+        "discriminator": "0",
+        "avatar": "99887766554433221100ffeeddccbbaa"
+      },
+      "pinned": true,
+      "mention_everyone": false,
+      "tts": false,
+      "sticker_items": [
+        {
+          "id": "900",
+          "name": "Wave \"hi\"",
+          "format_type": 1
+        },
+        {
+          "id": "901",
+          "name": "gif",
+          "format_type": 4
+        },
+        {
+          "id": "902",
+          "name": "lottie",
+          "format_type": 3
+        }
+      ],
+      "reactions": [
+        {
+          "emoji": {
+            "id": null,
+            "name": "🏮"
+          },
+          "count": 3
+        },
+        {
+          "emoji": {
+            "id": "111222333444555667",
+            "name": "lamp",
+            "animated": false
+          },
+          "count": 1
+        },
+        {
+          "emoji": {
+            "id": "111222333444555668",
+            "name": null,
+            "animated": true
+          },
+          "count": 2
+        }
+      ],
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549389319372800044"
+    },
+    {
+      "type": 0,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T12:30:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549396869120000045",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "poll": {
+        "question": {
+          "text": "Red or gold?"
+        },
+        "answers": [
+          {
+            "answer_id": 1,
+            "poll_media": {
+              "text": "Red"
+            }
+          },
+          {
+            "answer_id": 2,
+            "poll_media": {
+              "text": "Gold & more"
+            }
+          }
+        ],
+        "results": {
+          "is_finalized": false,
+          "answer_counts": [
+            {
+              "id": 2,
+              "count": 4,
+              "me_voted": false
+            }
+          ]
+        }
+      },
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549396869120000045"
+    },
+    {
+      "type": 0,
+      "content": "```js\nconst a = 1 < 2;\n```\nand `in <b> line`, [masked](https://masked.example.com/p) **https://bold.example.com**",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T12:31:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549397120778240046",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549397120778240046"
+    },
+    {
+      "type": 0,
+      "content": "before the clocks change",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-10-25T00:30:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1563711189811200047",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle",
+        "global_name": null,
+        "discriminator": "0",
+        "avatar": "99887766554433221100ffeeddccbbaa"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1563711189811200047"
+    },
+    {
+      "type": 0,
+      "content": "after the clocks change, https://example.com/a again, https://late.example.com",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-10-25T01:30:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1563726289305600048",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle",
+        "global_name": null,
+        "discriminator": "0",
+        "avatar": "99887766554433221100ffeeddccbbaa"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_url": "https://discord.com/channels/1335187891814400001/1335187900203008009/1563726289305600048"
+    }
+  ]
+}

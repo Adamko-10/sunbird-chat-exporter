@@ -1,0 +1,44 @@
+{
+  "channel": {
+    "id": "1335187900203008009",
+    "name": "Paper Lantern Club - general",
+    "guild_id": "1335187891814400001",
+    "type": 0
+  },
+  "exportedAt": "2026-12-02T12:34:56.789Z",
+  "range": {
+    "after": "2026-10-25T01:30:00.000Z",
+    "before": null
+  },
+  "onlyFrom": {
+    "id": "271911695155200004",
+    "username": "old_kettle"
+  },
+  "messageCount": 1,
+  "messages": [
+    {
+      "type": 0,
+      "content": "also new",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-12-01T19:00:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1577398881484800304",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle",
+        "global_name": null,
+        "discriminator": "4821",
+        "avatar": null
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    }
+  ]
+}

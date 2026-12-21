@@ -1,0 +1,143 @@
+==============================================================
+Guild: Paper Lantern Club
+Channel: general
+Topic: Talk about <lanterns> & paper
+==============================================================
+
+[9/14/26, 10:00 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1548966534032916504
+Morning! **Bold**, *thin*, __under__, ~~gone~~ and ||secret||
+
+
+[9/14/26, 10:02 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1548967036846080025
+second one, grouped
+with a line
+> quoted words
+# Big
+-# tiny
+
+
+[9/14/26, 10:09 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1548968798457954330
+not grouped anymore? <@731419508736000003> <@!1017705922560000006> <@551312739532800002> <@&1335550279680000007> <#1335187900203008012> <#123> <t:1789372800:R>
+
+
+[9/14/26, 11:59 PM] old_kettle#4821 | https://discord.com/channels/1335187891814400001/1335187900203008009/1549177922256896027
+links: https://example.com/a. (see https://example.org/wiki/Foo_(bar)) and <https://example.net/x?y=1&z=2>
+
+
+[9/15/26, 2:00 AM] BeaconBot#0042 | https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028
+
+
+{Embed}
+CI & co
+https://ci.example.com/12
+Build #12
+All **green**, see https://ci.example.com/12/log
+Time
+3m `12`s
+https://field.example.com/1
+https://proxy.example.com/t.png
+footer https://foot.example.com
+
+{Embed}
+https://img.example.com/i.png
+https://img.example.com/i.png
+
+{Embed}
+https://gif.example.com/v
+https://gif.example.com/v.png
+
+
+[9/15/26, 11:00 AM] tin_whistle | https://discord.com/channels/1335187891814400001/1335187900203008009/1549344020889600031
+
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3
+  saved as: 2026-09-15 11.00.00 tin_whistle - lantern (1).png
+https://cdn.discordapp.com/attachments/1/1544134695321600030/Za%C5%BC%C3%B3%C5%82%C4%87%20g%C4%99%C5%9Bl%C4%85.pdf?ex=1&is=2&hm=3
+  saved as: 2026-09-15 11.00.00 tin_whistle - Zazolc gesla.pdf
+
+
+[9/15/26, 11:01 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1549344272547840033
+same picture
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3
+  saved as: 2026-09-15 11.00.00 tin_whistle - lantern (1).png
+
+
+[9/15/26, 11:02 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1549344524206080036
+clip and a missing one
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3
+  saved as: 2026-09-15 11.02.00 marigold_fox - clip.mp4
+https://cdn.discordapp.com/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3
+  saved as: 2026-09-15 11.02.00 marigold_fox - lost.zip
+
+
+[9/15/26, 11:03 AM] old_kettle#4821 | https://discord.com/channels/1335187891814400001/1335187900203008009/1549344775864320037
+answering
+
+
+[9/15/26, 11:04 AM] old_kettle#4821 | https://discord.com/channels/1335187891814400001/1335187900203008009/1549345027522560038
+answering a ghost
+
+
+[9/15/26, 12:00 PM] pebble_left | https://discord.com/channels/1335187891814400001/1335187900203008009/1549359120384000039
+Joined the server.
+
+
+[9/15/26, 12:01 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1549359372042240040
+Pinned a message.
+
+
+[9/15/26, 12:02 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1549359623700480041
+Started a thread: which glue?
+
+
+[9/15/26, 1:00 PM] tin_whistle | https://discord.com/channels/1335187891814400001/1335187900203008009/1549374219878400043
+forwarded text https://fwd.example.com/a_b
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3
+  saved as: 2026-09-15 13.00.00 tin_whistle - fwd.txt
+
+
+[9/15/26, 2:00 PM] tin_whistle (pinned) | https://discord.com/channels/1335187891814400001/1335187900203008009/1549389319372800044
+stickers + reactions <a:wave_hi:111222333444555666> <:lamp:111222333444555667>
+
+{Stickers}
+https://media.discordapp.net/stickers/900.png
+https://media.discordapp.net/stickers/901.gif
+https://media.discordapp.net/stickers/902.json
+
+{Reactions}
+🏮 (3) lamp null (2)
+
+[9/15/26, 2:30 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1549396869120000045
+
+
+{Poll}
+Red or gold?
+- Red (0)
+- Gold & more (4)
+
+
+[9/15/26, 2:31 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008009/1549397120778240046
+```js
+const a = 1 < 2;
+```
+and `in <b> line`, [masked](https://masked.example.com/p) **https://bold.example.com**
+
+
+[10/25/26, 2:30 AM] tin_whistle | https://discord.com/channels/1335187891814400001/1335187900203008009/1563711189811200047
+before the clocks change
+
+
+[10/25/26, 2:30 AM] tin_whistle | https://discord.com/channels/1335187891814400001/1335187900203008009/1563726289305600048
+after the clocks change, https://example.com/a again, https://late.example.com
+
+
+==============================================================
+Exported 19 message(s)
+==============================================================

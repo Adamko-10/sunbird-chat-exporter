@@ -1,0 +1,65 @@
+==============================================================
+Guild: Paper Lantern Club
+Channel: general
+Topic: Talk about <lanterns> & paper
+Only messages from: marigold_fox
+==============================================================
+
+[9/14/26, 10:00 AM] marigold_fox
+Morning! **Bold**, *thin*, __under__, ~~gone~~ and ||secret||
+
+
+[9/14/26, 10:02 AM] marigold_fox
+second one, grouped
+with a line
+> quoted words
+# Big
+-# tiny
+
+
+[9/14/26, 10:09 AM] marigold_fox
+not grouped anymore? <@731419508736000003> <@!1017705922560000006> <@551312739532800002> <@&1335550279680000007> <#1335187900203008012> <#123> <t:1789372800:R>
+
+
+[9/15/26, 11:01 AM] marigold_fox
+same picture
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3
+
+
+[9/15/26, 11:02 AM] marigold_fox
+clip and a missing one
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3
+
+
+[9/15/26, 12:01 PM] marigold_fox
+Pinned a message.
+
+
+[9/15/26, 12:02 PM] marigold_fox
+Started a thread: which glue?
+
+
+[9/15/26, 2:30 PM] marigold_fox
+
+
+{Poll}
+Red or gold?
+- Red (0)
+- Gold & more (4)
+
+
+[9/15/26, 2:31 PM] marigold_fox
+```js
+const a = 1 < 2;
+```
+and `in <b> line`, [masked](https://masked.example.com/p) **https://bold.example.com**
+
+
+==============================================================
+Exported 9 message(s)
+==============================================================

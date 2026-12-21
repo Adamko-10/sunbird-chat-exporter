@@ -1,0 +1,3095 @@
+[
+ {
+  "text": "",
+  "links": []
+ },
+ {
+  "text": "see https://x.example.com/a.",
+  "links": [
+   "https://x.example.com/a"
+  ]
+ },
+ {
+  "text": "https://",
+  "links": []
+ },
+ {
+  "text": "https:///x",
+  "links": []
+ },
+ {
+  "text": "(https://en.example.org/wiki/Foo_(bar))",
+  "links": [
+   "https://en.example.org/wiki/Foo_(bar)"
+  ]
+ },
+ {
+  "text": "[t](https://a.example.com/b)",
+  "links": [
+   "https://a.example.com/b"
+  ]
+ },
+ {
+  "text": "||https://a.example.com||",
+  "links": [
+   "https://a.example.com"
+  ]
+ },
+ {
+  "text": "~]ż?q=1&r=2example.com[*",
+  "links": []
+ },
+ {
+  "text": ",(`?q=1&r=2//*'~https://|",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "\\~|]<//HTTPS://",
+  "links": []
+ },
+ {
+  "text": "*https://http|",
+  "links": [
+   "https://http"
+  ]
+ },
+ {
+  "text": "`//`/a_b!https://🏮/a_b//",
+  "links": [
+   "https://🏮/a_b//"
+  ]
+ },
+ {
+  "text": "][HTTPS://http://,http://example.com",
+  "links": [
+   "HTTPS://http://,http://example.com"
+  ]
+ },
+ {
+  "text": "#x#xż]]ż",
+  "links": []
+ },
+ {
+  "text": "[)example.comexample.com//>",
+  "links": []
+ },
+ {
+  "text": ",<",
+  "links": []
+ },
+ {
+  "text": "//\\🏮",
+  "links": []
+ },
+ {
+  "text": "]:httpexample.comhttps://",
+  "links": []
+ },
+ {
+  "text": "~\\'\\🏮//http",
+  "links": []
+ },
+ {
+  "text": "ż",
+  "links": []
+ },
+ {
+  "text": "~~🏮#x#x🏮http,",
+  "links": []
+ },
+ {
+  "text": "🏮https://?q=1&r=2.<,<",
+  "links": [
+   "https://?q=1&r=2"
+  ]
+ },
+ {
+  "text": "http://.>http *HTTPS://|",
+  "links": []
+ },
+ {
+  "text": ">#x[\\\nhttps:////",
+  "links": []
+ },
+ {
+  "text": ")",
+  "links": []
+ },
+ {
+  "text": "#x:",
+  "links": []
+ },
+ {
+  "text": ":",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2)http/a_b🏮]>'",
+  "links": []
+ },
+ {
+  "text": "\nhttps://",
+  "links": []
+ },
+ {
+  "text": "http://)/a_b#xexample.com~",
+  "links": [
+   "http://)/a_b#xexample.com"
+  ]
+ },
+ {
+  "text": "HTTPS://)(/a_b)//",
+  "links": [
+   "HTTPS://)(/a_b)//"
+  ]
+ },
+ {
+  "text": "http://",
+  "links": []
+ },
+ {
+  "text": ".|",
+  "links": []
+ },
+ {
+  "text": ":",
+  "links": []
+ },
+ {
+  "text": "[#x]]",
+  "links": []
+ },
+ {
+  "text": "'",
+  "links": []
+ },
+ {
+  "text": "example.comhttp`//|",
+  "links": []
+ },
+ {
+  "text": "]http[(ż/a_b|http://HTTPS://",
+  "links": [
+   "http://HTTPS://"
+  ]
+ },
+ {
+  "text": "/a_b.|żhttp>~",
+  "links": []
+ },
+ {
+  "text": "\n.<http#xHTTPS://ż🏮",
+  "links": [
+   "HTTPS://ż🏮"
+  ]
+ },
+ {
+  "text": ">HTTPS://",
+  "links": []
+ },
+ {
+  "text": "http| 🏮<|example.com",
+  "links": []
+ },
+ {
+  "text": "`//['HTTPS://\n~",
+  "links": []
+ },
+ {
+  "text": "<http://🏮\n🏮>\n",
+  "links": [
+   "http://🏮"
+  ]
+ },
+ {
+  "text": "*(?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "~*>http[~\nHTTPS://.http://",
+  "links": [
+   "HTTPS://.http://"
+  ]
+ },
+ {
+  "text": "`//.\\[https://*)`~",
+  "links": []
+ },
+ {
+  "text": "[\\https://[/a_b#x\n)|//",
+  "links": [
+   "https://[/a_b#x"
+  ]
+ },
+ {
+  "text": "/a_b#x*.#x(",
+  "links": []
+ },
+ {
+  "text": ".]//[",
+  "links": []
+ },
+ {
+  "text": " ż~|//:|https://`",
+  "links": []
+ },
+ {
+  "text": "🏮]?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "http://~https://:,!?q=1&r=2 ",
+  "links": [
+   "http://~https://:,!?q=1&r=2"
+  ]
+ },
+ {
+  "text": "`\\",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2<!",
+  "links": []
+ },
+ {
+  "text": "](🏮:,",
+  "links": []
+ },
+ {
+  "text": "https://<#x<.",
+  "links": []
+ },
+ {
+  "text": "'~ )\\#x'",
+  "links": []
+ },
+ {
+  "text": "()#xHTTPS://[ \n",
+  "links": [
+   "HTTPS://["
+  ]
+ },
+ {
+  "text": "example.com//. /a_b\\`>\n*",
+  "links": []
+ },
+ {
+  "text": "~*> \n'<",
+  "links": []
+ },
+ {
+  "text": "]?q=1&r=2//https:// [http://",
+  "links": []
+ },
+ {
+  "text": ":",
+  "links": []
+ },
+ {
+  "text": "🏮,,]#x",
+  "links": []
+ },
+ {
+  "text": "<*",
+  "links": []
+ },
+ {
+  "text": "HTTPS://]]~HTTPS://żHTTPS://🏮,~",
+  "links": [
+   "HTTPS://]]~HTTPS://żHTTPS://🏮"
+  ]
+ },
+ {
+  "text": "] ż>HTTPS://\\",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2//#x,'🏮/a_b]!,",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2(.https://|[/a_b",
+  "links": []
+ },
+ {
+  "text": "[http://((/a_b?q=1&r=2!#x",
+  "links": [
+   "http://((/a_b?q=1&r=2!#x"
+  ]
+ },
+ {
+  "text": "]",
+  "links": []
+ },
+ {
+  "text": "https://`\\ **?q=1&r=2#x",
+  "links": []
+ },
+ {
+  "text": "http://?q=1&r=2.",
+  "links": [
+   "http://?q=1&r=2"
+  ]
+ },
+ {
+  "text": ">'*http:// ]",
+  "links": []
+ },
+ {
+  "text": "httphttps://",
+  "links": []
+ },
+ {
+  "text": "https://\\)[[//|",
+  "links": []
+ },
+ {
+  "text": "|\n~httpHTTPS://HTTPS://🏮>':",
+  "links": [
+   "HTTPS://HTTPS://🏮"
+  ]
+ },
+ {
+  "text": "'",
+  "links": []
+ },
+ {
+  "text": "~\n🏮?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "[//",
+  "links": []
+ },
+ {
+  "text": "*",
+  "links": []
+ },
+ {
+  "text": ".'!*!)<https://",
+  "links": []
+ },
+ {
+  "text": "~`//*",
+  "links": []
+ },
+ {
+  "text": "example.com#x'*\\ż\n\n\\",
+  "links": []
+ },
+ {
+  "text": "\n .[",
+  "links": []
+ },
+ {
+  "text": "ż/a_b",
+  "links": []
+ },
+ {
+  "text": "🏮[",
+  "links": []
+ },
+ {
+  "text": " <,|http://example.com\\example.com.",
+  "links": [
+   "http://example.com"
+  ]
+ },
+ {
+  "text": "#x|",
+  "links": []
+ },
+ {
+  "text": "|http://?q=1&r=2<][http://*",
+  "links": [
+   "http://?q=1&r=2"
+  ]
+ },
+ {
+  "text": ")example.com",
+  "links": []
+ },
+ {
+  "text": "https://`?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "]`.'!>HTTPS://",
+  "links": []
+ },
+ {
+  "text": ".//(HTTPS://\\?q=1&r=2HTTPS://.>",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2,",
+  "links": []
+ },
+ {
+  "text": "https://:]~\n.",
+  "links": []
+ },
+ {
+  "text": "/a_b>http<:.🏮(http://~",
+  "links": []
+ },
+ {
+  "text": "example.com[?q=1&r=2!<żhttps://:,#x",
+  "links": [
+   "https://:,#x"
+  ]
+ },
+ {
+  "text": "https://(example.com~ ",
+  "links": [
+   "https://(example.com"
+  ]
+ },
+ {
+  "text": "]\n',//<)(:#x",
+  "links": []
+ },
+ {
+  "text": " https://:'~ż",
+  "links": []
+ },
+ {
+  "text": "*example.com[(]ż~",
+  "links": []
+ },
+ {
+  "text": "//?q=1&r=2example.com`?q=1&r=2~*",
+  "links": []
+ },
+ {
+  "text": "example.comHTTPS://",
+  "links": []
+ },
+ {
+  "text": "https://.?q=1&r=2example.comż",
+  "links": [
+   "https://.?q=1&r=2example.comż"
+  ]
+ },
+ {
+  "text": "https://'",
+  "links": []
+ },
+ {
+  "text": "//>HTTPS://🏮//': ",
+  "links": [
+   "HTTPS://🏮//"
+  ]
+ },
+ {
+  "text": "////",
+  "links": []
+ },
+ {
+  "text": "https://|?q=1&r=2\n/a_b:'http",
+  "links": []
+ },
+ {
+  "text": "'?q=1&r=2[https://🏮?q=1&r=2>,(",
+  "links": [
+   "https://🏮?q=1&r=2"
+  ]
+ },
+ {
+  "text": "/a_b)(]http://",
+  "links": []
+ },
+ {
+  "text": "🏮żHTTPS://*https://|>>",
+  "links": [
+   "HTTPS://*https://"
+  ]
+ },
+ {
+  "text": ".#x| ~`",
+  "links": []
+ },
+ {
+  "text": ":http<http",
+  "links": []
+ },
+ {
+  "text": "*`.*!http://.",
+  "links": []
+ },
+ {
+  "text": "HTTPS://http:///a_b!?q=1&r=2////\\",
+  "links": [
+   "HTTPS://http:///a_b!?q=1&r=2////"
+  ]
+ },
+ {
+  "text": "http~<\n][",
+  "links": []
+ },
+ {
+  "text": "!>)>",
+  "links": []
+ },
+ {
+  "text": "<> >ż!",
+  "links": []
+ },
+ {
+  "text": "/a_b,)żhttp<https://~",
+  "links": []
+ },
+ {
+  "text": ")http://>)example.com//|/a_b#x",
+  "links": []
+ },
+ {
+  "text": "[\n[>\n<.]",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2|?q=1&r=2(`['example.com#x?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "\n\\ \\HTTPS://~\n[<?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": ",(🏮http://>'//!\\",
+  "links": []
+ },
+ {
+  "text": "!)([.~",
+  "links": []
+ },
+ {
+  "text": "~:🏮]`example.com",
+  "links": []
+ },
+ {
+  "text": "|\\",
+  "links": []
+ },
+ {
+  "text": "HTTPS://*:http",
+  "links": [
+   "HTTPS://*:http"
+  ]
+ },
+ {
+  "text": "?q=1&r=2~ż<\n* >>]",
+  "links": []
+ },
+ {
+  "text": "\\https://\n/a_b:?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "(<example.comexample.com.\n[<",
+  "links": []
+ },
+ {
+  "text": "//>https://",
+  "links": []
+ },
+ {
+  "text": "\n,~//)'",
+  "links": []
+ },
+ {
+  "text": "//,https://< http(HTTPS://",
+  "links": []
+ },
+ {
+  "text": "[],!https://'\n:.*",
+  "links": []
+ },
+ {
+  "text": ",,|//|:",
+  "links": []
+ },
+ {
+  "text": "<)[// :",
+  "links": []
+ },
+ {
+  "text": "http://,(",
+  "links": [
+   "http://,("
+  ]
+ },
+ {
+  "text": "?q=1&r=2example.com\\\n.`]https://|",
+  "links": []
+ },
+ {
+  "text": "ż, !example.comhttp*",
+  "links": []
+ },
+ {
+  "text": "example.com~`)#x #x",
+  "links": []
+ },
+ {
+  "text": "]example.comHTTPS://http://.>",
+  "links": [
+   "HTTPS://http://"
+  ]
+ },
+ {
+  "text": " >🏮",
+  "links": []
+ },
+ {
+  "text": ":,https:////https://",
+  "links": []
+ },
+ {
+  "text": "ż>example.com:\\|.*<",
+  "links": []
+ },
+ {
+  "text": "`|.!",
+  "links": []
+ },
+ {
+  "text": "|?q=1&r=2`",
+  "links": []
+ },
+ {
+  "text": "*.<////.[",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2https://?q=1&r=2ż",
+  "links": [
+   "https://?q=1&r=2ż"
+  ]
+ },
+ {
+  "text": "example.com",
+  "links": []
+ },
+ {
+  "text": "https:// example.com >!",
+  "links": []
+ },
+ {
+  "text": "/a_b~?q=1&r=2!>>|",
+  "links": []
+ },
+ {
+  "text": ">ż~HTTPS://http://<//(",
+  "links": [
+   "HTTPS://http://"
+  ]
+ },
+ {
+  "text": "//\\\n\n\n/a_bhttp://http://<🏮",
+  "links": [
+   "http://http://"
+  ]
+ },
+ {
+  "text": "?q=1&r=2#x|\n`ż~!",
+  "links": []
+ },
+ {
+  "text": ">🏮>\\/a_bexample.com[#x[🏮",
+  "links": []
+ },
+ {
+  "text": "🏮HTTPS://http://",
+  "links": [
+   "HTTPS://http://"
+  ]
+ },
+ {
+  "text": "HTTPS://http//HTTPS://",
+  "links": [
+   "HTTPS://http//HTTPS://"
+  ]
+ },
+ {
+  "text": "*]//\\[http/a_b>HTTPS://>",
+  "links": []
+ },
+ {
+  "text": "*/a_b🏮(",
+  "links": []
+ },
+ {
+  "text": "'!>http<:?q=1&r=2:http]",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "\\`<",
+  "links": []
+ },
+ {
+  "text": "]",
+  "links": []
+ },
+ {
+  "text": "*HTTPS://?q=1&r=2",
+  "links": [
+   "HTTPS://?q=1&r=2"
+  ]
+ },
+ {
+  "text": "*",
+  "links": []
+ },
+ {
+  "text": "http'~]:🏮\\//",
+  "links": []
+ },
+ {
+  "text": ",ż\\",
+  "links": []
+ },
+ {
+  "text": "🏮>🏮 ]\\",
+  "links": []
+ },
+ {
+  "text": "*?q=1&r=2?q=1&r=2#x]<",
+  "links": []
+ },
+ {
+  "text": ",HTTPS://~'!http://",
+  "links": []
+ },
+ {
+  "text": ">,#x!)\\httpHTTPS://|",
+  "links": []
+ },
+ {
+  "text": "],[//.!",
+  "links": []
+ },
+ {
+  "text": "http:////example.com#xż//",
+  "links": []
+ },
+ {
+  "text": "~)#x!|`🏮",
+  "links": []
+ },
+ {
+  "text": "/a_b`",
+  "links": []
+ },
+ {
+  "text": ".example.com:",
+  "links": []
+ },
+ {
+  "text": "example.com",
+  "links": []
+ },
+ {
+  "text": "'https://|",
+  "links": []
+ },
+ {
+  "text": "🏮[http://\n?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "🏮httpHTTPS:///a_b\\http://!//",
+  "links": [
+   "http://!//"
+  ]
+ },
+ {
+  "text": "|)`https://http",
+  "links": [
+   "https://http"
+  ]
+ },
+ {
+  "text": "]`.*",
+  "links": []
+ },
+ {
+  "text": "),example.com",
+  "links": []
+ },
+ {
+  "text": "~example.com",
+  "links": []
+ },
+ {
+  "text": " *",
+  "links": []
+ },
+ {
+  "text": "//,*🏮)\nhttp://>,",
+  "links": []
+ },
+ {
+  "text": ">/a_b]\\<",
+  "links": []
+ },
+ {
+  "text": "'!*(/a_b",
+  "links": []
+ },
+ {
+  "text": "]",
+  "links": []
+ },
+ {
+  "text": "/a_bhttp:// |/a_b\n<#x/a_b",
+  "links": []
+ },
+ {
+  "text": "http://https://[#x",
+  "links": [
+   "http://https://[#x"
+  ]
+ },
+ {
+  "text": "*/a_b|https://?q=1&r=2:🏮|",
+  "links": [
+   "https://?q=1&r=2:🏮"
+  ]
+ },
+ {
+  "text": "\n> https://]http://ż~",
+  "links": [
+   "https://]http://ż"
+  ]
+ },
+ {
+  "text": "ż'> \n//",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2>>HTTPS://~#x:",
+  "links": [
+   "HTTPS://~#x"
+  ]
+ },
+ {
+  "text": "#x",
+  "links": []
+ },
+ {
+  "text": "~/a_b<>**",
+  "links": []
+ },
+ {
+  "text": "'/a_b.) (HTTPS://",
+  "links": []
+ },
+ {
+  "text": "(https://",
+  "links": []
+ },
+ {
+  "text": "httpHTTPS://`",
+  "links": []
+ },
+ {
+  "text": ">http~\n:<>*",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "*<ż:\n",
+  "links": []
+ },
+ {
+  "text": "🏮httpexample.com[*~:",
+  "links": []
+ },
+ {
+  "text": "\n.",
+  "links": []
+ },
+ {
+  "text": "~`. #x:",
+  "links": []
+ },
+ {
+  "text": "\n<",
+  "links": []
+ },
+ {
+  "text": ".*:!(/a_b\n*",
+  "links": []
+ },
+ {
+  "text": "~ *)🏮,|żHTTPS://\n",
+  "links": []
+ },
+ {
+  "text": "')|',ż[//",
+  "links": []
+ },
+ {
+  "text": ".HTTPS://)example.com?q=1&r=2",
+  "links": [
+   "HTTPS://)example.com?q=1&r=2"
+  ]
+ },
+ {
+  "text": ",",
+  "links": []
+ },
+ {
+  "text": "~|\n\n\n",
+  "links": []
+ },
+ {
+  "text": "http🏮https://|//?q=1&r=2''|",
+  "links": []
+ },
+ {
+  "text": ")",
+  "links": []
+ },
+ {
+  "text": "/a_b`🏮http://",
+  "links": []
+ },
+ {
+  "text": "HTTPS://!",
+  "links": []
+ },
+ {
+  "text": "httphttp//",
+  "links": []
+ },
+ {
+  "text": "\\",
+  "links": []
+ },
+ {
+  "text": "(\\?q=1&r=2~|'>",
+  "links": []
+ },
+ {
+  "text": "`[|https:////*",
+  "links": []
+ },
+ {
+  "text": "HTTPS://<//'! 🏮#x",
+  "links": []
+ },
+ {
+  "text": "\\",
+  "links": []
+ },
+ {
+  "text": ")https://[",
+  "links": [
+   "https://["
+  ]
+ },
+ {
+  "text": "#x?q=1&r=2HTTPS://.)",
+  "links": []
+ },
+ {
+  "text": ".#x~",
+  "links": []
+ },
+ {
+  "text": ",https:///a_b`()|",
+  "links": []
+ },
+ {
+  "text": ":!]//http~https://http!",
+  "links": [
+   "https://http"
+  ]
+ },
+ {
+  "text": ")//",
+  "links": []
+ },
+ {
+  "text": "https://(\\!",
+  "links": [
+   "https://("
+  ]
+ },
+ {
+  "text": "..|https://~(>,[",
+  "links": [
+   "https://~("
+  ]
+ },
+ {
+  "text": "!http[?q=1&r=2(|:",
+  "links": []
+ },
+ {
+  "text": " http://!example.com ~<\n🏮",
+  "links": [
+   "http://!example.com"
+  ]
+ },
+ {
+  "text": ".)<)",
+  "links": []
+ },
+ {
+  "text": "`",
+  "links": []
+ },
+ {
+  "text": "~//https://!~|*]",
+  "links": []
+ },
+ {
+  "text": "<//HTTPS://",
+  "links": []
+ },
+ {
+  "text": ":<<<,'example.comhttp://",
+  "links": []
+ },
+ {
+  "text": ",żż",
+  "links": []
+ },
+ {
+  "text": "[https://[🏮)#x`\n>\\",
+  "links": [
+   "https://[🏮)#x"
+  ]
+ },
+ {
+  "text": "?q=1&r=2#x~/a_b🏮)http://",
+  "links": []
+ },
+ {
+  "text": "[.",
+  "links": []
+ },
+ {
+  "text": "/a_b` //)?q=1&r=2https://,",
+  "links": []
+ },
+ {
+  "text": "🏮~🏮>:\\",
+  "links": []
+ },
+ {
+  "text": "(?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "\n",
+  "links": []
+ },
+ {
+  "text": ".<",
+  "links": []
+ },
+ {
+  "text": "> http]",
+  "links": []
+ },
+ {
+  "text": "http://#x. ",
+  "links": [
+   "http://#x"
+  ]
+ },
+ {
+  "text": ".",
+  "links": []
+ },
+ {
+  "text": "example.comhttps://]\\\n[\n:",
+  "links": []
+ },
+ {
+  "text": "https://]!#x).http://[>//",
+  "links": [
+   "https://]!#x).http://["
+  ]
+ },
+ {
+  "text": ")(.🏮((,( /a_b",
+  "links": []
+ },
+ {
+  "text": "'*.🏮>",
+  "links": []
+ },
+ {
+  "text": "*~ż*żhttp:// ",
+  "links": []
+ },
+ {
+  "text": "\\#x////!~",
+  "links": []
+ },
+ {
+  "text": ".?q=1&r=2https://]http://>[ ",
+  "links": [
+   "https://]http://"
+  ]
+ },
+ {
+  "text": "<",
+  "links": []
+ },
+ {
+  "text": "ż<🏮http://",
+  "links": []
+ },
+ {
+  "text": ":)ż/a_bexample.com\n*,~http",
+  "links": []
+ },
+ {
+  "text": "<[HTTPS://\\#x>HTTPS://",
+  "links": []
+ },
+ {
+  "text": "\\ ",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2:example.com ",
+  "links": []
+ },
+ {
+  "text": "🏮/a_b<\\>",
+  "links": []
+ },
+ {
+  "text": "🏮*ż||<",
+  "links": []
+ },
+ {
+  "text": "🏮:'\\(>http://",
+  "links": []
+ },
+ {
+  "text": "//`,[http'",
+  "links": []
+ },
+ {
+  "text": ").?q=1&r=2\n",
+  "links": []
+ },
+ {
+  "text": ">",
+  "links": []
+ },
+ {
+  "text": "🏮(//?q=1&r=2ż",
+  "links": []
+ },
+ {
+  "text": "httpż🏮! ż>:",
+  "links": []
+ },
+ {
+  "text": "|:",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2\\\n[http//\\\\/a_b",
+  "links": []
+ },
+ {
+  "text": "HTTPS://.ż#x)'.~//\n",
+  "links": [
+   "HTTPS://.ż#x"
+  ]
+ },
+ {
+  "text": "|",
+  "links": []
+ },
+ {
+  "text": ">?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "ż'http(~!\\.'/a_b",
+  "links": []
+ },
+ {
+  "text": "]/a_b`http",
+  "links": []
+ },
+ {
+  "text": "<",
+  "links": []
+ },
+ {
+  "text": ",",
+  "links": []
+ },
+ {
+  "text": ")~<http",
+  "links": []
+ },
+ {
+  "text": "]`example.com>httphttp:////~",
+  "links": []
+ },
+ {
+  "text": "(~",
+  "links": []
+ },
+ {
+  "text": " ?q=1&r=2?q=1&r=2http~<]?q=1&r=2ż",
+  "links": []
+ },
+ {
+  "text": ":*",
+  "links": []
+ },
+ {
+  "text": "~ż!/a_b",
+  "links": []
+ },
+ {
+  "text": "~ ",
+  "links": []
+ },
+ {
+  "text": "ż[([*",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2~* ",
+  "links": []
+ },
+ {
+  "text": "HTTPS://\\],\n#x  )",
+  "links": []
+ },
+ {
+  "text": "[HTTPS://>#xhttps://|\\#x",
+  "links": []
+ },
+ {
+  "text": ".'[ ?q=1&r=2:(http://",
+  "links": []
+ },
+ {
+  "text": "!",
+  "links": []
+ },
+ {
+  "text": "\n",
+  "links": []
+ },
+ {
+  "text": "https://żhttp",
+  "links": [
+   "https://żhttp"
+  ]
+ },
+ {
+  "text": "~ !",
+  "links": []
+ },
+ {
+  "text": ">]#x",
+  "links": []
+ },
+ {
+  "text": "~>!\n🏮~#x)http://",
+  "links": []
+ },
+ {
+  "text": "~#xhttp:////\\*",
+  "links": []
+ },
+ {
+  "text": " |",
+  "links": []
+ },
+ {
+  "text": "],",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2<.'",
+  "links": []
+ },
+ {
+  "text": "<\\",
+  "links": []
+ },
+ {
+  "text": "]\n http):",
+  "links": []
+ },
+ {
+  "text": "]",
+  "links": []
+ },
+ {
+  "text": "~🏮\\#xhttp(#xhttp://",
+  "links": []
+ },
+ {
+  "text": "],http",
+  "links": []
+ },
+ {
+  "text": "//http),/a_b!`.",
+  "links": []
+ },
+ {
+  "text": "example.comhttpHTTPS:///a_b*//*[",
+  "links": []
+ },
+ {
+  "text": "#xhttps://http://`",
+  "links": [
+   "https://http://"
+  ]
+ },
+ {
+  "text": "🏮",
+  "links": []
+ },
+ {
+  "text": "#x<http://[])",
+  "links": [
+   "http://[]"
+  ]
+ },
+ {
+  "text": "//)'/a_bhttp://\n [`https://",
+  "links": []
+ },
+ {
+  "text": "!<example.com`\nhttps://http://]https://,",
+  "links": [
+   "https://http://]https://"
+  ]
+ },
+ {
+  "text": ".https://#xhttps://]'\n)🏮🏮",
+  "links": [
+   "https://#xhttps://"
+  ]
+ },
+ {
+  "text": "[)\\,HTTPS:// ",
+  "links": []
+ },
+ {
+  "text": ": http://",
+  "links": []
+ },
+ {
+  "text": "#x|,\n",
+  "links": []
+ },
+ {
+  "text": "\\'?q=1&r=2🏮~)HTTPS://http://",
+  "links": [
+   "HTTPS://http://"
+  ]
+ },
+ {
+  "text": "?q=1&r=2example.com(https://?q=1&r=2HTTPS://['",
+  "links": [
+   "https://?q=1&r=2HTTPS://["
+  ]
+ },
+ {
+  "text": ":<:",
+  "links": []
+ },
+ {
+  "text": "🏮:|",
+  "links": []
+ },
+ {
+  "text": "*http://example.com?q=1&r=2)#x,http",
+  "links": [
+   "http://example.com?q=1&r=2)#x,http"
+  ]
+ },
+ {
+  "text": "`(`).:(*(",
+  "links": []
+ },
+ {
+  "text": "//\nHTTPS://~]http(\nhttp<",
+  "links": [
+   "HTTPS://~]http("
+  ]
+ },
+ {
+  "text": "|!))ż..",
+  "links": []
+ },
+ {
+  "text": "]",
+  "links": []
+ },
+ {
+  "text": "~`)",
+  "links": []
+ },
+ {
+  "text": "'http:// !",
+  "links": []
+ },
+ {
+  "text": "<> ]http://example.comexample.com",
+  "links": [
+   "http://example.comexample.com"
+  ]
+ },
+ {
+  "text": "~ż#x)>ż,~\n🏮",
+  "links": []
+ },
+ {
+  "text": "*')ż",
+  "links": []
+ },
+ {
+  "text": "||>'*[\\> ",
+  "links": []
+ },
+ {
+  "text": "|ż.#x\\,?q=1&r=2:",
+  "links": []
+ },
+ {
+  "text": "'[?q=1&r=2<🏮`,>🏮http",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2http://,|,example.com)",
+  "links": []
+ },
+ {
+  "text": "https://|*//.!/a_b#x",
+  "links": []
+ },
+ {
+  "text": "https://*.[*[)http://:",
+  "links": [
+   "https://*.[*[)http://"
+  ]
+ },
+ {
+  "text": ":",
+  "links": []
+ },
+ {
+  "text": "ż*[[[",
+  "links": []
+ },
+ {
+  "text": "!*HTTPS://:/a_b~ ( http://",
+  "links": [
+   "HTTPS://:/a_b"
+  ]
+ },
+ {
+  "text": "!<http://#x/a_b~?q=1&r=2!!",
+  "links": [
+   "http://#x/a_b~?q=1&r=2"
+  ]
+ },
+ {
+  "text": "?q=1&r=2,,/a_b,!#x",
+  "links": []
+ },
+ {
+  "text": "~#x:",
+  "links": []
+ },
+ {
+  "text": "http//(#x.",
+  "links": []
+ },
+ {
+  "text": "'|.https://example.com/a_b 🏮",
+  "links": [
+   "https://example.com/a_b"
+  ]
+ },
+ {
+  "text": "?q=1&r=2).|?q=1&r=2http://",
+  "links": []
+ },
+ {
+  "text": "🏮*> 🏮[https://",
+  "links": []
+ },
+ {
+  "text": "/a_b🏮)~'example.com",
+  "links": []
+ },
+ {
+  "text": "|",
+  "links": []
+ },
+ {
+  "text": "|HTTPS://ż>\\#xhttps://\\?q=1&r=2",
+  "links": [
+   "HTTPS://ż"
+  ]
+ },
+ {
+  "text": "`,(example.com,`<]",
+  "links": []
+ },
+ {
+  "text": "!`HTTPS:///a_b` \\ż",
+  "links": []
+ },
+ {
+  "text": "/a_b/a_b/a_b!",
+  "links": []
+ },
+ {
+  "text": ":http://?q=1&r=2",
+  "links": [
+   "http://?q=1&r=2"
+  ]
+ },
+ {
+  "text": ",",
+  "links": []
+ },
+ {
+  "text": "~",
+  "links": []
+ },
+ {
+  "text": " #xhttp://example.com<",
+  "links": [
+   "http://example.com"
+  ]
+ },
+ {
+  "text": ")//|http(http:////,<",
+  "links": []
+ },
+ {
+  "text": ":*",
+  "links": []
+ },
+ {
+  "text": "http://*",
+  "links": []
+ },
+ {
+  "text": "#x.",
+  "links": []
+ },
+ {
+  "text": "'!#x",
+  "links": []
+ },
+ {
+  "text": "\n//http://#x?q=1&r=2*~http://",
+  "links": [
+   "http://#x?q=1&r=2*~http://"
+  ]
+ },
+ {
+  "text": "/a_b' >https://",
+  "links": []
+ },
+ {
+  "text": "| //<🏮[//example.com?q=1&r=2(",
+  "links": []
+ },
+ {
+  "text": "*\n",
+  "links": []
+ },
+ {
+  "text": "([\n*.~,'🏮)",
+  "links": []
+ },
+ {
+  "text": "!/a_bhttp#x",
+  "links": []
+ },
+ {
+  "text": "',http://! example.com",
+  "links": []
+ },
+ {
+  "text": "http|example.com:example.comhttps://?q=1&r=2?q=1&r=2,'",
+  "links": [
+   "https://?q=1&r=2?q=1&r=2"
+  ]
+ },
+ {
+  "text": "[~",
+  "links": []
+ },
+ {
+  "text": ")[HTTPS://*<|`)",
+  "links": []
+ },
+ {
+  "text": "#x#x,\n",
+  "links": []
+ },
+ {
+  "text": " HTTPS://?q=1&r=2example.comż[\\]]",
+  "links": [
+   "HTTPS://?q=1&r=2example.comż["
+  ]
+ },
+ {
+  "text": ")/a_b<",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2'>:``http://>'ż",
+  "links": []
+ },
+ {
+  "text": ".'\n[!<(<!",
+  "links": []
+ },
+ {
+  "text": "#x//`(",
+  "links": []
+ },
+ {
+  "text": "\n)example.comHTTPS://",
+  "links": []
+ },
+ {
+  "text": "/a_b#x🏮\nexample.comhttps://\\",
+  "links": []
+ },
+ {
+  "text": "))` http'",
+  "links": []
+ },
+ {
+  "text": "(?q=1&r=2,''",
+  "links": []
+ },
+ {
+  "text": "]🏮/a_bż]<",
+  "links": []
+ },
+ {
+  "text": " ()~'",
+  "links": []
+ },
+ {
+  "text": "🏮\n]~<>`",
+  "links": []
+ },
+ {
+  "text": "ż.\n",
+  "links": []
+ },
+ {
+  "text": "`'],HTTPS://https://.",
+  "links": [
+   "HTTPS://https://"
+  ]
+ },
+ {
+  "text": "example.comhttp://[/a_b).\n//,\\",
+  "links": [
+   "http://[/a_b"
+  ]
+ },
+ {
+  "text": "(>ż:http://",
+  "links": []
+ },
+ {
+  "text": "https://><~//'.",
+  "links": []
+ },
+ {
+  "text": ",\\HTTPS://)",
+  "links": []
+ },
+ {
+  "text": "':..*'`",
+  "links": []
+ },
+ {
+  "text": "HTTPS://]~:#x]  ",
+  "links": [
+   "HTTPS://]~:#x"
+  ]
+ },
+ {
+  "text": ").#x\n🏮*[(|",
+  "links": []
+ },
+ {
+  "text": "\n:!>",
+  "links": []
+ },
+ {
+  "text": "https://(",
+  "links": [
+   "https://("
+  ]
+ },
+ {
+  "text": "HTTPS://#x\\/a_b",
+  "links": [
+   "HTTPS://#x"
+  ]
+ },
+ {
+  "text": "https://ż`<https://example.com,>/a_bhttp://",
+  "links": [
+   "https://ż",
+   "https://example.com"
+  ]
+ },
+ {
+  "text": "\\(http://",
+  "links": []
+ },
+ {
+  "text": "]~[https://[\n.`~>",
+  "links": [
+   "https://["
+  ]
+ },
+ {
+  "text": " example.com//~",
+  "links": []
+ },
+ {
+  "text": "(|#x:[",
+  "links": []
+ },
+ {
+  "text": ">~]!example.com\\:",
+  "links": []
+ },
+ {
+  "text": ",*",
+  "links": []
+ },
+ {
+  "text": "example.com|example.com>",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2`/a_b/a_b",
+  "links": []
+ },
+ {
+  "text": "ż:]* `🏮https://#x",
+  "links": [
+   "https://#x"
+  ]
+ },
+ {
+  "text": "//🏮*\n,*//ż",
+  "links": []
+ },
+ {
+  "text": ":",
+  "links": []
+ },
+ {
+  "text": "~🏮,\\//",
+  "links": []
+ },
+ {
+  "text": ".//>",
+  "links": []
+ },
+ {
+  "text": "#x<",
+  "links": []
+ },
+ {
+  "text": "`HTTPS://'",
+  "links": []
+ },
+ {
+  "text": "https://https://)>http://|\n~",
+  "links": [
+   "https://https://"
+  ]
+ },
+ {
+  "text": "ż(<|",
+  "links": []
+ },
+ {
+  "text": "[]",
+  "links": []
+ },
+ {
+  "text": "\\]HTTPS://HTTPS://|https://https://",
+  "links": [
+   "HTTPS://HTTPS://",
+   "https://https://"
+  ]
+ },
+ {
+  "text": "[*:!https://.",
+  "links": []
+ },
+ {
+  "text": "#xhttp://~",
+  "links": []
+ },
+ {
+  "text": "\n🏮ż[]http://",
+  "links": []
+ },
+ {
+  "text": ":,)#x!http://[http://",
+  "links": [
+   "http://[http://"
+  ]
+ },
+ {
+  "text": "!*ż#xexample.comhttp",
+  "links": []
+ },
+ {
+  "text": "\\\n//<>\\http|",
+  "links": []
+ },
+ {
+  "text": "]http://ż~",
+  "links": [
+   "http://ż"
+  ]
+ },
+ {
+  "text": ".http://?q=1&r=2~ ,(http>",
+  "links": [
+   "http://?q=1&r=2"
+  ]
+ },
+ {
+  "text": ":HTTPS://|,`",
+  "links": []
+ },
+ {
+  "text": "#x#x[example.comHTTPS:////'\\<`",
+  "links": []
+ },
+ {
+  "text": "HTTPS://ż.<\n\n`!!🏮",
+  "links": [
+   "HTTPS://ż"
+  ]
+ },
+ {
+  "text": "`",
+  "links": []
+ },
+ {
+  "text": "/a_b\\,",
+  "links": []
+ },
+ {
+  "text": ":",
+  "links": []
+ },
+ {
+  "text": "/a_b.>~!~.[.",
+  "links": []
+ },
+ {
+  "text": "(HTTPS://[)'https://https://~*",
+  "links": [
+   "HTTPS://[",
+   "https://https://"
+  ]
+ },
+ {
+  "text": "[:\\\\<http://",
+  "links": []
+ },
+ {
+  "text": "<HTTPS://,\\(#x",
+  "links": []
+ },
+ {
+  "text": "']HTTPS://][ż/a_bexample.com!#x",
+  "links": [
+   "HTTPS://][ż/a_bexample.com!#x"
+  ]
+ },
+ {
+  "text": "https://(*`|//]!)`",
+  "links": [
+   "https://("
+  ]
+ },
+ {
+  "text": ":",
+  "links": []
+ },
+ {
+  "text": "example.com|~>!",
+  "links": []
+ },
+ {
+  "text": "<\nHTTPS://|//!ż!\nexample.com",
+  "links": []
+ },
+ {
+  "text": "https://\n/a_bż:)<#x",
+  "links": []
+ },
+ {
+  "text": "||~żż(HTTPS://!",
+  "links": []
+ },
+ {
+  "text": "]",
+  "links": []
+ },
+ {
+  "text": "//",
+  "links": []
+ },
+ {
+  "text": " !|(",
+  "links": []
+ },
+ {
+  "text": ")http",
+  "links": []
+ },
+ {
+  "text": "*",
+  "links": []
+ },
+ {
+  "text": "//~ż]🏮\nhttps://http://?q=1&r=2🏮",
+  "links": [
+   "https://http://?q=1&r=2🏮"
+  ]
+ },
+ {
+  "text": "(ż>example.comż|httpHTTPS://",
+  "links": []
+ },
+ {
+  "text": "<'!https://",
+  "links": []
+ },
+ {
+  "text": "ż\\]HTTPS://",
+  "links": []
+ },
+ {
+  "text": "\\<[)(example.com,",
+  "links": []
+ },
+ {
+  "text": ">/a_b<https://http",
+  "links": [
+   "https://http"
+  ]
+ },
+ {
+  "text": "🏮,ż?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": " (|[]",
+  "links": []
+ },
+ {
+  "text": " /a_bhttp[#x|[<",
+  "links": []
+ },
+ {
+  "text": "https://http://",
+  "links": [
+   "https://http://"
+  ]
+ },
+ {
+  "text": "[!<(https://https://https://]",
+  "links": [
+   "https://https://https://"
+  ]
+ },
+ {
+  "text": "?q=1&r=2:<HTTPS://>example.com",
+  "links": []
+ },
+ {
+  "text": "example.comHTTPS://`(",
+  "links": []
+ },
+ {
+  "text": "/a_b|",
+  "links": []
+ },
+ {
+  "text": "((?q=1&r=2 |https:////(,",
+  "links": []
+ },
+ {
+  "text": "ż<\n",
+  "links": []
+ },
+ {
+  "text": "http)https://:HTTPS://::",
+  "links": [
+   "https://:HTTPS://"
+  ]
+ },
+ {
+  "text": "https://http://!",
+  "links": [
+   "https://http://"
+  ]
+ },
+ {
+  "text": "\n/a_b[🏮|https:////`https://",
+  "links": []
+ },
+ {
+  "text": "~>>?q=1&r=2/a_b\\~",
+  "links": []
+ },
+ {
+  "text": "example.com<🏮🏮]]https://",
+  "links": []
+ },
+ {
+  "text": "'żHTTPS://.!",
+  "links": []
+ },
+ {
+  "text": "<,ż\\<example.comhttp://]~",
+  "links": []
+ },
+ {
+  "text": "#x,http://",
+  "links": []
+ },
+ {
+  "text": "!🏮HTTPS://.|",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2>]#x#x",
+  "links": []
+ },
+ {
+  "text": "http🏮\n🏮",
+  "links": []
+ },
+ {
+  "text": "http://<http://http/a_b!>",
+  "links": [
+   "http://http/a_b"
+  ]
+ },
+ {
+  "text": "//",
+  "links": []
+ },
+ {
+  "text": "]`|)http]",
+  "links": []
+ },
+ {
+  "text": "example.comhttps://httphttp://\n]",
+  "links": [
+   "https://httphttp://"
+  ]
+ },
+ {
+  "text": "'🏮http://#x\\'')",
+  "links": [
+   "http://#x"
+  ]
+ },
+ {
+  "text": "?q=1&r=2//?q=1&r=2'",
+  "links": []
+ },
+ {
+  "text": "http://`?q=1&r=2example.com(http://",
+  "links": []
+ },
+ {
+  "text": "https://",
+  "links": []
+ },
+ {
+  "text": "<\n",
+  "links": []
+ },
+ {
+  "text": "( <~https://[HTTPS://",
+  "links": [
+   "https://[HTTPS://"
+  ]
+ },
+ {
+  "text": ".|",
+  "links": []
+ },
+ {
+  "text": "~<~example.com*(<]",
+  "links": []
+ },
+ {
+  "text": "|#x#x🏮* //🏮",
+  "links": []
+ },
+ {
+  "text": ",<. httpHTTPS://.http*",
+  "links": [
+   "HTTPS://.http"
+  ]
+ },
+ {
+  "text": "('?q=1&r=2~http|",
+  "links": []
+ },
+ {
+  "text": "http:",
+  "links": []
+ },
+ {
+  "text": "HTTPS://\n//🏮",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2ż~?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "!)<>",
+  "links": []
+ },
+ {
+  "text": "\\!🏮🏮\n[//",
+  "links": []
+ },
+ {
+  "text": "\n!🏮(,#xhttp://!",
+  "links": []
+ },
+ {
+  "text": ":(#xHTTPS://🏮http://?q=1&r=2",
+  "links": [
+   "HTTPS://🏮http://?q=1&r=2"
+  ]
+ },
+ {
+  "text": "[[ż",
+  "links": []
+ },
+ {
+  "text": "example.comż ",
+  "links": []
+ },
+ {
+  "text": "/a_b''>HTTPS://\\",
+  "links": []
+ },
+ {
+  "text": " (|~",
+  "links": []
+ },
+ {
+  "text": "🏮:*[>",
+  "links": []
+ },
+ {
+  "text": ":]*żhttp)",
+  "links": []
+ },
+ {
+  "text": ".,.)>]<//~",
+  "links": []
+ },
+ {
+  "text": "( [example.com//",
+  "links": []
+ },
+ {
+  "text": "http://\\. ?q=1&r=2`",
+  "links": []
+ },
+ {
+  "text": "[(~)#xhttps://",
+  "links": []
+ },
+ {
+  "text": "<(http!//\\,http://",
+  "links": []
+ },
+ {
+  "text": "/a_b|example.comż,>/a_b<",
+  "links": []
+ },
+ {
+  "text": ">'http<)(",
+  "links": []
+ },
+ {
+  "text": "*>http://",
+  "links": []
+ },
+ {
+  "text": ">example.com🏮",
+  "links": []
+ },
+ {
+  "text": "🏮|HTTPS://",
+  "links": []
+ },
+ {
+  "text": "ż\\)#x",
+  "links": []
+ },
+ {
+  "text": ",://ż#x",
+  "links": []
+ },
+ {
+  "text": "[#x🏮HTTPS://",
+  "links": []
+ },
+ {
+  "text": ":]http",
+  "links": []
+ },
+ {
+  "text": "example.com*https://HTTPS://[>żhttp!HTTPS://",
+  "links": [
+   "https://HTTPS://["
+  ]
+ },
+ {
+  "text": "|#x,HTTPS://]🏮\n/a_b🏮http://",
+  "links": [
+   "HTTPS://]🏮"
+  ]
+ },
+ {
+  "text": "]#x\\<]#x?q=1&r=2*",
+  "links": []
+ },
+ {
+  "text": "\\`:*))",
+  "links": []
+ },
+ {
+  "text": "<",
+  "links": []
+ },
+ {
+  "text": "//) ~http>example.com|żż",
+  "links": []
+ },
+ {
+  "text": "< 🏮\\,ż|#x.:",
+  "links": []
+ },
+ {
+  "text": "`/a_b<żhttp://ż",
+  "links": [
+   "http://ż"
+  ]
+ },
+ {
+  "text": "\n>](<//",
+  "links": []
+ },
+ {
+  "text": ">https://example.comż",
+  "links": [
+   "https://example.comż"
+  ]
+ },
+ {
+  "text": "https:///a_b)",
+  "links": []
+ },
+ {
+  "text": "]example.com(",
+  "links": []
+ },
+ {
+  "text": "🏮",
+  "links": []
+ },
+ {
+  "text": "\\\\:example.com",
+  "links": []
+ },
+ {
+  "text": "/a_b",
+  "links": []
+ },
+ {
+  "text": "//http://`https://,",
+  "links": []
+ },
+ {
+  "text": "example.com",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2/a_bż>|https://|",
+  "links": []
+ },
+ {
+  "text": " ",
+  "links": []
+ },
+ {
+  "text": "..//(!..,",
+  "links": []
+ },
+ {
+  "text": ".//`HTTPS://\n",
+  "links": []
+ },
+ {
+  "text": "\\",
+  "links": []
+ },
+ {
+  "text": "[(",
+  "links": []
+ },
+ {
+  "text": ")!",
+  "links": []
+ },
+ {
+  "text": "ż:`example.comHTTPS://",
+  "links": []
+ },
+ {
+  "text": ",",
+  "links": []
+ },
+ {
+  "text": ",",
+  "links": []
+ },
+ {
+  "text": "\nHTTPS://:*https://*(])",
+  "links": [
+   "HTTPS://:*https://*(])"
+  ]
+ },
+ {
+  "text": ") ?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "]🏮https://.https://httpexample.com",
+  "links": [
+   "https://.https://httpexample.com"
+  ]
+ },
+ {
+  "text": "HTTPS://*#x //.https://*`",
+  "links": [
+   "HTTPS://*#x"
+  ]
+ },
+ {
+  "text": "//~.https://\\*",
+  "links": []
+ },
+ {
+  "text": ",]!\\*\n:>",
+  "links": []
+ },
+ {
+  "text": ",http://,*\n",
+  "links": []
+ },
+ {
+  "text": "ż,?q=1&r=2`]/a_b]<httpż",
+  "links": []
+ },
+ {
+  "text": ",https://\n",
+  "links": []
+ },
+ {
+  "text": " *",
+  "links": []
+ },
+ {
+  "text": "!#x'!HTTPS://",
+  "links": []
+ },
+ {
+  "text": "|\\.\n\n?q=1&r=2🏮",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2https:///a_b'?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "\n|<~HTTPS://'",
+  "links": []
+ },
+ {
+  "text": "[http:///a_b``*'//:",
+  "links": []
+ },
+ {
+  "text": "]\nhttp<>,//",
+  "links": []
+ },
+ {
+  "text": ",//?q=1&r=2:",
+  "links": []
+ },
+ {
+  "text": "*<~</a_b>>HTTPS:////#x",
+  "links": []
+ },
+ {
+  "text": "***",
+  "links": []
+ },
+ {
+  "text": "*`|//*🏮httphttp://",
+  "links": []
+ },
+ {
+  "text": "HTTPS://",
+  "links": []
+ },
+ {
+  "text": "]🏮//])!~#x<",
+  "links": []
+ },
+ {
+  "text": "`example.comż/a_b)|",
+  "links": []
+ },
+ {
+  "text": "żhttps://(http<#x(🏮\\>",
+  "links": [
+   "https://(http"
+  ]
+ },
+ {
+  "text": "\nhttp://`]🏮httphttps://",
+  "links": []
+ },
+ {
+  "text": "['>\\http://,<",
+  "links": []
+ },
+ {
+  "text": ",#x]//:\\\n",
+  "links": []
+ },
+ {
+  "text": "\n|",
+  "links": []
+ },
+ {
+  "text": "🏮żż,(",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2!\\?q=1&r=2(",
+  "links": []
+ },
+ {
+  "text": "(\\'`?q=1&r=2/a_b",
+  "links": []
+ },
+ {
+  "text": "ż,#x.|'HTTPS://http",
+  "links": [
+   "HTTPS://http"
+  ]
+ },
+ {
+  "text": "`http~,|",
+  "links": []
+ },
+ {
+  "text": "\n/a_b]//",
+  "links": []
+ },
+ {
+  "text": "https://\\example.com",
+  "links": []
+ },
+ {
+  "text": "!<",
+  "links": []
+ },
+ {
+  "text": ".http://'#x?q=1&r=2#x\n",
+  "links": []
+ },
+ {
+  "text": "example.com!!http.?q=1&r=2:.<<",
+  "links": []
+ },
+ {
+  "text": ")[ż?q=1&r=2.",
+  "links": []
+ },
+ {
+  "text": "#x[\\`example.com",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "/a_b",
+  "links": []
+ },
+ {
+  "text": ",",
+  "links": []
+ },
+ {
+  "text": "https://(🏮//`!``[#x",
+  "links": [
+   "https://(🏮//"
+  ]
+ },
+ {
+  "text": ",#x?q=1&r=2:,)\\*ż",
+  "links": []
+ },
+ {
+  "text": "ż(>//<example.com, ",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2\\ [|[\\\\https://*",
+  "links": []
+ },
+ {
+  "text": "//https://]?q=1&r=2:",
+  "links": [
+   "https://]?q=1&r=2"
+  ]
+ },
+ {
+  "text": "//[*",
+  "links": []
+ },
+ {
+  "text": "<",
+  "links": []
+ },
+ {
+  "text": "!",
+  "links": []
+ },
+ {
+  "text": "`\n(#x([:|<~",
+  "links": []
+ },
+ {
+  "text": "[,\n*\\ż//. \\",
+  "links": []
+ },
+ {
+  "text": ". /a_b ",
+  "links": []
+ },
+ {
+  "text": "'",
+  "links": []
+ },
+ {
+  "text": "#x)//",
+  "links": []
+ },
+ {
+  "text": "~🏮>.",
+  "links": []
+ },
+ {
+  "text": "!</a_b> .`\\http|",
+  "links": []
+ },
+ {
+  "text": "example.comHTTPS://[",
+  "links": [
+   "HTTPS://["
+  ]
+ },
+ {
+  "text": ".:\n\n*]",
+  "links": []
+ },
+ {
+  "text": "HTTPS://http[ <https://",
+  "links": [
+   "HTTPS://http["
+  ]
+ },
+ {
+  "text": "\\ |?q=1&r=2//'!🏮",
+  "links": []
+ },
+ {
+  "text": "'// #x.https://|,?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "<żż|//,example.com?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "]>![#x)!",
+  "links": []
+ },
+ {
+  "text": "',🏮<~(",
+  "links": []
+ },
+ {
+  "text": "HTTPS://|,",
+  "links": []
+ },
+ {
+  "text": "/a_b//,,http://",
+  "links": []
+ },
+ {
+  "text": "  HTTPS://🏮http ",
+  "links": [
+   "HTTPS://🏮http"
+  ]
+ },
+ {
+  "text": "https://`[`HTTPS://*>http",
+  "links": []
+ },
+ {
+  "text": "]/a_b:",
+  "links": []
+ },
+ {
+  "text": "//",
+  "links": []
+ },
+ {
+  "text": "🏮#xhttp`żHTTPS://`|https://",
+  "links": []
+ },
+ {
+  "text": ")(example.com#x[)[\\]]",
+  "links": []
+ },
+ {
+  "text": "`]]'|\n",
+  "links": []
+ },
+ {
+  "text": ",.\n,",
+  "links": []
+ },
+ {
+  "text": "<~#x ",
+  "links": []
+ },
+ {
+  "text": ">🏮\\\\http://)*?q=1&r=2/a_b",
+  "links": [
+   "http://)*?q=1&r=2/a_b"
+  ]
+ },
+ {
+  "text": "~żexample.com//><http:// ",
+  "links": []
+ },
+ {
+  "text": "/a_b>",
+  "links": []
+ },
+ {
+  "text": "\n>example.com#x.\\/a_b#xexample.com)",
+  "links": []
+ },
+ {
+  "text": "'HTTPS://#x",
+  "links": [
+   "HTTPS://#x"
+  ]
+ },
+ {
+  "text": "?q=1&r=2\n:",
+  "links": []
+ },
+ {
+  "text": "):🏮",
+  "links": []
+ },
+ {
+  "text": "example.com#x*|\n\n?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": ",http://:(HTTPS://",
+  "links": [
+   "http://:(HTTPS://"
+  ]
+ },
+ {
+  "text": ")",
+  "links": []
+ },
+ {
+  "text": "#x|🏮)`",
+  "links": []
+ },
+ {
+  "text": "ż >",
+  "links": []
+ },
+ {
+  "text": " żhttps://:\\https://:",
+  "links": []
+ },
+ {
+  "text": "!HTTPS://![",
+  "links": [
+   "HTTPS://!["
+  ]
+ },
+ {
+  "text": "?q=1&r=2,)(ż |https://",
+  "links": []
+ },
+ {
+  "text": "|<]\n\n><) example.com",
+  "links": []
+ },
+ {
+  "text": "<`])|",
+  "links": []
+ },
+ {
+  "text": "ż",
+  "links": []
+ },
+ {
+  "text": ",",
+  "links": []
+ },
+ {
+  "text": ":,https://(|*https://.\n",
+  "links": [
+   "https://("
+  ]
+ },
+ {
+  "text": "#xhttp://~?q=1&r=2<~",
+  "links": [
+   "http://~?q=1&r=2"
+  ]
+ },
+ {
+  "text": "*[?q=1&r=2https://http]",
+  "links": [
+   "https://http"
+  ]
+ },
+ {
+  "text": "\n//🏮//)):",
+  "links": []
+ },
+ {
+  "text": "`[/a_b(//",
+  "links": []
+ },
+ {
+  "text": "* |\n",
+  "links": []
+ },
+ {
+  "text": "*,HTTPS://\\]>",
+  "links": []
+ },
+ {
+  "text": "HTTPS://?q=1&r=2",
+  "links": [
+   "HTTPS://?q=1&r=2"
+  ]
+ },
+ {
+  "text": "..",
+  "links": []
+ },
+ {
+  "text": ">:example.comhttp\\",
+  "links": []
+ },
+ {
+  "text": "http",
+  "links": []
+ },
+ {
+  "text": "#x]",
+  "links": []
+ },
+ {
+  "text": ".*\\(",
+  "links": []
+ },
+ {
+  "text": "\\\n(httphttpHTTPS://)",
+  "links": []
+ },
+ {
+  "text": "httpexample.com/a_b🏮http",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2~#x🏮?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": ".[]",
+  "links": []
+ },
+ {
+  "text": "`🏮/a_b>, 🏮[?q=1&r=2",
+  "links": []
+ },
+ {
+  "text": "~![ http://\nż]",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2~][ż\n#x",
+  "links": []
+ },
+ {
+  "text": "https:///a_b(",
+  "links": []
+ },
+ {
+  "text": "//http://,.?q=1&r=2example.comhttps://!?q=1&r=2!",
+  "links": [
+   "http://,.?q=1&r=2example.comhttps://!?q=1&r=2"
+  ]
+ },
+ {
+  "text": "https://`",
+  "links": []
+ },
+ {
+  "text": ".!,: //:ż",
+  "links": []
+ },
+ {
+  "text": ".\\🏮,''🏮:>:",
+  "links": []
+ },
+ {
+  "text": "/a_b<*//#x🏮!/a_b<",
+  "links": []
+ },
+ {
+  "text": "`(|:[",
+  "links": []
+ },
+ {
+  "text": "~!żHTTPS:// HTTPS://\nhttp:// ",
+  "links": []
+ },
+ {
+  "text": "//].!`<example.com#xhttps://",
+  "links": []
+ },
+ {
+  "text": ".example.com~`|",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2`<🏮example.comexample.com[",
+  "links": []
+ },
+ {
+  "text": "https://`#x.",
+  "links": []
+ },
+ {
+  "text": "[?q=1&r=2|https://",
+  "links": []
+ },
+ {
+  "text": "https:// (HTTPS://🏮`~'",
+  "links": [
+   "HTTPS://🏮"
+  ]
+ },
+ {
+  "text": "example.com",
+  "links": []
+ },
+ {
+  "text": "/a_b",
+  "links": []
+ },
+ {
+  "text": "🏮).",
+  "links": []
+ },
+ {
+  "text": "` ) ?q=1&r=2)https://:),",
+  "links": []
+ },
+ {
+  "text": ">HTTPS://",
+  "links": []
+ },
+ {
+  "text": "HTTPS://\\?q=1&r=2)example.com: )",
+  "links": []
+ },
+ {
+  "text": "]🏮//.",
+  "links": []
+ },
+ {
+  "text": "http🏮)🏮#x",
+  "links": []
+ },
+ {
+  "text": "HTTPS:// ~/a_b`~https://<",
+  "links": []
+ },
+ {
+  "text": "\n'",
+  "links": []
+ },
+ {
+  "text": "]",
+  "links": []
+ },
+ {
+  "text": "?q=1&r=2',",
+  "links": []
+ },
+ {
+  "text": "<|http://\n[http://`",
+  "links": []
+ },
+ {
+  "text": ">🏮example.comżż]",
+  "links": []
+ },
+ {
+  "text": "(!!:🏮example.comexample.com",
+  "links": []
+ },
+ {
+  "text": "< <http🏮*?q=1&r=2*",
+  "links": []
+ },
+ {
+  "text": ".?q=1&r=2#x(",
+  "links": []
+ },
+ {
+  "text": "https://.#xhttp://#x",
+  "links": [
+   "https://.#xhttp://#x"
+  ]
+ },
+ {
+  "text": "!\\",
+  "links": []
+ },
+ {
+  "text": "example.com*.']HTTPS://",
+  "links": []
+ },
+ {
+  "text": "''example.com",
+  "links": []
+ },
+ {
+  "text": "[",
+  "links": []
+ },
+ {
+  "text": "<",
+  "links": []
+ },
+ {
+  "text": "ż\nHTTPS://http`'#x\\http",
+  "links": [
+   "HTTPS://http"
+  ]
+ },
+ {
+  "text": "]|>/a_b, 🏮*\\.",
+  "links": []
+ },
+ {
+  "text": ">?q=1&r=2<",
+  "links": []
+ },
+ {
+  "text": "'http<HTTPS://\n(",
+  "links": []
+ },
+ {
+  "text": " ",
+  "links": []
+ },
+ {
+  "text": "[://) ",
+  "links": []
+ },
+ {
+  "text": "<",
+  "links": []
+ }
+]

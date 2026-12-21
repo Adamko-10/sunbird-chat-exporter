@@ -1,0 +1,263 @@
+{
+  "guild": {
+    "id": "1335187891814400001",
+    "name": "Paper Lantern Club"
+  },
+  "scope": "all channels and threads you can read",
+  "exportedAt": "2026-12-01T12:34:56.789Z",
+  "range": {
+    "after": null,
+    "before": null
+  },
+  "onlyFrom": null,
+  "onlyFiles": true,
+  "fileTypes": null,
+  "channelsSearched": 10,
+  "messagesWithFiles": 12,
+  "notes": [
+    "Skipped 1 channel you can't open.",
+    "Couldn't read #half-locked: no permission."
+  ],
+  "files": [
+    {
+      "filename": "lantern (1).png",
+      "size": 11,
+      "contentType": "image/png",
+      "savedAs": "2026-09-15 11.00.00 tin_whistle - lantern (1).png",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008009",
+      "channel": "general",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-09-15T09:00:00.000000+00:00",
+      "messageId": "1549344020889600031",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344020889600031"
+    },
+    {
+      "filename": "Zażółć gęślą.pdf",
+      "size": 8,
+      "contentType": "application/pdf",
+      "savedAs": "2026-09-15 11.00.00 tin_whistle - Zazolc gesla.pdf",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600030/Za%C5%BC%C3%B3%C5%82%C4%87%20g%C4%99%C5%9Bl%C4%85.pdf?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008009",
+      "channel": "general",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-09-15T09:00:00.000000+00:00",
+      "messageId": "1549344020889600031",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344020889600031"
+    },
+    {
+      "filename": "lantern (1).png",
+      "size": 11,
+      "contentType": "image/png",
+      "savedAs": "2026-09-15 11.01.00 marigold_fox - lantern (1).png",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008009",
+      "channel": "general",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-15T09:01:00.000000+00:00",
+      "messageId": "1549344272547840033",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344272547840033"
+    },
+    {
+      "filename": "clip.mp4",
+      "size": 16,
+      "contentType": "video/mp4",
+      "savedAs": "2026-09-15 11.02.00 marigold_fox - clip.mp4",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008009",
+      "channel": "general",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-15T09:02:00.000000+00:00",
+      "messageId": "1549344524206080036",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344524206080036"
+    },
+    {
+      "filename": "lost.zip",
+      "size": 1536,
+      "contentType": null,
+      "savedAs": "2026-09-15 11.02.00 marigold_fox - lost.zip",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008009",
+      "channel": "general",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-15T09:02:00.000000+00:00",
+      "messageId": "1549344524206080036",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344524206080036"
+    },
+    {
+      "filename": "fwd.txt",
+      "size": 14,
+      "contentType": "text/plain; charset=utf-8",
+      "savedAs": "2026-09-15 13.00.00 tin_whistle - fwd.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008009",
+      "channel": "general",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-09-15T11:00:00.000000+00:00",
+      "messageId": "1549374219878400043",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549374219878400043"
+    },
+    {
+      "filename": "page 0.txt",
+      "size": 6,
+      "contentType": "text/plain",
+      "savedAs": "2026-10-01 08.04.18 tin_whistle - page 0.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600049/page%200.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008010",
+      "channel": "📢・news",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-10-01T06:04:18.000000+00:00",
+      "messageId": "1555098010386432050",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008010/1555098010386432050"
+    },
+    {
+      "filename": "page 40.txt",
+      "size": 7,
+      "contentType": "text/plain",
+      "savedAs": "2026-10-03 00.03.24 tin_whistle - page 40.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600090/page%2040.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008010",
+      "channel": "📢・news",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-10-02T22:03:24.000000+00:00",
+      "messageId": "1555701763670016091",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008010/1555701763670016091"
+    },
+    {
+      "filename": "page 80.txt",
+      "size": 7,
+      "contentType": "text/plain",
+      "savedAs": "2026-10-04 16.09.06 marigold_fox - page 80.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600131/page%2080.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008010",
+      "channel": "📢・news",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-10-04T14:09:06.000000+00:00",
+      "messageId": "1556307177897984132",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008010/1556307177897984132"
+    },
+    {
+      "filename": "page 120.txt",
+      "size": 8,
+      "contentType": "text/plain",
+      "savedAs": "2026-10-06 08.12.47 marigold_fox - page 120.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600172/page%20120.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008010",
+      "channel": "📢・news",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-10-06T06:12:47.000000+00:00",
+      "messageId": "1556912084615168173",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008010/1556912084615168173"
+    },
+    {
+      "filename": "page 160.txt",
+      "size": 8,
+      "contentType": "text/plain",
+      "savedAs": "2026-10-08 00.04.08 marigold_fox - page 160.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600213/page%20160.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008010",
+      "channel": "📢・news",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-10-07T22:04:08.000000+00:00",
+      "messageId": "1557513887547392214",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008010/1557513887547392214"
+    },
+    {
+      "filename": "page 200.txt",
+      "size": 8,
+      "contentType": "text/plain",
+      "savedAs": "2026-10-09 16.10.39 old_kettle - page 200.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600254/page%20200.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008010",
+      "channel": "📢・news",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle"
+      },
+      "timestamp": "2026-10-09T14:10:39.000000+00:00",
+      "messageId": "1558119507296256255",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008010/1558119507296256255"
+    },
+    {
+      "filename": "CON.txt",
+      "size": 13,
+      "contentType": null,
+      "savedAs": "2026-09-18 09.00.00 marigold_fox - CON.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600286/CON.txt?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008012",
+      "channel": "build-log",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-18T07:00:00.000000+00:00",
+      "messageId": "1550400985497600288",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008012/1550400985497600288"
+    },
+    {
+      "filename": "noext",
+      "size": 12,
+      "contentType": null,
+      "savedAs": "2026-09-18 09.00.00 marigold_fox - noext",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600287/noext?ex=1&is=2&hm=3",
+      "channelId": "1335187900203008012",
+      "channel": "build-log",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-18T07:00:00.000000+00:00",
+      "messageId": "1550400985497600288",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008012/1550400985497600288"
+    },
+    {
+      "filename": "star.webp",
+      "size": 9,
+      "contentType": "image/webp",
+      "savedAs": "2026-07-01 11.01.00 old_kettle - star.webp",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600292/star.webp?ex=1&is=2&hm=3",
+      "channelId": "1521802543104000018",
+      "channel": "questions / How do I fold a star",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle"
+      },
+      "timestamp": "2026-07-01T09:01:00.000000+00:00",
+      "messageId": "1521802794762240293",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1521802543104000018/1521802794762240293"
+    }
+  ]
+}

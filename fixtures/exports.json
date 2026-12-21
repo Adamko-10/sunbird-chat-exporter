@@ -1,0 +1,1934 @@
+[
+ {
+  "name": "txt",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {},
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 19 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt`",
+     "Downloading 6 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 5 of 6 files (60 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/txt/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/txt/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+    "count": 19
+   }
+  }
+ },
+ {
+  "name": "html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "format": "html"
+    },
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 19 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.html`",
+     "Downloading 6 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 5 of 6 files (60 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/html/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.html",
+      "as": "exports/html/1-2.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.html",
+    "count": 19
+   }
+  }
+ },
+ {
+  "name": "json",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "format": "json",
+     "message_links": true
+    },
+    "notes": [
+     "Export started (the whole chat). Every message gets a link to jump to it. Run /exportchat again to cancel.",
+     "Saved 19 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.json`",
+     "Downloading 6 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 5 of 6 files (60 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/json/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.json",
+      "as": "exports/json/1-2.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.json",
+    "count": 19
+   }
+  }
+ },
+ {
+  "name": "html-gb",
+  "sysLocale": "en-GB",
+  "discordLocale": "en-GB",
+  "settings": {
+   "embedImages": false,
+   "saveFiles": false
+  },
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "format": "html",
+     "message_links": true
+    },
+    "notes": [
+     "Export started (the whole chat). Every message gets a link to jump to it. Run /exportchat again to cancel.",
+     "Saved 19 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.html",
+      "as": "exports/html-gb/1-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.html",
+    "count": 19
+   }
+  }
+ },
+ {
+  "name": "txt-skip-duplicates",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {
+   "skipDuplicateFiles": true
+  },
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "message_links": true
+    },
+    "notes": [
+     "Export started (the whole chat). Every message gets a link to jump to it. Run /exportchat again to cancel.",
+     "Saved 19 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt`",
+     "Skipped 1 duplicate file (same name and size as one already in the zip, your \"Skip duplicate files\" setting); the export points to that copy.",
+     "Downloading 5 files (about 1.5 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 4 of 5 files (49 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/txt-skip-duplicates/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/txt-skip-duplicates/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+    "count": 19
+   }
+  }
+ },
+ {
+  "name": "range",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "from": "15.09.2026",
+     "to": "15.09.2026",
+     "files": false
+    },
+    "notes": [
+     "Export started from Tue, 15 Sept 2026, 00:00 to Tue, 15 Sept 2026, 23:59. Run /exportchat again to cancel.",
+     "Saved 13 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/range/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1549397120778240046",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+    "count": 13
+   }
+  }
+ },
+ {
+  "name": "range-us",
+  "sysLocale": "en-US",
+  "discordLocale": "en-US",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "from": "9/14",
+     "to": "9/15/2026",
+     "files": false,
+     "format": "html"
+    },
+    "notes": [
+     "Export started from Mon, Sep 14, 2026, 12:00 AM to Tue, Sep 15, 2026, 11:59 PM. Run /exportchat again to cancel.",
+     "Saved 17 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.html",
+      "as": "exports/range-us/1-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1549397120778240046",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.html",
+    "count": 17
+   }
+  }
+ },
+ {
+  "name": "json-range-user",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "from": "2026-09-15",
+     "user": "551312739532800002",
+     "format": "json",
+     "files": false
+    },
+    "notes": [
+     "Export started (only messages from marigold_fox) from Tue, 15 Sept 2026, 00:00 until now. Run /exportchat again to cancel.",
+     "Saved 6 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_from marigold_fox_20261201_133456.json`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_from marigold_fox_20261201_133456.json",
+      "as": "exports/json-range-user/1-1.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|551312739532800002": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_from marigold_fox_20261201_133456.json",
+    "count": 6,
+    "name": "marigold_fox"
+   }
+  }
+ },
+ {
+  "name": "two-people",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "user": "731419508736000003",
+     "user2": "1017705922560000006",
+     "files": false
+    },
+    "notes": [
+     "Export started (only messages from tin_whistle, 1017705922560000006). Run /exportchat again to cancel.",
+     "Saved 6 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_from tin_whistle, pebble_left_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_from tin_whistle, pebble_left_20261201_133456.txt",
+      "as": "exports/two-people/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|1017705922560000006+731419508736000003": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_from tin_whistle, pebble_left_20261201_133456.txt",
+    "count": 6,
+    "name": "tin_whistle, pebble_left"
+   }
+  }
+ },
+ {
+  "name": "nobody",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "user": "1017705922560000006",
+     "to": "2026-09-01"
+    },
+    "notes": [
+     "Export started (only messages from 1017705922560000006) from the very first message to Tue, 1 Sept 2026, 23:59. Run /exportchat again to cancel.",
+     "No messages from 1017705922560000006 in that date range (looked through 0)."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "paged",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008010",
+    "now": 1796128496789,
+    "args": {
+     "format": "txt"
+    },
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 230 messages to `Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.txt`",
+     "Downloading 6 files (about 44 B) into a zip next to it...",
+     "Saved 6 of 6 files (44 B) to `Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456 files.zip`."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/paged/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/paged/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008010|everyone": {
+    "upToId": "1558556167897088284",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.txt",
+    "count": 230
+   }
+  }
+ },
+ {
+  "name": "paged-max",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {
+   "maxMessages": 120
+  },
+  "steps": [
+   {
+    "channel": "1335187900203008010",
+    "now": 1796128496789,
+    "args": {
+     "format": "html",
+     "files": false
+    },
+    "notes": [
+     "Export started (the whole chat). Stops at 120 messages (your \"Max messages\" setting), keeping the newest. Run /exportchat again to cancel.",
+     "Stopped at 120 messages (your \"Max messages\" setting), so these are the newest 120. Set it to 0 in the plugin settings for everything.",
+     "Saved 120 messages to `Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.html",
+      "as": "exports/paged-max/1-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008010|everyone": {
+    "upToId": "1558556167897088284",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.html",
+    "count": 120
+   }
+  }
+ },
+ {
+  "name": "links-txt",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "links": true
+    },
+    "notes": [
+     "Export started: the links in the whole chat. Run /exportchat again to cancel.",
+     "Saved 14 links from 5 messages (13 different, 1 repeat) to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt",
+      "as": "exports/links-txt/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|links|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt",
+    "count": 5
+   }
+  }
+ },
+ {
+  "name": "links-html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "links": true,
+     "format": "html",
+     "files": true
+    },
+    "notes": [
+     "Export started: the links in the whole chat. The files people sent go into a .zip next to it. Run /exportchat again to cancel.",
+     "Saved 14 links from 5 messages (13 different, 1 repeat) to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.html`",
+     "Downloading 6 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 5 of 6 files (60 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261201_133456 files.zip",
+      "as": "exports/links-html/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261201_133456.html",
+      "as": "exports/links-html/1-2.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|links|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.html",
+    "count": 5
+   }
+  }
+ },
+ {
+  "name": "links-json",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "links": true,
+     "format": "json"
+    },
+    "notes": [
+     "Export started: the links in the whole chat. Run /exportchat again to cancel.",
+     "Saved 14 links from 5 messages (13 different, 1 repeat) to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.json`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261201_133456.json",
+      "as": "exports/links-json/1-1.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|links|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.json",
+    "count": 5
+   }
+  }
+ },
+ {
+  "name": "links-txt-links",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008010",
+    "now": 1796128496789,
+    "args": {
+     "links": true,
+     "message_links": true,
+     "user": "551312739532800002"
+    },
+    "notes": [
+     "Export started: the links posted by marigold_fox in the whole chat. Every message gets a link to jump to it. Run /exportchat again to cancel.",
+     "Saved 11 links from 11 messages (3 different, 8 repeats) to `Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_from marigold_fox_links_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] 📢・news_Paper Lantern Club_from marigold_fox_links_20261201_133456.txt",
+      "as": "exports/links-txt-links/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008010|links|551312739532800002": {
+    "upToId": "1558556167897088284",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_from marigold_fox_links_20261201_133456.txt",
+    "count": 11,
+    "name": "marigold_fox"
+   }
+  }
+ },
+ {
+  "name": "files-txt",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "only_files": true
+    },
+    "notes": [
+     "Export started: the files in the whole chat. Run /exportchat again to cancel.",
+     "Saved the list of 6 files (1.6 KB) in 4 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456.txt`",
+     "Downloading 6 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 5 of 6 files (60 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_files_20261201_133456 files.zip",
+      "as": "exports/files-txt/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_files_20261201_133456.txt",
+      "as": "exports/files-txt/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|files|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456.txt",
+    "count": 4
+   }
+  }
+ },
+ {
+  "name": "files-html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "only_files": true,
+     "format": "html",
+     "message_links": true,
+     "file_types": "images, pdf"
+    },
+    "notes": [
+     "Export started: the files in the whole chat. Only images, pdf files. Every message gets a link to jump to it. Run /exportchat again to cancel.",
+     "Saved the list of 3 files (30 B) in 2 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456.html`",
+     "Downloading 3 files (about 30 B, photos can end up bigger) into a zip next to it...",
+     "Saved 3 of 3 files (30 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456 files.zip`."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_files_20261201_133456 files.zip",
+      "as": "exports/files-html/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_files_20261201_133456.html",
+      "as": "exports/files-html/1-2.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|files|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456.html",
+    "count": 2
+   }
+  }
+ },
+ {
+  "name": "files-json",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "only_files": true,
+     "format": "json",
+     "file_types": "txt png"
+    },
+    "notes": [
+     "Export started: the files in the whole chat. Only txt, png files. Run /exportchat again to cancel.",
+     "Saved the list of 3 files (36 B) in 3 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456.json`",
+     "Downloading 3 files (about 36 B, photos can end up bigger) into a zip next to it...",
+     "Saved 3 of 3 files (36 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456 files.zip`."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_files_20261201_133456 files.zip",
+      "as": "exports/files-json/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_files_20261201_133456.json",
+      "as": "exports/files-json/1-2.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|files|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_files_20261201_133456.json",
+    "count": 3
+   }
+  }
+ },
+ {
+  "name": "files-none",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "only_files": true,
+     "file_types": "rar"
+    },
+    "notes": [
+     "Export started: the files in the whole chat. Only rar files. Run /exportchat again to cancel.",
+     "No rar files in this chat (looked through 19 messages)."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "files-and-links",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "only_files": true,
+     "links": true
+    },
+    "notes": [
+     "Export started: the links in the whole chat. The files people sent go into a .zip next to it. With `links` and `only_files` both on, you get the links plus every file people sent. Run /exportchat again to cancel.",
+     "Saved 14 links from 5 messages (13 different, 1 repeat) to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt`",
+     "Downloading 6 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 5 of 6 files (60 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261201_133456 files.zip",
+      "as": "exports/files-and-links/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt",
+      "as": "exports/files-and-links/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|links|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt",
+    "count": 5
+   }
+  }
+ },
+ {
+  "name": "types",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "file_types": "videos"
+    },
+    "notes": [
+     "Export started (the whole chat). Only videos files. Run /exportchat again to cancel.",
+     "Saved 19 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt`",
+     "Downloading 1 file (about 16 B) into a zip next to it...",
+     "Saved 1 of 1 files (16 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip`."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/types/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/types/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+    "count": 19
+   }
+  }
+ },
+ {
+  "name": "server-txt",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all"
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 8 had messages. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 256 messages from 8 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt`",
+     "Downloading 15 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 14 of 15 files (138 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/server-txt/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/server-txt/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt",
+    "count": 256
+   }
+  }
+ },
+ {
+  "name": "server-html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "format": "html",
+     "message_links": true
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club. Every message gets a link to jump to it. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 8 had messages. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 256 messages from 8 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.html`",
+     "Downloading 15 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 14 of 15 files (138 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/server-html/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456.html",
+      "as": "exports/server-html/1-2.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.html",
+    "count": 256
+   }
+  }
+ },
+ {
+  "name": "server-json",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "format": "json"
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 8 had messages. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 256 messages from 8 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.json`",
+     "Downloading 15 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 14 of 15 files (138 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456 files.zip",
+      "as": "exports/server-json/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456.json",
+      "as": "exports/server-json/1-2.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.json",
+    "count": 256
+   }
+  }
+ },
+ {
+  "name": "server-max",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {
+   "maxMessages": 40
+  },
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "files": false
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Stops at 40 messages (your \"Max messages\" setting), keeping the newest. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 2 had messages. Stopped at 40 messages (your \"Max messages\" setting), so only the newest ones are in here. Skipped 1 channel you can't open.",
+     "Saved 40 messages from 2 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/server-max/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt",
+    "count": 40
+   }
+  }
+ },
+ {
+  "name": "server-max-html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {
+   "maxMessages": 40
+  },
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "files": false,
+     "format": "html"
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Stops at 40 messages (your \"Max messages\" setting), keeping the newest. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 2 had messages. Stopped at 40 messages (your \"Max messages\" setting), so only the newest ones are in here. Skipped 1 channel you can't open.",
+     "Saved 40 messages from 2 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456.html",
+      "as": "exports/server-max-html/1-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.html",
+    "count": 40
+   }
+  }
+ },
+ {
+  "name": "server-range-user",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "from": "2026-09-10",
+     "to": "5 oct",
+     "user": "271911695155200004",
+     "files": false
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club (only messages from old_kettle) from Thu, 10 Sept 2026, 00:00 to Mon, 5 Oct 2026, 23:59. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 6 channels and threads (skipping 1 you can't open)...",
+     "Searched 6 channels and threads, 3 had messages from old_kettle in that date range. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 38 messages from 3 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_from old_kettle_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_from old_kettle_20261201_133456.txt",
+      "as": "exports/server-range-user/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|271911695155200004": {
+    "upToId": "1556788071628799999",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_from old_kettle_20261201_133456.txt",
+    "count": 38,
+    "name": "old_kettle"
+   }
+  }
+ },
+ {
+  "name": "server-links-txt",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "links": true
+    },
+    "notes": [
+     "Export started: the links in every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 3 had links. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 42 links from 3 channels (17 different, 25 repeats) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.txt",
+      "as": "exports/server-links-txt/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|links|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.txt",
+    "count": 32
+   }
+  }
+ },
+ {
+  "name": "server-links-html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "links": true,
+     "format": "html"
+    },
+    "notes": [
+     "Export started: the links in every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 3 had links. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 42 links from 3 channels (17 different, 25 repeats) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.html",
+      "as": "exports/server-links-html/1-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|links|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.html",
+    "count": 32
+   }
+  }
+ },
+ {
+  "name": "server-links-json",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "links": true,
+     "format": "json"
+    },
+    "notes": [
+     "Export started: the links in every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 3 had links. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 42 links from 3 channels (17 different, 25 repeats) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.json`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.json",
+      "as": "exports/server-links-json/1-1.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|links|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_links_20261201_133456.json",
+    "count": 32
+   }
+  }
+ },
+ {
+  "name": "server-files-txt",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "only_files": true
+    },
+    "notes": [
+     "Export started: the files in every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 4 had files. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved the list of 15 files (1.6 KB) in 12 messages from 4 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.txt`",
+     "Downloading 15 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 14 of 15 files (138 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip",
+      "as": "exports/server-files-txt/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.txt",
+      "as": "exports/server-files-txt/1-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|files|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.txt",
+    "count": 12
+   }
+  }
+ },
+ {
+  "name": "server-files-html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "only_files": true,
+     "format": "html"
+    },
+    "notes": [
+     "Export started: the files in every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 4 had files. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved the list of 15 files (1.6 KB) in 12 messages from 4 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.html`",
+     "Downloading 15 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 14 of 15 files (138 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip",
+      "as": "exports/server-files-html/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.html",
+      "as": "exports/server-files-html/1-2.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|files|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.html",
+    "count": 12
+   }
+  }
+ },
+ {
+  "name": "server-files-json",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "only_files": true,
+     "format": "json"
+    },
+    "notes": [
+     "Export started: the files in every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 4 had files. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved the list of 15 files (1.6 KB) in 12 messages from 4 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.json`",
+     "Downloading 15 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 14 of 15 files (138 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip",
+      "as": "exports/server-files-json/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.json",
+      "as": "exports/server-files-json/1-2.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|files|everyone": {
+    "upToId": "1577301979594489855",
+    "channels": {},
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.json",
+    "count": 12
+   }
+  }
+ },
+ {
+  "name": "server-nothing",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "user": "839411092684800005",
+     "from": "1 nov"
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club (only messages from 839411092684800005) from Sun, 1 Nov 2026, 00:00 until now. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 6 channels and threads (skipping 1 you can't open)...",
+     "No messages from 839411092684800005 in that date range in any of the 6 channels and threads (looked through 0). Skipped 1 channel you can't open."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "thread-dm",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1225384368537600022",
+    "now": 1796128496789,
+    "args": {
+     "format": "html"
+    },
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 2 messages to `Downloads\\[ChatExporter] Marigold _3_DirectMessages_20261201_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] Marigold _3_DirectMessages_20261201_133456.html",
+      "as": "exports/thread-dm/1-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1225384368537600022|everyone": {
+    "upToId": "1566391601725440297",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] Marigold _3_DirectMessages_20261201_133456.html",
+    "count": 2
+   }
+  }
+ },
+ {
+  "name": "group",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1236618392371200023",
+    "now": 1796128496789,
+    "args": {},
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 4 messages to `Downloads\\[ChatExporter] Marigold _3, old_kettle, 1017705922560000006_DirectMessages_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] Marigold _3, old_kettle, 1017705922560000006_DirectMessages_20261201_133456.txt",
+      "as": "exports/group/1-1.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1236618392371200023|everyone": {
+    "upToId": "1566754492907520301",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] Marigold _3, old_kettle, 1017705922560000006_DirectMessages_20261201_133456.txt",
+    "count": 4
+   }
+  }
+ },
+ {
+  "name": "group-html",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1236618392371200023",
+    "now": 1796128496789,
+    "args": {
+     "format": "html"
+    },
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 4 messages to `Downloads\\[ChatExporter] Marigold _3, old_kettle, 1017705922560000006_DirectMessages_20261201_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] Marigold _3, old_kettle, 1017705922560000006_DirectMessages_20261201_133456.html",
+      "as": "exports/group-html/1-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1236618392371200023|everyone": {
+    "upToId": "1566754492907520301",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] Marigold _3, old_kettle, 1017705922560000006_DirectMessages_20261201_133456.html",
+    "count": 4
+   }
+  }
+ },
+ {
+  "name": "dm-all",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1225384368537600022",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all"
+    },
+    "notes": [
+     "\"All channels\" only works in a server. A DM or group DM is just this one chat, so leave `channels` empty."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "bad-date",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "from": "someday"
+    },
+    "notes": [
+     "I couldn't read the \"from\" date `someday`. Try something like 2026-09-15, 15.09.2026, 15 sep, yesterday, 7d (= 7 days ago) or a message link."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "bad-types",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "file_types": "p!g"
+    },
+    "notes": [
+     "Didn't understand file type `p!g`. Use extensions like `png, mp4, pdf` or kinds: `images, videos, audio, documents, archives`."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "bad-combo",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "only_files": true,
+     "files": false
+    },
+    "notes": [
+     "`only_files: True` with `files: False` would leave nothing to export. Leave `files` out (only_files always downloads them)."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "bad-combo2",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "file_types": "png",
+     "files": false
+    },
+    "notes": [
+     "`file_types` picks which files go into the .zip, but `files: False` turns the .zip off. Leave `files` out, or use `only_files: True` to get just those files."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "bad-since",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "since_last": true,
+     "from": "7d"
+    },
+    "notes": [
+     "Use either `from` or `since_last`, not both: since_last already starts right after your last export."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "since-none",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "since_last": true
+    },
+    "notes": [
+     "There's no remembered export of this chat to carry on from. Do one normal export first, or use from: with the date of your last one, e.g. `from: 24.09.2026 22:38`."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "since-none-server",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "since_last": true,
+     "channels": "all",
+     "links": true
+    },
+    "notes": [
+     "There's no remembered all-channels links export of this server to carry on from. Do one export with links: True and channels: all first, or use from: with the date of your last one, e.g. `from: 24.09.2026 22:38`."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {}
+ },
+ {
+  "name": "since",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "files": false
+    },
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 19 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/since/1-1.txt"
+     }
+    ]
+   },
+   {
+    "channel": "1335187900203008009",
+    "now": 1796214896789,
+    "args": {
+     "since_last": true
+    },
+    "notes": [
+     "Export started: everything new since your last export (Tue, 1 Dec 2026, 13:34, `Downloads\\[ChatExporter] general_Paper Lantern Club_20261201_133456.txt`). Run /exportchat again to cancel.",
+     "Saved 2 new messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261202_133456.txt`",
+     "Downloading 1 file (about 4 B) into a zip next to it...",
+     "Saved 1 of 1 files (4 B) to `Downloads\\[ChatExporter] general_Paper Lantern Club_20261202_133456 files.zip`."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261202_133456 files.zip",
+      "as": "exports/since/2-1.zip"
+     },
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_20261202_133456.txt",
+      "as": "exports/since/2-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|everyone": {
+    "upToId": "1577398881484800304",
+    "at": 1796214896789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_20261202_133456.txt",
+    "count": 2
+   }
+  }
+ },
+ {
+  "name": "since-nothing-new",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008010",
+    "now": 1796128496789,
+    "args": {
+     "files": false
+    },
+    "notes": [
+     "Export started (the whole chat). Run /exportchat again to cancel.",
+     "Saved 230 messages to `Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/since-nothing-new/1-1.txt"
+     }
+    ]
+   },
+   {
+    "channel": "1335187900203008010",
+    "now": 1796214896789,
+    "args": {
+     "since_last": true
+    },
+    "notes": [
+     "Export started: everything new since your last export (Tue, 1 Dec 2026, 13:34, `Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.txt`). Run /exportchat again to cancel.",
+     "Nothing new since your last export (1 Dec, 13:34)."
+    ],
+    "files": []
+   }
+  ],
+  "marks": {
+   "1335187900203008010|everyone": {
+    "upToId": "1558556167897088284",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] 📢・news_Paper Lantern Club_20261201_133456.txt",
+    "count": 230
+   }
+  }
+ },
+ {
+  "name": "since-other-person",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "user": "551312739532800002",
+     "files": false
+    },
+    "notes": [
+     "Export started (only messages from marigold_fox). Run /exportchat again to cancel.",
+     "Saved 9 messages to `Downloads\\[ChatExporter] general_Paper Lantern Club_from marigold_fox_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_from marigold_fox_20261201_133456.txt",
+      "as": "exports/since-other-person/1-1.txt"
+     }
+    ]
+   },
+   {
+    "channel": "1335187900203008009",
+    "now": 1796214896789,
+    "args": {
+     "since_last": true,
+     "user": "271911695155200004",
+     "format": "json"
+    },
+    "notes": [
+     "Export started (only messages from old_kettle): everything new since your last export (Tue, 1 Dec 2026, 13:34, `Downloads\\[ChatExporter] general_Paper Lantern Club_from marigold_fox_20261201_133456.txt`, which only had marigold_fox's messages). Run /exportchat again to cancel.",
+     "Saved 1 new message to `Downloads\\[ChatExporter] general_Paper Lantern Club_from old_kettle_20261202_133456.json`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_from old_kettle_20261202_133456.json",
+      "as": "exports/since-other-person/2-1.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|551312739532800002": {
+    "upToId": "1563726289305600048",
+    "at": 1796128496789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_from marigold_fox_20261201_133456.txt",
+    "count": 9,
+    "name": "marigold_fox"
+   },
+   "1335187900203008009|271911695155200004": {
+    "upToId": "1577398881484800304",
+    "at": 1796214896789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_from old_kettle_20261202_133456.json",
+    "count": 1,
+    "name": "old_kettle"
+   }
+  }
+ },
+ {
+  "name": "since-links",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "links": true
+    },
+    "notes": [
+     "Export started: the links in the whole chat. Run /exportchat again to cancel.",
+     "Saved 14 links from 5 messages (13 different, 1 repeat) to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt",
+      "as": "exports/since-links/1-1.txt"
+     }
+    ]
+   },
+   {
+    "channel": "1335187900203008009",
+    "now": 1796214896789,
+    "args": {
+     "links": true,
+     "since_last": true,
+     "format": "html"
+    },
+    "notes": [
+     "Export started: the new links since your last links export (Tue, 1 Dec 2026, 13:34, `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261201_133456.txt`). Run /exportchat again to cancel.",
+     "Saved 1 new link from 1 message to `Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261202_133456.html`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] general_Paper Lantern Club_links_20261202_133456.html",
+      "as": "exports/since-links/2-1.html"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "1335187900203008009|links|everyone": {
+    "upToId": "1577398881484800304",
+    "at": 1796214896789,
+    "file": "Downloads\\[ChatExporter] general_Paper Lantern Club_links_20261202_133456.html",
+    "count": 1
+   }
+  }
+ },
+ {
+  "name": "since-server",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "files": false
+    },
+    "notes": [
+     "Export started: every channel and thread you can read in Paper Lantern Club. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 8 had messages. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved 256 messages from 8 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt`"
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt",
+      "as": "exports/since-server/1-1.txt"
+     }
+    ]
+   },
+   {
+    "channel": "1335187900203008009",
+    "now": 1796214896789,
+    "args": {
+     "channels": "all",
+     "since_last": true,
+     "format": "json"
+    },
+    "notes": [
+     "Export started: everything new in every channel and thread you can read in Paper Lantern Club since your last all-channels export (Tue, 1 Dec 2026, 13:34, `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261201_133456.txt`). Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 6 channels and threads (skipping 1 you can't open)...",
+     "Searched 6 channels and threads, 1 had new messages since your last export. Skipped 1 channel you can't open.",
+     "Saved 2 new messages from 1 channel to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261202_133456.json`",
+     "Downloading 1 file (about 4 B) into a zip next to it...",
+     "Saved 1 of 1 files (4 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261202_133456 files.zip`."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261202_133456 files.zip",
+      "as": "exports/since-server/2-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_20261202_133456.json",
+      "as": "exports/since-server/2-2.json"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|everyone": {
+    "upToId": "1577664367460089855",
+    "channels": {},
+    "at": 1796214896789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_20261202_133456.json",
+    "count": 2
+   }
+  }
+ },
+ {
+  "name": "since-server-files",
+  "sysLocale": "en-US",
+  "discordLocale": "en-GB",
+  "settings": {},
+  "steps": [
+   {
+    "channel": "1335187900203008009",
+    "now": 1796128496789,
+    "args": {
+     "channels": "all",
+     "only_files": true,
+     "to": "2026-10-10"
+    },
+    "notes": [
+     "Export started: the files in every channel and thread you can read in Paper Lantern Club from the very first message to Sat, 10 Oct 2026, 23:59. Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 10 channels and threads (skipping 1 you can't open)...",
+     "Searched 10 channels and threads, 4 had files in that date range. Skipped 1 channel you can't open. Couldn't read #half-locked: no permission.",
+     "Saved the list of 15 files (1.6 KB) in 12 messages from 4 channels to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.txt`",
+     "Downloading 15 files (about 1.6 KB, photos can end up bigger) into a zip next to it...",
+     "Saved 14 of 15 files (138 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip`. 1 wasn't saved, the list is inside the zip."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456 files.zip",
+      "as": "exports/since-server-files/1-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.txt",
+      "as": "exports/since-server-files/1-2.txt"
+     }
+    ]
+   },
+   {
+    "channel": "1335187900203008009",
+    "now": 1796214896789,
+    "args": {
+     "channels": "all",
+     "only_files": true,
+     "since_last": true
+    },
+    "notes": [
+     "Export started: the new files in every channel and thread you can read in Paper Lantern Club since your last all-channels files export (Tue, 1 Dec 2026, 13:34, `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261201_133456.txt`). Big servers take a while, it has to read each channel. Run /exportchat again to cancel.",
+     "Going through 6 channels and threads (skipping 1 you can't open)...",
+     "Searched 6 channels and threads, 1 had new files since your last files export. Skipped 1 channel you can't open.",
+     "Saved the list of 1 file (4 B) in 1 message from 1 channel to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261202_133456.txt`",
+     "Downloading 1 file (about 4 B) into a zip next to it...",
+     "Saved 1 of 1 files (4 B) to `Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261202_133456 files.zip`."
+    ],
+    "files": [
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261202_133456 files.zip",
+      "as": "exports/since-server-files/2-1.zip"
+     },
+     {
+      "name": "[ChatExporter] All channels_Paper Lantern Club_files_20261202_133456.txt",
+      "as": "exports/since-server-files/2-2.txt"
+     }
+    ]
+   }
+  ],
+  "marks": {
+   "guild:1335187891814400001|files|everyone": {
+    "upToId": "1577664367460089855",
+    "channels": {},
+    "at": 1796214896789,
+    "file": "Downloads\\[ChatExporter] All channels_Paper Lantern Club_files_20261202_133456.txt",
+    "count": 1
+   }
+  }
+ }
+]

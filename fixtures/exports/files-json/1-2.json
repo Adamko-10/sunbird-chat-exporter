@@ -1,0 +1,61 @@
+{
+  "channel": {
+    "id": "1335187900203008009",
+    "name": "Paper Lantern Club - general",
+    "guild_id": "1335187891814400001",
+    "type": 0
+  },
+  "exportedAt": "2026-12-01T12:34:56.789Z",
+  "range": {
+    "after": null,
+    "before": null
+  },
+  "onlyFrom": null,
+  "onlyFiles": true,
+  "fileTypes": "txt, png",
+  "messagesWithFiles": 3,
+  "files": [
+    {
+      "filename": "lantern (1).png",
+      "size": 11,
+      "contentType": "image/png",
+      "savedAs": "2026-09-15 11.00.00 tin_whistle - lantern (1).png",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-09-15T09:00:00.000000+00:00",
+      "messageId": "1549344020889600031",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344020889600031"
+    },
+    {
+      "filename": "lantern (1).png",
+      "size": 11,
+      "contentType": "image/png",
+      "savedAs": "2026-09-15 11.01.00 marigold_fox - lantern (1).png",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-15T09:01:00.000000+00:00",
+      "messageId": "1549344272547840033",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549344272547840033"
+    },
+    {
+      "filename": "fwd.txt",
+      "size": 14,
+      "contentType": "text/plain; charset=utf-8",
+      "savedAs": "2026-09-15 13.00.00 tin_whistle - fwd.txt",
+      "url": "https://cdn.discordapp.com/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-09-15T11:00:00.000000+00:00",
+      "messageId": "1549374219878400043",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549374219878400043"
+    }
+  ]
+}

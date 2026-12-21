@@ -1,0 +1,113 @@
+==============================================================
+Guild: Paper Lantern Club
+Channels: all channels and threads you can read (10 searched, 4 with files)
+Before: 10/11/26, 12:00 AM
+Only files: the files people sent (they're in the zip next to this)
+==============================================================
+
+Channels in this file (search for "### #name" to jump to one):
+  #general (6 files (1.6 KB) in 4 messages)
+  #📢・news (6 files (44 B) in 6 messages)
+  #build-log (2 files (25 B) in 1 message)
+  #questions / How do I fold a star (1 file (9 B) in 1 message)
+
+
+##############################################################
+##############################################################
+###
+### #general
+### 6 files (1.6 KB) in 4 messages
+###
+##############################################################
+##############################################################
+
+[9/15/26, 11:00 AM] tin_whistle
+lantern (1).png (11 B)
+  saved as: 2026-09-15 11.00.00 tin_whistle - lantern (1).png
+Zażółć gęślą.pdf (8 B)
+  saved as: 2026-09-15 11.00.00 tin_whistle - Zazolc gesla.pdf
+
+[9/15/26, 11:01 AM] marigold_fox
+lantern (1).png (11 B)
+  saved as: 2026-09-15 11.01.00 marigold_fox - lantern (1).png
+
+[9/15/26, 11:02 AM] marigold_fox
+clip.mp4 (16 B)
+  saved as: 2026-09-15 11.02.00 marigold_fox - clip.mp4
+lost.zip (1.5 KB)
+  saved as: 2026-09-15 11.02.00 marigold_fox - lost.zip
+
+[9/15/26, 1:00 PM] tin_whistle
+fwd.txt (14 B)
+  saved as: 2026-09-15 13.00.00 tin_whistle - fwd.txt
+
+
+##############################################################
+##############################################################
+###
+### #📢・news
+### 6 files (44 B) in 6 messages
+###
+##############################################################
+##############################################################
+
+[10/1/26, 8:04 AM] tin_whistle
+page 0.txt (6 B)
+  saved as: 2026-10-01 08.04.18 tin_whistle - page 0.txt
+
+[10/3/26, 12:03 AM] tin_whistle
+page 40.txt (7 B)
+  saved as: 2026-10-03 00.03.24 tin_whistle - page 40.txt
+
+[10/4/26, 4:09 PM] marigold_fox
+page 80.txt (7 B)
+  saved as: 2026-10-04 16.09.06 marigold_fox - page 80.txt
+
+[10/6/26, 8:12 AM] marigold_fox
+page 120.txt (8 B)
+  saved as: 2026-10-06 08.12.47 marigold_fox - page 120.txt
+
+[10/8/26, 12:04 AM] marigold_fox
+page 160.txt (8 B)
+  saved as: 2026-10-08 00.04.08 marigold_fox - page 160.txt
+
+[10/9/26, 4:10 PM] old_kettle#4821
+page 200.txt (8 B)
+  saved as: 2026-10-09 16.10.39 old_kettle - page 200.txt
+
+
+##############################################################
+##############################################################
+###
+### #build-log
+### 2 files (25 B) in 1 message
+###
+##############################################################
+##############################################################
+
+[9/18/26, 9:00 AM] marigold_fox
+CON.txt (13 B)
+  saved as: 2026-09-18 09.00.00 marigold_fox - CON.txt
+noext (12 B)
+  saved as: 2026-09-18 09.00.00 marigold_fox - noext
+
+
+##############################################################
+##############################################################
+###
+### #questions / How do I fold a star
+### 1 file (9 B) in 1 message
+###
+##############################################################
+##############################################################
+
+[7/1/26, 11:01 AM] old_kettle#4821
+star.webp (9 B)
+  saved as: 2026-07-01 11.01.00 old_kettle - star.webp
+
+==============================================================
+Also searched, no files found: #general / surprise party, #general / which glue?, #Kitchen Table, #questions / Old: rice paper, #quiet-corner
+Skipped 1 channel you can't open.
+Couldn't read #half-locked: no permission.
+15 files (1.6 KB) in 12 messages from 4 channels
+==============================================================

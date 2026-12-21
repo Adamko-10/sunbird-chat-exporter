@@ -1,0 +1,222 @@
+{
+  "channel": {
+    "id": "1335187900203008009",
+    "name": "Paper Lantern Club - general",
+    "guild_id": "1335187891814400001",
+    "type": 0
+  },
+  "exportedAt": "2026-12-01T12:34:56.789Z",
+  "range": {
+    "after": "2026-09-14T22:00:00.000Z",
+    "before": null
+  },
+  "onlyFrom": {
+    "id": "551312739532800002",
+    "username": "marigold_fox"
+  },
+  "messageCount": 6,
+  "messages": [
+    {
+      "type": 0,
+      "content": "same picture",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [
+        {
+          "id": "1544134695321600032",
+          "filename": "lantern (1).png",
+          "size": 11,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3",
+          "content_type": "image/png",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "embeds": [],
+      "timestamp": "2026-09-15T09:01:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549344272547840033",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "type": 0,
+      "content": "clip and a missing one",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [
+        {
+          "id": "1544134695321600034",
+          "filename": "clip.mp4",
+          "size": 16,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3",
+          "content_type": "video/mp4",
+          "duration_secs": 3.25,
+          "waveform": "AAAA"
+        },
+        {
+          "id": "1544134695321600035",
+          "filename": "lost.zip",
+          "size": 1536,
+          "url": "https://cdn.discordapp.com/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3",
+          "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3"
+        }
+      ],
+      "embeds": [],
+      "timestamp": "2026-09-15T09:02:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549344524206080036",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "type": 6,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T10:01:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549359372042240040",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "type": 18,
+      "content": "which glue?",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T10:02:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549359623700480041",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "type": 0,
+      "content": "",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T12:30:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549396869120000045",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "poll": {
+        "question": {
+          "text": "Red or gold?"
+        },
+        "answers": [
+          {
+            "answer_id": 1,
+            "poll_media": {
+              "text": "Red"
+            }
+          },
+          {
+            "answer_id": 2,
+            "poll_media": {
+              "text": "Gold & more"
+            }
+          }
+        ],
+        "results": {
+          "is_finalized": false,
+          "answer_counts": [
+            {
+              "id": 2,
+              "count": 4,
+              "me_voted": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "content": "```js\nconst a = 1 < 2;\n```\nand `in <b> line`, [masked](https://masked.example.com/p) **https://bold.example.com**",
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "timestamp": "2026-09-15T12:31:00.000000+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "components": [],
+      "id": "1549397120778240046",
+      "channel_id": "1335187900203008009",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox",
+        "global_name": "Marigold <3",
+        "discriminator": "0",
+        "avatar": "a_11223344556677889900aabbccddeeff"
+      },
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    }
+  ]
+}

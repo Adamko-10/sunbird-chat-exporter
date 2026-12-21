@@ -1,0 +1,47 @@
+==============================================================
+Guild: Paper Lantern Club
+Channel: 📢・news
+Only messages from: marigold_fox
+Only links: the links people posted (uploaded files aren't included)
+==============================================================
+
+[10/2/26, 8:02 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1555641181143040086
+https://news.example.com/9
+
+[10/3/26, 5:05 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1555777764458496096
+https://news.example.com/18
+
+[10/3/26, 2:09 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1555914679123968105
+https://news.example.com/0
+
+[10/4/26, 5:07 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1556321765687296133
+https://news.example.com/0
+
+[10/5/26, 11:05 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1556593246208000151
+https://news.example.com/18
+
+[10/7/26, 8:00 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1557271360307200197
+https://news.example.com/9
+
+[10/7/26, 5:12 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1557410275655680206
+https://news.example.com/18
+
+[10/8/26, 2:00 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1557543159595008216
+https://news.example.com/0
+
+[10/8/26, 8:07 PM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1557816716296192234
+https://news.example.com/18
+
+[10/9/26, 5:01 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1557951181488128243
+https://news.example.com/0
+
+[10/10/26, 8:06 AM] marigold_fox | https://discord.com/channels/1335187891814400001/1335187900203008010/1558359937384448271
+https://news.example.com/0
+
+==============================================================
+11 links in 11 messages (3 different, 8 repeats).
+Each different link once (3):
+https://news.example.com/9
+https://news.example.com/18
+https://news.example.com/0
+==============================================================

@@ -1,0 +1,2 @@
+# fixtures are compared byte for byte, so git must never touch their line ends
+* -text

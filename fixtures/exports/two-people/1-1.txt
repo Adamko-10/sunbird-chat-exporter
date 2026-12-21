@@ -1,0 +1,48 @@
+==============================================================
+Guild: Paper Lantern Club
+Channel: general
+Topic: Talk about <lanterns> & paper
+Only messages from: tin_whistle, pebble_left
+==============================================================
+
+[9/15/26, 11:00 AM] tin_whistle
+
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600030/Za%C5%BC%C3%B3%C5%82%C4%87%20g%C4%99%C5%9Bl%C4%85.pdf?ex=1&is=2&hm=3
+
+
+[9/15/26, 12:00 PM] pebble_left
+Joined the server.
+
+
+[9/15/26, 1:00 PM] tin_whistle
+forwarded text https://fwd.example.com/a_b
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3
+
+
+[9/15/26, 2:00 PM] tin_whistle (pinned)
+stickers + reactions <a:wave_hi:111222333444555666> <:lamp:111222333444555667>
+
+{Stickers}
+https://media.discordapp.net/stickers/900.png
+https://media.discordapp.net/stickers/901.gif
+https://media.discordapp.net/stickers/902.json
+
+{Reactions}
+🏮 (3) lamp null (2)
+
+[10/25/26, 2:30 AM] tin_whistle
+before the clocks change
+
+
+[10/25/26, 2:30 AM] tin_whistle
+after the clocks change, https://example.com/a again, https://late.example.com
+
+
+==============================================================
+Exported 6 message(s)
+==============================================================

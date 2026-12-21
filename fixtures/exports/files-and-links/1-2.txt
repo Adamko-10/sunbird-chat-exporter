@@ -1,0 +1,47 @@
+==============================================================
+Guild: Paper Lantern Club
+Channel: general
+Only links: the links people posted (the files people sent are in the zip next to this)
+==============================================================
+
+[9/14/26, 11:59 PM] old_kettle#4821
+https://example.com/a
+https://example.org/wiki/Foo_(bar)
+https://example.net/x?y=1&z=2
+
+[9/15/26, 2:00 AM] BeaconBot#0042
+https://ci.example.com/12
+https://ci.example.com
+https://ci.example.com/12/log
+https://foot.example.com
+https://field.example.com/1
+https://button.example.com/go
+
+[9/15/26, 1:00 PM] tin_whistle
+https://fwd.example.com/a_b
+
+[9/15/26, 2:31 PM] marigold_fox
+https://masked.example.com/p
+https://bold.example.com
+
+[10/25/26, 2:30 AM] tin_whistle
+https://example.com/a
+https://late.example.com
+
+==============================================================
+14 links in 5 messages (13 different, 1 repeat).
+Each different link once (13):
+https://example.com/a
+https://example.org/wiki/Foo_(bar)
+https://example.net/x?y=1&z=2
+https://ci.example.com/12
+https://ci.example.com
+https://ci.example.com/12/log
+https://foot.example.com
+https://field.example.com/1
+https://button.example.com/go
+https://fwd.example.com/a_b
+https://masked.example.com/p
+https://bold.example.com
+https://late.example.com
+==============================================================

@@ -1,0 +1,244 @@
+{
+ "attachments": [
+  {
+   "filename": "a.PNG"
+  },
+  {
+   "filename": "b.jpeg",
+   "content_type": "image/jpeg"
+  },
+  {
+   "filename": "noext",
+   "content_type": "image/x-odd"
+  },
+  {
+   "filename": "x.tar.gz"
+  },
+  {
+   "filename": "voice",
+   "content_type": "Audio/ogg; codecs=opus"
+  },
+  {
+   "filename": "dot."
+  },
+  {},
+  {
+   "filename": "clip.mp4",
+   "content_type": "video/mp4"
+  },
+  {
+   "filename": "doc.pdf",
+   "content_type": "application/pdf"
+  }
+ ],
+ "types": [
+  {
+   "input": "",
+   "error": null,
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": "  ",
+   "error": null,
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": "png, mp4",
+   "error": null,
+   "label": "png, mp4",
+   "matches": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "input": "PNG .MP4;*.pdf",
+   "error": null,
+   "label": "png, mp4, pdf",
+   "matches": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "input": "images",
+   "error": null,
+   "label": "images",
+   "matches": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "input": "pics, videos",
+   "error": null,
+   "label": "pics, videos",
+   "matches": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "input": "music|zips",
+   "error": null,
+   "label": "music, zips",
+   "matches": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "input": "docs",
+   "error": null,
+   "label": "docs",
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "input": "voice",
+   "error": null,
+   "label": "voice",
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "input": "png, p!g, ../x",
+   "error": "Didn't understand file types `p!g`, `.`. Use extensions like `png, mp4, pdf` or kinds: `images, videos, audio, documents, archives`.",
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": "p!g",
+   "error": "Didn't understand file type `p!g`. Use extensions like `png, mp4, pdf` or kinds: `images, videos, audio, documents, archives`.",
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": "verylongextension",
+   "error": "Didn't understand file type `verylongextension`. Use extensions like `png, mp4, pdf` or kinds: `images, videos, audio, documents, archives`.",
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": "images images",
+   "error": null,
+   "label": "images, images",
+   "matches": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "input": "7z/rar",
+   "error": null,
+   "label": "7z, rar",
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "input": ",,",
+   "error": null,
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": ".",
+   "error": null,
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": "*.",
+   "error": null,
+   "label": null,
+   "matches": null
+  },
+  {
+   "input": "tostring",
+   "error": null,
+   "label": "tostring",
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

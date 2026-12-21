@@ -1,0 +1,198 @@
+==============================================================
+Guild: Paper Lantern Club
+Channels: all channels and threads you can read (10 searched, 2 in this export)
+==============================================================
+
+Channels in this file (search for "### #name" to jump to one):
+  #general (2 message(s))
+  #📢・news (38 message(s))
+
+
+##############################################################
+##############################################################
+###
+### #general
+### 2 message(s)
+###
+##############################################################
+##############################################################
+
+[10/25/26, 2:30 AM] tin_whistle
+before the clocks change
+
+
+[10/25/26, 2:30 AM] tin_whistle
+after the clocks change, https://example.com/a again, https://late.example.com
+
+
+
+##############################################################
+##############################################################
+###
+### #📢・news
+### 38 message(s)
+###
+##############################################################
+##############################################################
+
+[10/9/26, 8:06 AM] old_kettle#4821
+gold string glue wick candle
+
+
+[10/9/26, 9:09 AM] old_kettle#4821
+fold paper red bamboo red candle
+
+
+[10/9/26, 10:05 AM] old_kettle#4821
+gold string
+
+
+[10/9/26, 11:08 AM] marigold_fox
+candle string bamboo red red red
+
+
+[10/9/26, 12:05 PM] old_kettle#4821
+gold fold
+
+
+[10/9/26, 1:09 PM] tin_whistle
+glue wick glue fold
+
+
+[10/9/26, 2:07 PM] tin_whistle
+string wick glue bamboo https://news.example.com/9
+
+
+[10/9/26, 3:00 PM] marigold_fox
+bamboo red wick
+
+
+[10/9/26, 4:10 PM] old_kettle#4821
+wick string string glue wick
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600254/page%20200.txt?ex=1&is=2&hm=3
+
+
+[10/9/26, 5:13 PM] old_kettle#4821
+red
+
+
+[10/9/26, 6:13 PM] marigold_fox
+string
+
+
+[10/9/26, 7:08 PM] old_kettle#4821
+fold
+
+
+[10/9/26, 8:09 PM] marigold_fox
+wick bamboo wick candle gold
+
+
+[10/9/26, 9:00 PM] tin_whistle
+wind bamboo wind
+
+
+[10/9/26, 10:06 PM] tin_whistle
+bamboo glue glue
+
+
+[10/9/26, 11:09 PM] old_kettle#4821
+fold gold https://news.example.com/18
+
+
+[10/10/26, 12:01 AM] marigold_fox
+bamboo paper glue
+
+
+[10/10/26, 1:14 AM] tin_whistle
+bamboo fold fold red glue red
+
+
+[10/10/26, 2:09 AM] tin_whistle
+gold
+
+
+[10/10/26, 3:06 AM] tin_whistle
+gold fold
+
+
+[10/10/26, 4:07 AM] marigold_fox
+fold string wick wick candle
+
+
+[10/10/26, 5:03 AM] marigold_fox
+bamboo wind fold
+
+
+[10/10/26, 6:14 AM] old_kettle#4821
+wick
+
+
+[10/10/26, 7:08 AM] old_kettle#4821
+string bamboo candle candle
+
+
+[10/10/26, 8:06 AM] marigold_fox
+bamboo string fold https://news.example.com/0
+
+
+[10/10/26, 9:12 AM] tin_whistle
+gold wind
+
+
+[10/10/26, 10:10 AM] tin_whistle
+wick wind
+
+
+[10/10/26, 11:11 AM] marigold_fox
+string candle
+
+
+[10/10/26, 12:10 PM] marigold_fox
+fold wick
+
+
+[10/10/26, 1:14 PM] tin_whistle
+wick gold fold fold
+
+
+[10/10/26, 2:11 PM] marigold_fox
+candle string
+
+
+[10/10/26, 3:00 PM] old_kettle#4821
+wick glue
+
+
+[10/10/26, 4:09 PM] old_kettle#4821
+wick fold red fold string gold
+
+
+[10/10/26, 5:06 PM] tin_whistle
+bamboo fold paper https://news.example.com/9
+
+
+[10/10/26, 6:11 PM] tin_whistle
+red
+
+
+[10/10/26, 7:14 PM] old_kettle#4821
+red bamboo string fold
+
+
+[10/10/26, 8:13 PM] tin_whistle
+string wind red red glue
+
+
+[10/10/26, 9:05 PM] old_kettle#4821
+wick gold wind
+
+
+==============================================================
+Also searched, nothing among the newest messages: #general / surprise party, #general / which glue?, #Kitchen Table, #build-log, #questions / Old: rice paper, #questions / How do I fold a star, #quiet-corner, #half-locked
+Stopped at 40 messages (your "Max messages" setting), so only the newest ones are in here.
+Skipped 1 channel you can't open.
+Exported 40 message(s) from 2 channel(s)
+==============================================================

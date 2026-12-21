@@ -1,0 +1,174 @@
+{
+  "channel": {
+    "id": "1335187900203008009",
+    "name": "Paper Lantern Club - general",
+    "guild_id": "1335187891814400001",
+    "type": 0
+  },
+  "exportedAt": "2026-12-01T12:34:56.789Z",
+  "range": {
+    "after": null,
+    "before": null
+  },
+  "onlyFrom": null,
+  "onlyLinks": true,
+  "messagesWithLinks": 5,
+  "linkCount": 14,
+  "differentLinks": [
+    "https://example.com/a",
+    "https://example.org/wiki/Foo_(bar)",
+    "https://example.net/x?y=1&z=2",
+    "https://ci.example.com/12",
+    "https://ci.example.com",
+    "https://ci.example.com/12/log",
+    "https://foot.example.com",
+    "https://field.example.com/1",
+    "https://button.example.com/go",
+    "https://fwd.example.com/a_b",
+    "https://masked.example.com/p",
+    "https://bold.example.com",
+    "https://late.example.com"
+  ],
+  "links": [
+    {
+      "url": "https://example.com/a",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle"
+      },
+      "timestamp": "2026-09-14T21:59:59.000000+00:00",
+      "messageId": "1549177922256896027",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549177922256896027"
+    },
+    {
+      "url": "https://example.org/wiki/Foo_(bar)",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle"
+      },
+      "timestamp": "2026-09-14T21:59:59.000000+00:00",
+      "messageId": "1549177922256896027",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549177922256896027"
+    },
+    {
+      "url": "https://example.net/x?y=1&z=2",
+      "author": {
+        "id": "271911695155200004",
+        "username": "old_kettle"
+      },
+      "timestamp": "2026-09-14T21:59:59.000000+00:00",
+      "messageId": "1549177922256896027",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549177922256896027"
+    },
+    {
+      "url": "https://ci.example.com/12",
+      "author": {
+        "id": "839411092684800005",
+        "username": "BeaconBot"
+      },
+      "timestamp": "2026-09-15T00:00:00.000000+00:00",
+      "messageId": "1549208125440000028",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028"
+    },
+    {
+      "url": "https://ci.example.com",
+      "author": {
+        "id": "839411092684800005",
+        "username": "BeaconBot"
+      },
+      "timestamp": "2026-09-15T00:00:00.000000+00:00",
+      "messageId": "1549208125440000028",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028"
+    },
+    {
+      "url": "https://ci.example.com/12/log",
+      "author": {
+        "id": "839411092684800005",
+        "username": "BeaconBot"
+      },
+      "timestamp": "2026-09-15T00:00:00.000000+00:00",
+      "messageId": "1549208125440000028",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028"
+    },
+    {
+      "url": "https://foot.example.com",
+      "author": {
+        "id": "839411092684800005",
+        "username": "BeaconBot"
+      },
+      "timestamp": "2026-09-15T00:00:00.000000+00:00",
+      "messageId": "1549208125440000028",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028"
+    },
+    {
+      "url": "https://field.example.com/1",
+      "author": {
+        "id": "839411092684800005",
+        "username": "BeaconBot"
+      },
+      "timestamp": "2026-09-15T00:00:00.000000+00:00",
+      "messageId": "1549208125440000028",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028"
+    },
+    {
+      "url": "https://button.example.com/go",
+      "author": {
+        "id": "839411092684800005",
+        "username": "BeaconBot"
+      },
+      "timestamp": "2026-09-15T00:00:00.000000+00:00",
+      "messageId": "1549208125440000028",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549208125440000028"
+    },
+    {
+      "url": "https://fwd.example.com/a_b",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-09-15T11:00:00.000000+00:00",
+      "messageId": "1549374219878400043",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549374219878400043"
+    },
+    {
+      "url": "https://masked.example.com/p",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-15T12:31:00.000000+00:00",
+      "messageId": "1549397120778240046",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549397120778240046"
+    },
+    {
+      "url": "https://bold.example.com",
+      "author": {
+        "id": "551312739532800002",
+        "username": "marigold_fox"
+      },
+      "timestamp": "2026-09-15T12:31:00.000000+00:00",
+      "messageId": "1549397120778240046",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1549397120778240046"
+    },
+    {
+      "url": "https://example.com/a",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-10-25T01:30:00.000000+00:00",
+      "messageId": "1563726289305600048",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1563726289305600048"
+    },
+    {
+      "url": "https://late.example.com",
+      "author": {
+        "id": "731419508736000003",
+        "username": "tin_whistle"
+      },
+      "timestamp": "2026-10-25T01:30:00.000000+00:00",
+      "messageId": "1563726289305600048",
+      "jumpUrl": "https://discord.com/channels/1335187891814400001/1335187900203008009/1563726289305600048"
+    }
+  ]
+}

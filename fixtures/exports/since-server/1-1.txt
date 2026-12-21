@@ -1,0 +1,1202 @@
+==============================================================
+Guild: Paper Lantern Club
+Channels: all channels and threads you can read (10 searched, 8 in this export)
+==============================================================
+
+Channels in this file (search for "### #name" to jump to one):
+  #general (19 message(s))
+  #general / surprise party (1 message(s))
+  #general / which glue? (1 message(s))
+  #📢・news (230 message(s))
+  #Kitchen Table (1 message(s))
+  #build-log (2 message(s))
+  #questions / Old: rice paper (1 message(s))
+  #questions / How do I fold a star (1 message(s))
+
+
+##############################################################
+##############################################################
+###
+### #general
+### 19 message(s)
+###
+##############################################################
+##############################################################
+
+[9/14/26, 10:00 AM] marigold_fox
+Morning! **Bold**, *thin*, __under__, ~~gone~~ and ||secret||
+
+
+[9/14/26, 10:02 AM] marigold_fox
+second one, grouped
+with a line
+> quoted words
+# Big
+-# tiny
+
+
+[9/14/26, 10:09 AM] marigold_fox
+not grouped anymore? <@731419508736000003> <@!1017705922560000006> <@551312739532800002> <@&1335550279680000007> <#1335187900203008012> <#123> <t:1789372800:R>
+
+
+[9/14/26, 11:59 PM] old_kettle#4821
+links: https://example.com/a. (see https://example.org/wiki/Foo_(bar)) and <https://example.net/x?y=1&z=2>
+
+
+[9/15/26, 2:00 AM] BeaconBot#0042
+
+
+{Embed}
+CI & co
+https://ci.example.com/12
+Build #12
+All **green**, see https://ci.example.com/12/log
+Time
+3m `12`s
+https://field.example.com/1
+https://proxy.example.com/t.png
+footer https://foot.example.com
+
+{Embed}
+https://img.example.com/i.png
+https://img.example.com/i.png
+
+{Embed}
+https://gif.example.com/v
+https://gif.example.com/v.png
+
+
+[9/15/26, 11:00 AM] tin_whistle
+
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600030/Za%C5%BC%C3%B3%C5%82%C4%87%20g%C4%99%C5%9Bl%C4%85.pdf?ex=1&is=2&hm=3
+
+
+[9/15/26, 11:01 AM] marigold_fox
+same picture
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3
+
+
+[9/15/26, 11:02 AM] marigold_fox
+clip and a missing one
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3
+
+
+[9/15/26, 11:03 AM] old_kettle#4821
+answering
+
+
+[9/15/26, 11:04 AM] old_kettle#4821
+answering a ghost
+
+
+[9/15/26, 12:00 PM] pebble_left
+Joined the server.
+
+
+[9/15/26, 12:01 PM] marigold_fox
+Pinned a message.
+
+
+[9/15/26, 12:02 PM] marigold_fox
+Started a thread: which glue?
+
+
+[9/15/26, 1:00 PM] tin_whistle
+forwarded text https://fwd.example.com/a_b
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3
+
+
+[9/15/26, 2:00 PM] tin_whistle (pinned)
+stickers + reactions <a:wave_hi:111222333444555666> <:lamp:111222333444555667>
+
+{Stickers}
+https://media.discordapp.net/stickers/900.png
+https://media.discordapp.net/stickers/901.gif
+https://media.discordapp.net/stickers/902.json
+
+{Reactions}
+🏮 (3) lamp null (2)
+
+[9/15/26, 2:30 PM] marigold_fox
+
+
+{Poll}
+Red or gold?
+- Red (0)
+- Gold & more (4)
+
+
+[9/15/26, 2:31 PM] marigold_fox
+```js
+const a = 1 < 2;
+```
+and `in <b> line`, [masked](https://masked.example.com/p) **https://bold.example.com**
+
+
+[10/25/26, 2:30 AM] tin_whistle
+before the clocks change
+
+
+[10/25/26, 2:30 AM] tin_whistle
+after the clocks change, https://example.com/a again, https://late.example.com
+
+
+
+##############################################################
+##############################################################
+###
+### #general / surprise party
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[8/1/26, 11:30 AM] marigold_fox
+cake
+
+
+
+##############################################################
+##############################################################
+###
+### #general / which glue?
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[8/20/26, 11:05 AM] tin_whistle
+wheat paste
+
+
+
+##############################################################
+##############################################################
+###
+### #📢・news
+### 230 message(s)
+###
+##############################################################
+##############################################################
+
+[10/1/26, 8:04 AM] tin_whistle
+string gold red https://news.example.com/0
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600049/page%200.txt?ex=1&is=2&hm=3
+
+
+[10/1/26, 9:02 AM] old_kettle#4821
+fold string candle wick candle
+
+
+[10/1/26, 10:02 AM] old_kettle#4821
+bamboo bamboo glue paper wick candle
+
+
+[10/1/26, 11:07 AM] tin_whistle
+glue candle glue gold wind
+
+
+[10/1/26, 12:01 PM] marigold_fox
+candle red red bamboo
+
+
+[10/1/26, 1:10 PM] tin_whistle
+glue
+
+
+[10/1/26, 2:01 PM] tin_whistle
+bamboo string wind paper
+
+
+[10/1/26, 3:00 PM] marigold_fox
+string gold glue wick
+
+
+[10/1/26, 4:00 PM] old_kettle#4821
+string paper bamboo string
+
+
+[10/1/26, 5:10 PM] tin_whistle
+bamboo bamboo bamboo fold wick string https://news.example.com/9
+
+
+[10/1/26, 6:13 PM] old_kettle#4821
+candle fold candle paper
+
+
+[10/1/26, 7:01 PM] old_kettle#4821
+wind
+
+
+[10/1/26, 8:06 PM] old_kettle#4821
+glue glue glue
+
+
+[10/1/26, 9:03 PM] tin_whistle
+fold wind gold paper wind
+
+
+[10/1/26, 10:05 PM] old_kettle#4821
+glue red
+
+
+[10/1/26, 11:11 PM] marigold_fox
+paper gold candle gold red
+
+
+[10/2/26, 12:03 AM] marigold_fox
+wick gold candle fold glue
+
+
+[10/2/26, 1:07 AM] tin_whistle
+string fold paper bamboo glue
+
+
+[10/2/26, 2:01 AM] old_kettle#4821
+bamboo gold candle https://news.example.com/18
+
+
+[10/2/26, 3:01 AM] old_kettle#4821
+string
+
+
+[10/2/26, 4:10 AM] marigold_fox
+gold string wind bamboo
+
+
+[10/2/26, 5:14 AM] marigold_fox
+fold wick red wind red
+
+
+[10/2/26, 6:02 AM] tin_whistle
+string bamboo bamboo candle
+
+
+[10/2/26, 7:00 AM] marigold_fox
+gold wick gold candle
+
+
+[10/2/26, 8:13 AM] old_kettle#4821
+candle wick fold wick fold bamboo
+
+
+[10/2/26, 9:05 AM] old_kettle#4821
+wick fold glue
+
+
+[10/2/26, 10:09 AM] marigold_fox
+wick
+
+
+[10/2/26, 11:11 AM] old_kettle#4821
+bamboo wick bamboo candle fold wind https://news.example.com/0
+
+
+[10/2/26, 12:02 PM] marigold_fox
+wick wick glue wind bamboo candle
+
+
+[10/2/26, 1:11 PM] tin_whistle
+paper wind wick wick glue
+
+
+[10/2/26, 2:10 PM] marigold_fox
+candle bamboo gold candle
+
+
+[10/2/26, 3:04 PM] old_kettle#4821
+wind string candle paper fold
+
+
+[10/2/26, 4:00 PM] tin_whistle
+glue string candle string
+
+
+[10/2/26, 5:10 PM] old_kettle#4821
+glue
+
+
+[10/2/26, 6:11 PM] old_kettle#4821
+fold gold candle fold candle bamboo
+
+
+[10/2/26, 7:08 PM] tin_whistle
+glue gold
+
+
+[10/2/26, 8:02 PM] marigold_fox
+paper bamboo paper https://news.example.com/9
+
+
+[10/2/26, 9:09 PM] tin_whistle
+gold wind paper wind
+
+
+[10/2/26, 10:01 PM] marigold_fox
+paper wind red bamboo
+
+
+[10/2/26, 11:10 PM] tin_whistle
+red gold string paper
+
+
+[10/3/26, 12:03 AM] tin_whistle
+glue red
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600090/page%2040.txt?ex=1&is=2&hm=3
+
+
+[10/3/26, 1:04 AM] old_kettle#4821
+bamboo wind
+
+
+[10/3/26, 2:04 AM] marigold_fox
+fold
+
+
+[10/3/26, 3:02 AM] old_kettle#4821
+wick candle
+
+
+[10/3/26, 4:03 AM] tin_whistle
+string string
+
+
+[10/3/26, 5:05 AM] marigold_fox
+wick gold https://news.example.com/18
+
+
+[10/3/26, 6:13 AM] old_kettle#4821
+wick fold wind string
+
+
+[10/3/26, 7:08 AM] marigold_fox
+bamboo fold fold
+
+
+[10/3/26, 8:06 AM] tin_whistle
+wick red red
+
+
+[10/3/26, 9:03 AM] marigold_fox
+candle wick wind
+
+
+[10/3/26, 10:12 AM] marigold_fox
+glue bamboo fold string candle fold
+
+
+[10/3/26, 11:08 AM] marigold_fox
+string red bamboo fold
+
+
+[10/3/26, 12:13 PM] tin_whistle
+fold wick candle paper gold
+
+
+[10/3/26, 1:01 PM] marigold_fox
+wick gold glue
+
+
+[10/3/26, 2:09 PM] marigold_fox
+bamboo gold candle gold https://news.example.com/0
+
+
+[10/3/26, 3:05 PM] marigold_fox
+candle glue gold glue
+
+
+[10/3/26, 4:07 PM] old_kettle#4821
+string fold wick bamboo glue
+
+
+[10/3/26, 5:14 PM] tin_whistle
+gold
+
+
+[10/3/26, 6:13 PM] marigold_fox
+string glue paper
+
+
+[10/3/26, 7:04 PM] tin_whistle
+red paper gold string wick wind
+
+
+[10/3/26, 8:11 PM] marigold_fox
+gold paper string
+
+
+[10/3/26, 9:04 PM] marigold_fox
+candle gold wind
+
+
+[10/3/26, 10:05 PM] tin_whistle
+wick string wick bamboo string paper
+
+
+[10/3/26, 11:10 PM] tin_whistle
+fold paper candle paper https://news.example.com/9
+
+
+[10/4/26, 12:14 AM] tin_whistle
+paper fold red wind
+
+
+[10/4/26, 1:12 AM] old_kettle#4821
+wind
+
+
+[10/4/26, 2:11 AM] marigold_fox
+candle candle fold
+
+
+[10/4/26, 3:00 AM] tin_whistle
+red string string
+
+
+[10/4/26, 4:07 AM] tin_whistle
+candle red paper
+
+
+[10/4/26, 5:05 AM] old_kettle#4821
+gold red wind
+
+
+[10/4/26, 6:08 AM] old_kettle#4821
+glue red wick wind
+
+
+[10/4/26, 7:04 AM] marigold_fox
+candle bamboo wick paper paper
+
+
+[10/4/26, 8:06 AM] old_kettle#4821
+wind fold glue glue https://news.example.com/18
+
+
+[10/4/26, 9:09 AM] marigold_fox
+gold glue
+
+
+[10/4/26, 10:06 AM] tin_whistle
+wind wick bamboo candle
+
+
+[10/4/26, 11:04 AM] old_kettle#4821
+paper string red red candle bamboo
+
+
+[10/4/26, 12:04 PM] tin_whistle
+fold wind string wick string bamboo
+
+
+[10/4/26, 1:02 PM] marigold_fox
+glue glue
+
+
+[10/4/26, 2:05 PM] old_kettle#4821
+string bamboo string red string
+
+
+[10/4/26, 3:10 PM] tin_whistle
+glue paper wind fold paper
+
+
+[10/4/26, 4:09 PM] marigold_fox
+string
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600131/page%2080.txt?ex=1&is=2&hm=3
+
+
+[10/4/26, 5:07 PM] marigold_fox
+candle candle gold https://news.example.com/0
+
+
+[10/4/26, 6:07 PM] tin_whistle
+glue wick glue fold red wick
+
+
+[10/4/26, 7:03 PM] marigold_fox
+wind red string
+
+
+[10/4/26, 8:00 PM] marigold_fox
+string wick gold candle red wind
+
+
+[10/4/26, 9:03 PM] old_kettle#4821
+string fold bamboo
+
+
+[10/4/26, 10:13 PM] old_kettle#4821
+paper gold candle paper candle
+
+
+[10/4/26, 11:00 PM] tin_whistle
+gold
+
+
+[10/5/26, 12:03 AM] old_kettle#4821
+fold wind wick gold wick
+
+
+[10/5/26, 1:08 AM] marigold_fox
+string gold wick fold wind
+
+
+[10/5/26, 2:06 AM] old_kettle#4821
+bamboo paper candle https://news.example.com/9
+
+
+[10/5/26, 3:10 AM] tin_whistle
+fold
+
+
+[10/5/26, 4:07 AM] old_kettle#4821
+red red
+
+
+[10/5/26, 5:12 AM] marigold_fox
+red
+
+
+[10/5/26, 6:08 AM] marigold_fox
+fold gold wind paper wick glue
+
+
+[10/5/26, 7:06 AM] old_kettle#4821
+fold wind candle
+
+
+[10/5/26, 8:13 AM] old_kettle#4821
+string
+
+
+[10/5/26, 9:14 AM] marigold_fox
+paper red glue red string
+
+
+[10/5/26, 10:02 AM] marigold_fox
+string string wick wind string wick
+
+
+[10/5/26, 11:05 AM] marigold_fox
+fold gold red fold wick string https://news.example.com/18
+
+
+[10/5/26, 12:13 PM] old_kettle#4821
+wick fold candle
+
+
+[10/5/26, 1:07 PM] tin_whistle
+candle bamboo candle fold
+
+
+[10/5/26, 2:02 PM] marigold_fox
+gold bamboo
+
+
+[10/5/26, 3:06 PM] marigold_fox
+wick paper string glue wind fold
+
+
+[10/5/26, 4:00 PM] marigold_fox
+wick glue paper
+
+
+[10/5/26, 5:14 PM] tin_whistle
+wick red
+
+
+[10/5/26, 6:08 PM] marigold_fox
+glue paper string string candle gold
+
+
+[10/5/26, 7:07 PM] tin_whistle
+wick fold gold wind wick fold
+
+
+[10/5/26, 8:04 PM] old_kettle#4821
+wind https://news.example.com/0
+
+
+[10/5/26, 9:07 PM] marigold_fox
+candle
+
+
+[10/5/26, 10:00 PM] marigold_fox
+wick red glue wick
+
+
+[10/5/26, 11:01 PM] tin_whistle
+fold
+
+
+[10/6/26, 12:12 AM] tin_whistle
+glue string red gold candle
+
+
+[10/6/26, 1:07 AM] tin_whistle
+red glue
+
+
+[10/6/26, 2:10 AM] marigold_fox
+candle wind wind
+
+
+[10/6/26, 3:03 AM] old_kettle#4821
+paper gold bamboo
+
+
+[10/6/26, 4:13 AM] old_kettle#4821
+red fold
+
+
+[10/6/26, 5:13 AM] old_kettle#4821
+bamboo glue fold wind glue red https://news.example.com/9
+
+
+[10/6/26, 6:02 AM] marigold_fox
+candle gold wind string
+
+
+[10/6/26, 7:04 AM] tin_whistle
+string red wind bamboo wick
+
+
+[10/6/26, 8:12 AM] marigold_fox
+string glue string
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600172/page%20120.txt?ex=1&is=2&hm=3
+
+
+[10/6/26, 9:14 AM] tin_whistle
+gold red candle string
+
+
+[10/6/26, 10:14 AM] tin_whistle
+fold fold gold
+
+
+[10/6/26, 11:02 AM] marigold_fox
+string
+
+
+[10/6/26, 12:08 PM] tin_whistle
+bamboo candle gold glue
+
+
+[10/6/26, 1:06 PM] tin_whistle
+glue
+
+
+[10/6/26, 2:03 PM] tin_whistle
+wind glue glue wick https://news.example.com/18
+
+
+[10/6/26, 3:13 PM] old_kettle#4821
+fold
+
+
+[10/6/26, 4:05 PM] marigold_fox
+paper bamboo
+
+
+[10/6/26, 5:06 PM] marigold_fox
+fold red
+
+
+[10/6/26, 6:09 PM] marigold_fox
+red
+
+
+[10/6/26, 7:07 PM] old_kettle#4821
+wind
+
+
+[10/6/26, 8:13 PM] old_kettle#4821
+string paper
+
+
+[10/6/26, 9:08 PM] marigold_fox
+gold glue paper red paper
+
+
+[10/6/26, 10:09 PM] old_kettle#4821
+gold fold wick paper string
+
+
+[10/6/26, 11:04 PM] old_kettle#4821
+wick fold paper https://news.example.com/0
+
+
+[10/7/26, 12:11 AM] tin_whistle
+candle bamboo
+
+
+[10/7/26, 1:07 AM] marigold_fox
+wick wind gold gold bamboo red
+
+
+[10/7/26, 2:04 AM] marigold_fox
+wick candle bamboo bamboo wind
+
+
+[10/7/26, 3:05 AM] old_kettle#4821
+paper gold
+
+
+[10/7/26, 4:05 AM] old_kettle#4821
+glue red string
+
+
+[10/7/26, 5:01 AM] old_kettle#4821
+bamboo string candle candle wick
+
+
+[10/7/26, 6:12 AM] marigold_fox
+string fold red
+
+
+[10/7/26, 7:05 AM] old_kettle#4821
+wind wind
+
+
+[10/7/26, 8:00 AM] marigold_fox
+glue candle paper https://news.example.com/9
+
+
+[10/7/26, 9:11 AM] marigold_fox
+wick paper candle
+
+
+[10/7/26, 10:00 AM] tin_whistle
+fold
+
+
+[10/7/26, 11:10 AM] tin_whistle
+candle red paper bamboo glue string
+
+
+[10/7/26, 12:02 PM] tin_whistle
+string paper wind
+
+
+[10/7/26, 1:01 PM] marigold_fox
+fold string bamboo wick gold
+
+
+[10/7/26, 2:14 PM] tin_whistle
+paper glue paper
+
+
+[10/7/26, 3:00 PM] old_kettle#4821
+wick
+
+
+[10/7/26, 4:01 PM] old_kettle#4821
+bamboo
+
+
+[10/7/26, 5:12 PM] marigold_fox
+wick glue https://news.example.com/18
+
+
+[10/7/26, 6:06 PM] old_kettle#4821
+fold glue paper fold
+
+
+[10/7/26, 7:07 PM] marigold_fox
+gold
+
+
+[10/7/26, 8:04 PM] old_kettle#4821
+fold glue glue string wick glue
+
+
+[10/7/26, 9:10 PM] old_kettle#4821
+gold wick wind red
+
+
+[10/7/26, 10:14 PM] tin_whistle
+bamboo wick red wick gold gold
+
+
+[10/7/26, 11:11 PM] marigold_fox
+wick bamboo bamboo
+
+
+[10/8/26, 12:04 AM] marigold_fox
+paper wick
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600213/page%20160.txt?ex=1&is=2&hm=3
+
+
+[10/8/26, 1:10 AM] tin_whistle
+candle string wick
+
+
+[10/8/26, 2:00 AM] marigold_fox
+red fold fold https://news.example.com/0
+
+
+[10/8/26, 3:09 AM] tin_whistle
+wind
+
+
+[10/8/26, 4:01 AM] tin_whistle
+glue string
+
+
+[10/8/26, 5:05 AM] old_kettle#4821
+string paper candle fold gold fold
+
+
+[10/8/26, 6:12 AM] tin_whistle
+wick bamboo string candle glue
+
+
+[10/8/26, 7:01 AM] tin_whistle
+candle candle
+
+
+[10/8/26, 8:07 AM] tin_whistle
+paper paper candle
+
+
+[10/8/26, 9:05 AM] marigold_fox
+bamboo red fold bamboo wind
+
+
+[10/8/26, 10:14 AM] old_kettle#4821
+candle string candle bamboo candle paper
+
+
+[10/8/26, 11:04 AM] tin_whistle
+fold string https://news.example.com/9
+
+
+[10/8/26, 12:07 PM] tin_whistle
+gold gold
+
+
+[10/8/26, 1:13 PM] old_kettle#4821
+paper wick paper
+
+
+[10/8/26, 2:09 PM] marigold_fox
+glue
+
+
+[10/8/26, 3:09 PM] marigold_fox
+fold bamboo gold glue red
+
+
+[10/8/26, 4:03 PM] tin_whistle
+red red glue red
+
+
+[10/8/26, 5:04 PM] old_kettle#4821
+string fold wick gold wind string
+
+
+[10/8/26, 6:12 PM] old_kettle#4821
+string fold gold fold red wick
+
+
+[10/8/26, 7:02 PM] old_kettle#4821
+wind wick red
+
+
+[10/8/26, 8:07 PM] marigold_fox
+paper candle wick glue https://news.example.com/18
+
+
+[10/8/26, 9:11 PM] tin_whistle
+fold gold glue paper
+
+
+[10/8/26, 10:10 PM] old_kettle#4821
+glue
+
+
+[10/8/26, 11:14 PM] tin_whistle
+glue gold
+
+
+[10/9/26, 12:00 AM] old_kettle#4821
+paper paper bamboo wick
+
+
+[10/9/26, 1:10 AM] old_kettle#4821
+gold red red bamboo
+
+
+[10/9/26, 2:03 AM] marigold_fox
+wind paper
+
+
+[10/9/26, 3:11 AM] tin_whistle
+red candle wick glue bamboo wick
+
+
+[10/9/26, 4:11 AM] marigold_fox
+glue string gold glue
+
+
+[10/9/26, 5:01 AM] marigold_fox
+string https://news.example.com/0
+
+
+[10/9/26, 6:06 AM] old_kettle#4821
+string paper wind red paper red
+
+
+[10/9/26, 7:13 AM] tin_whistle
+candle gold
+
+
+[10/9/26, 8:06 AM] old_kettle#4821
+gold string glue wick candle
+
+
+[10/9/26, 9:09 AM] old_kettle#4821
+fold paper red bamboo red candle
+
+
+[10/9/26, 10:05 AM] old_kettle#4821
+gold string
+
+
+[10/9/26, 11:08 AM] marigold_fox
+candle string bamboo red red red
+
+
+[10/9/26, 12:05 PM] old_kettle#4821
+gold fold
+
+
+[10/9/26, 1:09 PM] tin_whistle
+glue wick glue fold
+
+
+[10/9/26, 2:07 PM] tin_whistle
+string wick glue bamboo https://news.example.com/9
+
+
+[10/9/26, 3:00 PM] marigold_fox
+bamboo red wick
+
+
+[10/9/26, 4:10 PM] old_kettle#4821
+wick string string glue wick
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600254/page%20200.txt?ex=1&is=2&hm=3
+
+
+[10/9/26, 5:13 PM] old_kettle#4821
+red
+
+
+[10/9/26, 6:13 PM] marigold_fox
+string
+
+
+[10/9/26, 7:08 PM] old_kettle#4821
+fold
+
+
+[10/9/26, 8:09 PM] marigold_fox
+wick bamboo wick candle gold
+
+
+[10/9/26, 9:00 PM] tin_whistle
+wind bamboo wind
+
+
+[10/9/26, 10:06 PM] tin_whistle
+bamboo glue glue
+
+
+[10/9/26, 11:09 PM] old_kettle#4821
+fold gold https://news.example.com/18
+
+
+[10/10/26, 12:01 AM] marigold_fox
+bamboo paper glue
+
+
+[10/10/26, 1:14 AM] tin_whistle
+bamboo fold fold red glue red
+
+
+[10/10/26, 2:09 AM] tin_whistle
+gold
+
+
+[10/10/26, 3:06 AM] tin_whistle
+gold fold
+
+
+[10/10/26, 4:07 AM] marigold_fox
+fold string wick wick candle
+
+
+[10/10/26, 5:03 AM] marigold_fox
+bamboo wind fold
+
+
+[10/10/26, 6:14 AM] old_kettle#4821
+wick
+
+
+[10/10/26, 7:08 AM] old_kettle#4821
+string bamboo candle candle
+
+
+[10/10/26, 8:06 AM] marigold_fox
+bamboo string fold https://news.example.com/0
+
+
+[10/10/26, 9:12 AM] tin_whistle
+gold wind
+
+
+[10/10/26, 10:10 AM] tin_whistle
+wick wind
+
+
+[10/10/26, 11:11 AM] marigold_fox
+string candle
+
+
+[10/10/26, 12:10 PM] marigold_fox
+fold wick
+
+
+[10/10/26, 1:14 PM] tin_whistle
+wick gold fold fold
+
+
+[10/10/26, 2:11 PM] marigold_fox
+candle string
+
+
+[10/10/26, 3:00 PM] old_kettle#4821
+wick glue
+
+
+[10/10/26, 4:09 PM] old_kettle#4821
+wick fold red fold string gold
+
+
+[10/10/26, 5:06 PM] tin_whistle
+bamboo fold paper https://news.example.com/9
+
+
+[10/10/26, 6:11 PM] tin_whistle
+red
+
+
+[10/10/26, 7:14 PM] old_kettle#4821
+red bamboo string fold
+
+
+[10/10/26, 8:13 PM] tin_whistle
+string wind red red glue
+
+
+[10/10/26, 9:05 PM] old_kettle#4821
+wick gold wind
+
+
+
+##############################################################
+##############################################################
+###
+### #Kitchen Table
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[9/20/26, 8:00 PM] tin_whistle
+voice chat text
+
+
+
+##############################################################
+##############################################################
+###
+### #build-log
+### 2 message(s)
+###
+##############################################################
+##############################################################
+
+[9/18/26, 9:00 AM] marigold_fox
+day one
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600286/CON.txt?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600287/noext?ex=1&is=2&hm=3
+
+
+[10/5/26, 9:00 AM] old_kettle#4821
+day two https://example.com/a https://example.com/b
+
+
+
+##############################################################
+##############################################################
+###
+### #questions / Old: rice paper
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[5/1/25, 11:05 AM] pebble_left
+old thread message
+
+
+
+##############################################################
+##############################################################
+###
+### #questions / How do I fold a star
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[7/1/26, 11:01 AM] old_kettle#4821
+like this:
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600292/star.webp?ex=1&is=2&hm=3
+
+
+==============================================================
+Also searched, nothing found: #quiet-corner
+Skipped 1 channel you can't open.
+Couldn't read #half-locked: no permission.
+Exported 256 message(s) from 8 channel(s)
+==============================================================

@@ -1,0 +1,24 @@
+==============================================================
+Guild: Direct Messages
+Channel: Marigold <3, old_kettle, 1017705922560000006
+==============================================================
+
+[11/2/26, 11:00 AM] old_kettle#4821
+Added pebble_left to the group.
+
+
+[11/2/26, 11:01 AM] pebble_left
+Left the group.
+
+
+[11/2/26, 11:02 AM] marigold_fox
+Changed the channel name: The Folders
+
+
+[11/2/26, 11:03 AM] marigold_fox
+Started a call.
+
+
+==============================================================
+Exported 4 message(s)
+==============================================================

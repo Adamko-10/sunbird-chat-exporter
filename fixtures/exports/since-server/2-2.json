@@ -1,0 +1,87 @@
+{
+  "guild": {
+    "id": "1335187891814400001",
+    "name": "Paper Lantern Club"
+  },
+  "scope": "all channels and threads you can read",
+  "exportedAt": "2026-12-02T12:34:56.789Z",
+  "range": {
+    "after": "2026-12-01T12:34:56.788Z",
+    "before": null
+  },
+  "onlyFrom": null,
+  "channelsSearched": 6,
+  "messageCount": 2,
+  "notes": [
+    "Skipped 1 channel you can't open."
+  ],
+  "channels": [
+    {
+      "id": "1335187900203008009",
+      "name": "general",
+      "type": 0,
+      "parent_id": null,
+      "messageCount": 2,
+      "messages": [
+        {
+          "type": 0,
+          "content": "new since then https://later.example.com/1",
+          "mentions": [],
+          "mention_roles": [],
+          "attachments": [
+            {
+              "id": "1544134695321600302",
+              "filename": "late.gif",
+              "size": 4,
+              "url": "https://cdn.discordapp.com/attachments/1/1544134695321600302/late.gif?ex=1&is=2&hm=3",
+              "proxy_url": "https://media.discordapp.net/attachments/1/1544134695321600302/late.gif?ex=1&is=2&hm=3",
+              "content_type": "image/gif",
+              "saved_as": "2026-12-01 19.00.00 tin_whistle - late.gif"
+            }
+          ],
+          "embeds": [],
+          "timestamp": "2026-12-01T18:00:00.000000+00:00",
+          "edited_timestamp": null,
+          "flags": 0,
+          "components": [],
+          "id": "1577383781990400303",
+          "channel_id": "1335187900203008009",
+          "author": {
+            "id": "731419508736000003",
+            "username": "tin_whistle",
+            "global_name": null,
+            "discriminator": "0",
+            "avatar": "99887766554433221100ffeeddccbbaa"
+          },
+          "pinned": false,
+          "mention_everyone": false,
+          "tts": false
+        },
+        {
+          "type": 0,
+          "content": "also new",
+          "mentions": [],
+          "mention_roles": [],
+          "attachments": [],
+          "embeds": [],
+          "timestamp": "2026-12-01T19:00:00.000000+00:00",
+          "edited_timestamp": null,
+          "flags": 0,
+          "components": [],
+          "id": "1577398881484800304",
+          "channel_id": "1335187900203008009",
+          "author": {
+            "id": "271911695155200004",
+            "username": "old_kettle",
+            "global_name": null,
+            "discriminator": "4821",
+            "avatar": null
+          },
+          "pinned": false,
+          "mention_everyone": false,
+          "tts": false
+        }
+      ]
+    }
+  ]
+}
