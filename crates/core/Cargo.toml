@@ -1,0 +1,19 @@
+[package]
+name = "chat-exporter-core"
+description = "ChatExporter's logic without any Discord client in it: filters, writers, zip. Works in WebAssembly."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# preserve_order: a JSON export keeps Discord's own field order. float_roundtrip: numbers come out exactly as they came in.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+# zip names: "ą" -> "a", like JavaScript's normalize("NFKD")
+unicode-normalization = "0.1"

@@ -1,0 +1,19 @@
+[package]
+name = "chat-exporter-desktop"
+description = "The desktop side of ChatExporter: the PC's clock and time zone, and saving into a folder."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chat-exporter-core = { path = "../core" }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+serde_json = "1"
