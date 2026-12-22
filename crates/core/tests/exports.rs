@@ -5,13 +5,14 @@
 
 mod common;
 
-use chat_exporter_core::export::{Exporter, Format, Settings};
+use chat_exporter_core::export::{AsyncExporter, Exporter, Format, Settings};
 use chat_exporter_core::marks::Marks;
 use chat_exporter_core::model::Channel;
 use chat_exporter_core::request::Request;
 use chat_exporter_core::source::Progress;
 use chat_exporter_core::storage::MemoryStorage;
 use chat_exporter_core::time::Locale;
+use common::late::{wait_for, AddOnly, Late};
 use common::{fixture, fixture_bytes, list, text, world, Berlin};
 use serde_json::Value;
 use std::cell::RefCell;
@@ -63,15 +64,22 @@ fn settings(scenario: &Value) -> Settings {
     }
 }
 
-fn run(exporter: &Exporter, notes: &Notes, channel: &Channel, request: &Request, marks: &mut Marks) {
+fn run(exporter: &Exporter, late: bool, notes: &Notes, channel: &Channel, request: &Request, marks: &mut Marks) {
     match request.resolve(channel, marks, exporter) {
         Err(why) => notes.note(&why),
         Ok(resolved) => {
             notes.note(&(resolved.started + CANCEL_HINT));
-            match channel.guild_id.as_deref().filter(|_| request.all_channels) {
-                Some(guild) => exporter.server(guild, &resolved.options, marks),
-                None => exporter.chat(channel, &resolved.options, marks),
+            let (guild, options) = (channel.guild_id.as_deref().filter(|_| request.all_channels), &resolved.options);
+            let Exporter { source, progress, storage, clock, settings } = *exporter;
+            let (source, storage) = (Late::new(source), AddOnly(storage));
+            let slowly = AsyncExporter { source: &source, progress, storage: &storage, clock, settings };
+            let done = match guild {
+                Some(guild) if late => wait_for(slowly.server(guild, options, marks)),
+                None if late => wait_for(slowly.chat(channel, options, marks)),
+                Some(guild) => exporter.server(guild, options, marks),
+                None => exporter.chat(channel, options, marks),
             };
+            assert!(!late || done.saved.is_none() || source.breaths.get() > 0, "others never get a turn");
         }
     }
 }
@@ -111,6 +119,16 @@ const CORRECTED_LINKS: [(&str, &str); 4] = [
 
 #[test]
 fn whole_exports_match_the_original() {
+    compare_all(false);
+}
+
+/// Through the async traits: every answer comes late, and the storage can only add to files
+#[test]
+fn so_do_exports_of_a_client_that_must_not_block() {
+    compare_all(true);
+}
+
+fn compare_all(late: bool) {
     let mut problems = Vec::new();
     let mut corrected = [0; CORRECTED_LINKS.len()];
     let (mut scenarios, mut files) = (0, 0);
@@ -132,7 +150,7 @@ fn whole_exports_match_the_original() {
             let exporter =
                 Exporter { source: &source, progress: &notes, storage: &storage, clock: &clock, settings: &settings };
             let channel = source.channel(text(&step["channel"])).unwrap().clone();
-            run(&exporter, &notes, &channel, &request(&step["args"]), &mut marks);
+            run(&exporter, late, &notes, &channel, &request(&step["args"]), &mut marks);
 
             let want_notes: Vec<&str> = list(&step["notes"]).iter().map(text).collect();
             if *notes.0.borrow() != want_notes {

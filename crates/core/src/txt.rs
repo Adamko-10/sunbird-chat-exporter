@@ -64,11 +64,7 @@ fn channel_list(out: Out, groups: &[Group], counts: &[String]) -> io::Result<()>
 
 /// A heading that's easy to spot while scrolling (search for "### #general")
 fn channel_heading(out: Out, g: &Group, counts: &str) -> io::Result<()> {
-    write!(
-        out,
-        "\n{BIG_RULE}\n{BIG_RULE}\n###\n### #{}\n### {counts}\n###\n{BIG_RULE}\n{BIG_RULE}\n\n",
-        g.target.name
-    )
+    write!(out, "\n{BIG_RULE}\n{BIG_RULE}\n###\n### #{}\n### {counts}\n###\n{BIG_RULE}\n{BIG_RULE}\n\n", g.target.name)
 }
 
 /// The channels that had nothing, then what was skipped and why

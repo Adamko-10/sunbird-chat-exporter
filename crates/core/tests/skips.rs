@@ -48,6 +48,8 @@ struct Chat {
     broken: u16,
     /// listing its old threads fails with this status
     unlisted: u16,
+    /// listing its active threads fails with this status (only `by_channel`)
+    unsearched: u16,
 }
 
 /// Something that happens while an export runs, at each request (counted from 1)
@@ -88,6 +90,8 @@ struct State {
     skew: i64,
     /// listing the server's active threads fails with this status
     active_fails: u16,
+    /// the client asks for active threads channel by channel, and knows none by itself
+    by_channel: bool,
     files: Files,
     calls: usize,
     cancelled: bool,
@@ -151,7 +155,7 @@ impl State {
     fn calm(&mut self) {
         self.active_fails = 0;
         for c in &mut self.chats {
-            (c.broken, c.unlisted, c.locked) = (0, 0, false);
+            (c.broken, c.unlisted, c.unsearched, c.locked) = (0, 0, 0, false);
         }
     }
 
@@ -237,6 +241,9 @@ impl Source for Server {
     }
 
     fn known_threads(&self, channel_id: &str) -> Vec<Channel> {
+        if self.0.borrow().by_channel {
+            return Vec::new();
+        }
         let mut found = self.0.borrow().listed(|c| c.kind == PRIVATE && c.archived.is_none());
         found.retain(|t| t.parent_id.as_deref() == Some(channel_id));
         found
@@ -244,8 +251,22 @@ impl Source for Server {
 
     fn active_threads(&self, _: &str) -> Result<(Vec<Channel>, Vec<String>), SourceError> {
         let s = self.call();
+        assert!(!s.by_channel);
         answer(s.active_fails)?;
         Ok((s.listed(|c| c.kind == THREAD && c.archived.is_none()), Vec::new()))
+    }
+
+    fn lists_active_by_channel(&self) -> bool {
+        self.0.borrow().by_channel
+    }
+
+    fn active_threads_in(&self, channel_id: &str) -> Result<(Vec<Channel>, Vec<String>), SourceError> {
+        let s = self.call();
+        let parent = s.chats.iter().position(|c| c.id == channel_id).unwrap();
+        answer(s.active_fails.max(s.chats[parent].unsearched))?;
+        let found = s.listed(|c| c.kind >= THREAD && c.parent == Some(parent) && c.archived.is_none());
+        let joined = found.iter().filter(|t| t.kind == PRIVATE).map(|t| t.id.clone()).collect();
+        Ok((found, joined))
     }
 
     fn archived_threads(&self, channel_id: &str, before: Option<&str>) -> Result<ThreadPage, SourceError> {
@@ -639,6 +660,25 @@ fn a_thread_that_becomes_active_while_threads_are_listed_is_found() {
 }
 
 #[test]
+fn one_channel_whose_active_threads_do_not_load_does_not_hold_up_the_others() {
+    let mut t = Trial::new();
+    t.s().by_channel = true;
+    let (a, b) = (t.channel(), t.channel());
+    let (in_a, in_b) = (t.thread(a, THREAD), t.thread(b, THREAD));
+    t.say(&[a, b, in_a, in_b], 3);
+    t.s().chats[b].unsearched = 403;
+    let r = t.run(all());
+    assert!(r.notes.contains("couldn't list the active threads of 1 channel (no permission)"), "{}", r.notes);
+    let id = t.s().chats[b].id.clone();
+    assert_eq!(t.mark().threads_behind.keys().collect::<Vec<_>>(), [&id]);
+    t.say(&[a, b, in_a, in_b], 3);
+    t.s().calm();
+    t.run(new_in_all());
+    t.assert_all_once();
+    assert!(t.mark().threads_behind.is_empty(), "then it's settled");
+}
+
+#[test]
 fn a_clock_that_runs_ahead_skips_nothing() {
     let mut t = Trial::new();
     let a = t.channel();
@@ -787,6 +827,7 @@ fn trouble(s: &mut State) {
         s.chats[i].broken = if s.rnd.one_in(5) { 400 } else { 0 };
         s.chats[i].unlisted = if is_channel && s.rnd.one_in(6) { 400 } else { 0 };
         s.chats[i].locked = is_channel && s.rnd.one_in(6);
+        s.chats[i].unsearched = if s.by_channel && is_channel && s.rnd.one_in(6) { 400 } else { 0 };
     }
     s.active_fails = if s.rnd.one_in(6) { 400 } else { 0 };
 }
@@ -804,11 +845,12 @@ fn busy(s: &mut State) {
 }
 
 /// One random history: how many messages were never exported, how many came again at the end, and what happened
-fn history(seed: u64) -> (usize, usize, String) {
+fn history(seed: u64, by_channel: bool) -> (usize, usize, String) {
     let mut t = Trial::new();
+    t.s().by_channel = by_channel;
     t.s().rnd = Rnd::new(seed);
     // some computers have a wrong clock, some accounts never get the list of active threads
-    let (wrong_clock, never_active) = (seed % 4 == 1, seed % 4 == 2);
+    let (wrong_clock, never_active) = (seed % 4 == 1, seed % 4 == 2 && !by_channel);
     if wrong_clock {
         let minutes = t.s().rnd.below(240) as i64 - 60;
         t.s().skew = minutes * 60_000;
@@ -862,14 +904,23 @@ fn history(seed: u64) -> (usize, usize, String) {
     (missing, t.run(new_in_all()).ids.len(), log)
 }
 
-/// SKIP_RUNS=2000 for more of them
 #[test]
 fn random_histories_never_skip_a_message() {
+    random_histories(false);
+}
+
+#[test]
+fn nor_when_active_threads_are_listed_channel_by_channel() {
+    random_histories(true);
+}
+
+/// SKIP_RUNS=2000 for more of them
+fn random_histories(by_channel: bool) {
     let runs = std::env::var("SKIP_RUNS").map_or(RUNS, |n| n.parse().expect("SKIP_RUNS is a number"));
     let (mut lost, mut again) = (Vec::new(), Vec::new());
     let mut first = String::new();
     for seed in 1..=runs {
-        let (missing, more, log) = history(seed);
+        let (missing, more, log) = history(seed, by_channel);
         if missing > 0 {
             if lost.is_empty() {
                 first = format!("history {seed}: {missing} messages missing\n{log}");

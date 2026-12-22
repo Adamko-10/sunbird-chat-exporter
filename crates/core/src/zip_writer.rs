@@ -436,12 +436,7 @@ impl<'a> ZipWriter<'a> {
     }
 
     /// Starts a file in the zip. expected_size only decides when a new part begins.
-    pub fn begin_entry(
-        &mut self,
-        name: &str,
-        at: i64,
-        expected_size: u64,
-    ) -> Result<EntryWriter<'_, 'a>, ZipError> {
+    pub fn begin_entry(&mut self, name: &str, at: i64, expected_size: u64) -> Result<EntryWriter<'_, 'a>, ZipError> {
         let begun = now(self.0.begin(name, at, expected_size));
         let entry = EntryWriter(&mut self.0);
         begun.map(|()| entry)

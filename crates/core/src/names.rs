@@ -162,6 +162,19 @@ pub fn clean_export_name(raw: &str) -> String {
     name
 }
 
+/// At most this many bytes long, for hosts that count them (a Japanese letter has three). The extension stays.
+pub fn fit_bytes(name: &str, max: usize) -> String {
+    if name.len() <= max {
+        return name.to_string();
+    }
+    let (stem, ext) = split_ext(name);
+    let mut end = max.saturating_sub(ext.len()).min(stem.len());
+    while !stem.is_char_boundary(end) {
+        end -= 1;
+    }
+    format!("{}{ext}", stem[..end].trim_end())
+}
+
 /// "x.txt" -> "x (1).txt", for a name that's already there
 pub fn numbered(name: &str, n: u32) -> String {
     let (stem, ext) = split_ext(name);

@@ -336,7 +336,9 @@ impl<'a> AsyncExporter<'a> {
             (Server(summary, groups), Html, Messages) => html::server(out, summary, groups, info, look).await,
             (Server(summary, groups), Html, Links) => html::server_links(out, from, summary, groups, info, look).await,
             (Server(summary, groups), Html, Files) => html::server_files(out, from, summary, groups, info, look).await,
-            (Server(summary, groups), Json, kind) => json::server(out, from, list_of(kind), summary, groups, info).await,
+            (Server(summary, groups), Json, kind) => {
+                json::server(out, from, list_of(kind), summary, groups, info).await
+            }
         }
     }
 
@@ -435,11 +437,7 @@ impl<'a> AsyncExporter<'a> {
 
     /// Nothing to save: `why` is an answer, not an error, unless the user cancelled
     fn nothing(&self, why: String, notes: &[String], cancelled: bool) -> Outcome {
-        let text = if cancelled {
-            CANCELLED_EMPTY.to_string()
-        } else {
-            why
-        };
+        let text = if cancelled { CANCELLED_EMPTY.to_string() } else { why };
         let notes = if cancelled { &[] } else { notes };
         let note = std::iter::once(&text).chain(notes).map(String::as_str).collect::<Vec<_>>().join(" ");
         self.progress.note(&note);

@@ -3,6 +3,8 @@
 //! What the tests share: the fixtures the original TypeScript wrote, and a clock that stands still in Berlin.
 #![allow(dead_code)] // each test file uses its own part of this
 
+pub mod late;
+
 use chat_exporter_core::memory::MemorySource;
 use chat_exporter_core::time::Clock;
 use serde_json::Value;

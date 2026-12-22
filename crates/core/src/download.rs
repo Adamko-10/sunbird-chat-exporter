@@ -186,8 +186,10 @@ impl Downloader<'_> {
         // nothing can be taken back here, so a file only goes in once it's clear that it comes; and one that's
         // complete already doesn't need its sizes behind the data
         let mut body = self.source.open_file(&file.url).await.map_err(Problem::Source)?;
-        let first = self.piece(body.as_mut()).await?.unwrap_or_default();
-        let Some(second) = self.piece(body.as_mut()).await? else {
+        let first = self.piece(body.as_mut()).await?;
+        let second = if first.is_some() { self.piece(body.as_mut()).await? } else { None };
+        let first = first.unwrap_or_default();
+        let Some(second) = second else {
             let bytes = first.len() as u64;
             zip.add(name, file.at, first).await?;
             return Ok(bytes);

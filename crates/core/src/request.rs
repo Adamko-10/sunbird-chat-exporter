@@ -118,13 +118,8 @@ impl Request {
         };
         if self.since_last {
             let scope = guild_id.map_or_else(|| channel.id.clone(), guild_scope);
-            let found = marks.find(
-                &scope,
-                options.author.as_ref(),
-                options.kind(),
-                options.file_types.as_ref(),
-                known.names,
-            );
+            let found =
+                marks.find(&scope, options.author.as_ref(), options.kind(), options.file_types.as_ref(), known.names);
             let since = found.ok_or_else(|| no_mark(self.all_channels, options.kind()))?;
             // shown in the notes and the file's header; the exact cut is the message id
             range.after = snowflake_to_ms(&since.mark.up_to_id);
