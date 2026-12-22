@@ -2,13 +2,15 @@
 
 //! Which messages and files an export keeps, and how it counts them.
 
-use crate::context::{from_who, Who};
+use crate::context::{from_who, Group, Who};
+use crate::engine::{breathe, AsyncSource};
 use crate::file_types::FileTypes;
 use crate::model::{Attachment, Message};
 use crate::names::{unique_zip_name, zip_name_for};
 use crate::text::{count, fmt_size, plural};
-use crate::time::{cmp_id, parse_iso, Clock};
-use std::collections::{HashMap, HashSet};
+use crate::time::{parse_iso, Clock};
+use std::cmp::Reverse;
+use std::collections::{BinaryHeap, HashMap, HashSet};
 
 /// How far back to read and which messages to keep
 #[derive(Clone, Debug, Default)]
@@ -47,6 +49,11 @@ impl Limits {
             && (!self.only_files || has_files())
     }
 
+    /// Is this one in the export's file? (A links export with a zip also keeps messages that only have files.)
+    pub fn saves(&self, m: &Message) -> bool {
+        self.keeps(m) && (!self.only_links || !m.links.is_empty())
+    }
+
     /// is anything filtered out at all?
     pub fn filters(&self) -> bool {
         self.author.is_some() || self.only_links || self.only_files
@@ -70,53 +77,80 @@ impl Limits {
 }
 
 // ---------- counting ----------
-/// How many links, and the different ones in the order they were first posted
-pub fn link_stats<'m>(messages: &[&'m Message]) -> (usize, Vec<&'m str>) {
-    let mut seen = HashSet::new();
-    let mut unique = Vec::new();
-    let mut total = 0;
-    for url in messages.iter().flat_map(|m| &m.links) {
-        total += 1;
-        if seen.insert(url.as_str()) {
-            unique.push(url.as_str());
+// (everything that goes through all messages gives others a turn in between, see engine::breathe)
+
+/// The links in some messages
+#[derive(Clone, Debug, Default)]
+pub struct Links<'m> {
+    messages: usize,
+    /// how many there are; one that's posted again counts again
+    pub total: usize,
+    /// the different ones, in the order they were first posted
+    pub unique: Vec<&'m str>,
+}
+
+impl<'m> Links<'m> {
+    pub(crate) async fn of(messages: &[&'m Message], source: &dyn AsyncSource) -> Self {
+        let mut links = Self { messages: messages.len(), ..Self::default() };
+        let mut seen = HashSet::new();
+        for m in messages {
+            links.total += m.links.len();
+            links.unique.extend(m.links.iter().map(String::as_str).filter(|url| seen.insert(*url)));
+            breathe(source).await;
+        }
+        links
+    }
+
+    /// " (1,653 different, 1,983 repeats)": a link posted again counts every time, so this says how many are different
+    pub fn repeats_note(&self) -> String {
+        match self.total - self.unique.len() {
+            0 => String::new(),
+            repeats => format!(" ({} different, {})", count(self.unique.len()), plural(repeats, "repeat")),
         }
     }
-    (total, unique)
-}
 
-/// " (1,653 different, 1,983 repeats)": a link posted again counts every time, so this says how many are different
-pub fn repeats_note(messages: &[&Message]) -> String {
-    let (total, unique) = link_stats(messages);
-    match total - unique.len() {
-        0 => String::new(),
-        repeats => format!(" ({} different, {})", count(unique.len()), plural(repeats, "repeat")),
+    /// "12 links in 10 messages"
+    pub fn in_messages(&self) -> String {
+        format!("{} in {}", plural(self.total, "link"), plural(self.messages, "message"))
     }
-}
 
-/// "12 links in 10 messages"
-pub fn links_in(messages: &[&Message]) -> String {
-    format!("{} in {}", plural(link_stats(messages).0, "link"), plural(messages.len(), "message"))
-}
-
-/// "12 links in 10 messages (8 different, 4 repeats)"
-pub fn links_summary(messages: &[&Message]) -> String {
-    format!("{}{}", links_in(messages), repeats_note(messages))
+    /// "12 links in 10 messages (8 different, 4 repeats)"
+    pub fn summary(&self) -> String {
+        format!("{}{}", self.in_messages(), self.repeats_note())
+    }
 }
 
 /// "12 files (34.5 MB) in 10 messages"
-pub fn files_summary(messages: &[&Message], types: Option<&FileTypes>) -> String {
+pub(crate) async fn files_summary(
+    messages: &[&Message],
+    types: Option<&FileTypes>,
+    source: &dyn AsyncSource,
+) -> String {
     let (mut n, mut bytes) = (0, 0u64);
-    for a in messages.iter().flat_map(|m| wanted_files(m, types)) {
-        n += 1;
-        bytes = bytes.saturating_add(a.size);
+    for m in messages {
+        for a in wanted_files(m, types) {
+            n += 1;
+            bytes = bytes.saturating_add(a.size);
+        }
+        breathe(source).await;
     }
     format!("{} ({}) in {}", plural(n, "file"), fmt_size(bytes), plural(messages.len(), "message"))
 }
 
-/// Messages of several channels in the order they were posted
-pub fn in_posted_order<'m>(messages: impl Iterator<Item = &'m Message>) -> Vec<&'m Message> {
-    let mut all: Vec<&Message> = messages.collect();
-    all.sort_by(|a, b| cmp_id(&a.id, &b.id));
+/// The messages of several channels, each oldest first, in the order they were posted
+pub(crate) async fn in_posted_order<'m>(groups: &[Group<'m>], source: &dyn AsyncSource) -> Vec<&'m Message> {
+    let mut all: Vec<&Message> = Vec::with_capacity(groups.iter().map(|g| g.messages.len()).sum());
+    let next = |group: usize, at: usize| {
+        let m: &'m Message = groups[group].messages.get(at)?;
+        // (ids compared as numbers; of two equal ones the channel higher up goes first)
+        Some(Reverse((m.id.len(), m.id.as_str(), group, at)))
+    };
+    let mut heap: BinaryHeap<_> = (0..groups.len()).filter_map(|group| next(group, 0)).collect();
+    while let Some(Reverse((_, _, group, at))) = heap.pop() {
+        all.push(groups[group].messages[at]);
+        heap.extend(next(group, at + 1));
+        breathe(source).await;
+    }
     all
 }
 
@@ -149,7 +183,13 @@ impl Plan {
 
 /// Every wanted file of the messages, in their order, with the name it gets in the zip.
 /// skip_duplicates: a file with the same name and size as an earlier one isn't fetched again but points to that one.
-pub fn plan_files(messages: &[&Message], types: Option<&FileTypes>, skip_duplicates: bool, clock: &dyn Clock) -> Plan {
+pub async fn plan_files(
+    messages: &[&Message],
+    types: Option<&FileTypes>,
+    skip_duplicates: bool,
+    clock: &dyn Clock,
+    source: &dyn AsyncSource,
+) -> Plan {
     let mut plan = Plan::default();
     let mut taken = HashSet::new();
     let mut seen: HashMap<(String, u64), String> = HashMap::new();
@@ -173,6 +213,7 @@ pub fn plan_files(messages: &[&Message], types: Option<&FileTypes>, skip_duplica
             seen.insert(same, name.clone());
             plan.files.push(PlannedFile { url: url.clone(), name, original, size: a.size, at, author });
         }
+        breathe(source).await;
     }
     plan
 }

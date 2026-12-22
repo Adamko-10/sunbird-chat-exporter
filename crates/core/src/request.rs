@@ -5,12 +5,13 @@
 
 use crate::context::{from_who, ExportKind, Who};
 use crate::date_range::{build_range, describe_range};
-use crate::export::{ExportOptions, Exporter, Format};
+use crate::export::{ExportOptions, Exporter, Format, Settings};
 use crate::file_types::parse_file_types;
 use crate::marks::{guild_scope, Marks, Since};
 use crate::model::Channel;
+use crate::source::Names;
 use crate::text::count_of;
-use crate::time::{nice_date, snowflake_to_ms};
+use crate::time::{nice_date, snowflake_to_ms, Clock};
 
 /// The options as typed. Empty text and None mean "left out".
 #[derive(Clone, Debug, Default)]
@@ -53,9 +54,23 @@ fn no_mark(server: bool, kind: ExportKind) -> String {
     )
 }
 
+/// What understanding a request needs to know
+#[derive(Clone, Copy)]
+pub struct Known<'a> {
+    pub names: &'a dyn Names,
+    pub clock: &'a dyn Clock,
+    pub settings: &'a Settings,
+}
+
 impl Request {
     /// Works out what to do in this chat, or explains what's wrong
     pub fn resolve(&self, channel: &Channel, marks: &Marks, exporter: &Exporter) -> Result<Resolved, String> {
+        let known = Known { names: exporter.source, clock: exporter.clock, settings: exporter.settings };
+        self.resolve_with(channel, marks, &known)
+    }
+
+    /// The same before there's an exporter. Of the channel only its id and server matter.
+    pub fn resolve_with(&self, channel: &Channel, marks: &Marks, known: &Known) -> Result<Resolved, String> {
         let guild_id = match (&channel.guild_id, self.all_channels) {
             (None, true) => return Err("\"All channels\" only works in a server. A DM or group DM is just this one chat, so leave `channels` empty.".into()),
             (guild, true) => guild.as_deref(),
@@ -67,9 +82,9 @@ impl Request {
                     .into(),
             );
         }
-        let (clock, locale) = (exporter.clock, exporter.settings.discord_locale);
+        let (clock, locale) = (known.clock, known.settings.discord_locale);
         let mut range = build_range(&self.from, &self.to, clock, clock.now_ms(), locale)?;
-        let author = Who::new(self.users.iter().cloned(), exporter.source);
+        let author = Who::new(self.users.iter().cloned(), known.names);
         let file_types = parse_file_types(&self.file_types)?;
 
         let (mut only_files, mut files) = (self.only_files, self.files);
@@ -108,7 +123,7 @@ impl Request {
                 options.author.as_ref(),
                 options.kind(),
                 options.file_types.as_ref(),
-                exporter.source,
+                known.names,
             );
             let since = found.ok_or_else(|| no_mark(self.all_channels, options.kind()))?;
             // shown in the notes and the file's header; the exact cut is the message id
@@ -116,14 +131,14 @@ impl Request {
             options.since = Some(since);
         }
         options.range = range;
-        let started = started_note(&options, guild_id, exporter, both_note);
+        let started = started_note(&options, guild_id, known, both_note);
         Ok(Resolved { options, started })
     }
 }
 
 /// "since your last export (Thu, 24 Sept 2026, 22:38, `Downloads\...html`)", and up to when
-fn since_text(since: &Since, opts: &ExportOptions, all_channels: bool, exporter: &Exporter) -> String {
-    let nice = |at| nice_date(exporter.clock, at, exporter.settings.discord_locale);
+fn since_text(since: &Since, opts: &ExportOptions, all_channels: bool, known: &Known) -> String {
+    let nice = |at| nice_date(known.clock, at, known.settings.discord_locale);
     let all = if all_channels { "all-channels " } else { "" };
     let file = since.mark.file.as_ref().map(|f| format!(", `{f}`")).unwrap_or_default();
     let only = since.only_had.as_ref().map(|had| format!(", which only had {had}")).unwrap_or_default();
@@ -131,8 +146,8 @@ fn since_text(since: &Since, opts: &ExportOptions, all_channels: bool, exporter:
     format!("since your last {all}{}export ({}{file}{only}){up_to}", opts.kind().word(), nice(since.mark.at))
 }
 
-fn started_note(opts: &ExportOptions, guild_id: Option<&str>, exporter: &Exporter, both_note: &str) -> String {
-    let settings = exporter.settings;
+fn started_note(opts: &ExportOptions, guild_id: Option<&str>, known: &Known, both_note: &str) -> String {
+    let settings = known.settings;
     let kind = opts.kind();
     let who = match (&opts.author, kind) {
         (None, _) => String::new(),
@@ -140,8 +155,8 @@ fn started_note(opts: &ExportOptions, guild_id: Option<&str>, exporter: &Exporte
         (Some(a), ExportKind::Links) => format!(" posted by {}", a.name),
         (Some(a), ExportKind::Files) => format!(" sent by {}", a.name),
     };
-    let range = describe_range(&opts.range, exporter.clock, settings.discord_locale);
-    let since = opts.since.as_ref().map(|s| since_text(s, opts, guild_id.is_some(), exporter));
+    let range = describe_range(&opts.range, known.clock, settings.discord_locale);
+    let since = opts.since.as_ref().map(|s| since_text(s, opts, guild_id.is_some(), known));
     let things = kind.name();
 
     let mut extra = String::new();
@@ -169,7 +184,7 @@ fn started_note(opts: &ExportOptions, guild_id: Option<&str>, exporter: &Exporte
     };
 
     if let Some(guild_id) = guild_id {
-        let server = exporter.source.guild_name(guild_id).unwrap_or_else(|| "this server".into());
+        let server = known.names.guild_name(guild_id).unwrap_or_else(|| "this server".into());
         let place = format!("every channel and thread you can read in {server}{who}");
         let scope = match (&since, things) {
             (Some(since), "") => format!("everything new in {place} {since}"),

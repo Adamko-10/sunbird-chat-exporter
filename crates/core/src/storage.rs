@@ -5,7 +5,7 @@
 
 use crate::names::numbered;
 use std::cell::RefCell;
-use std::io::{self, Write};
+use std::io;
 use std::rc::Rc;
 
 /// A file being written
@@ -38,20 +38,6 @@ pub trait Storage {
     /// How messages call the file, e.g. "Downloads\x.txt"
     fn shown_as(&self, name: &str) -> String {
         name.to_string()
-    }
-}
-
-/// Lets anything that writes to a [`Write`] fill an [`OutFile`]
-pub struct Appender<'a>(pub &'a mut dyn OutFile);
-
-impl Write for Appender<'_> {
-    fn write(&mut self, data: &[u8]) -> io::Result<usize> {
-        self.0.append(data)?;
-        Ok(data.len())
-    }
-
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
     }
 }
 

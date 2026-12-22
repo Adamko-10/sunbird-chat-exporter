@@ -3,11 +3,13 @@
 //! Reading one chat, page by page, from the newest message back.
 
 use crate::date_range::DateRange;
+use crate::engine::{breathe, AsyncSource, Later};
 use crate::model::Message;
 use crate::select::Limits;
-use crate::source::{Progress, Source, SourceError};
+use crate::source::{Progress, SourceError};
 use crate::text::count;
 use crate::time::{cmp_id, ms_to_snowflake, parse_iso, snowflake_to_ms, Clock};
+use std::cell::Cell;
 use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::time::Duration;
@@ -27,6 +29,10 @@ pub enum Refusal {
     NotFound,
     /// the client can't do this at all
     Unsupported,
+    /// Discord couldn't be reached, for a long time
+    NoConnection,
+    /// the user cancelled meanwhile
+    Cancelled,
     Other,
 }
 
@@ -52,6 +58,10 @@ pub struct Reading {
     pub hit_cap: bool,
     /// stopped because the user cancelled: older messages were not looked at (a cancel after the last page doesn't count)
     pub cancelled: bool,
+    /// the user was asked where to save and changed their mind
+    pub refused: bool,
+    /// stopped because Discord couldn't be reached anymore (only with [`Fetcher::keep_partial`])
+    pub broken_off: bool,
     /// newest message looked at, for "since last export" (one chat)
     pub newest_id: Option<String>,
     /// the same per channel and thread (whole server)
@@ -60,12 +70,20 @@ pub struct Reading {
     pub oldest_kept: Option<String>,
 }
 
+/// Asked once, with the first message that will be saved; false stops the export
+pub type FirstFound<'a> = dyn Fn(&Message) -> Later<'a, bool> + 'a;
+
 pub struct Fetcher<'a> {
-    pub source: &'a dyn Source,
+    pub source: &'a dyn AsyncSource,
     pub progress: &'a dyn Progress,
     pub clock: &'a dyn Clock,
     /// pause between requests, so Discord isn't asked too often
     pub delay: Duration,
+    /// Discord can't be reached anymore: keep what was read, instead of failing
+    pub keep_partial: bool,
+    /// (with `keep_partial`) every try of the last request failed, so the next one gets a single try until one works
+    pub lost: Cell<bool>,
+    pub first_found: Option<Box<FirstFound<'a>>>,
 }
 
 /// How far an export got, by time: from the newest message (0) back to where it stops (1)
@@ -75,15 +93,36 @@ pub(crate) fn time_fraction(start: Option<i64>, newest: Option<i64>, current: Op
 }
 
 impl Fetcher<'_> {
-    pub(crate) fn pause(&self) {
-        self.source.wait(self.delay);
+    pub(crate) async fn pause(&self) {
+        self.source.wait(self.delay).await;
+    }
+
+    /// Asks where to save, as soon as there's something to save in these new messages. False = don't export.
+    pub(crate) async fn found(&self, new: &[Message], limits: &Limits, asked: &mut bool) -> bool {
+        let Some(ask) = self.first_found.as_ref().filter(|_| !*asked) else { return true };
+        let Some(first) = new.iter().find(|m| limits.saves(m)) else { return true };
+        *asked = true;
+        ask(first).await
     }
 
     /// Asks, waiting out rate limits and trying again after hiccups
-    pub(crate) fn ask<T>(&self, get: impl Fn() -> Result<T, SourceError>) -> Result<T, FetchError> {
+    pub(crate) async fn ask<'f, T>(
+        &self,
+        get: impl Fn() -> Later<'f, Result<T, SourceError>>,
+    ) -> Result<T, FetchError> {
         let failed = |message: String, kind| Err(FetchError { message, kind });
+        let mut reached = false;
+        let give_up_early = self.keep_partial && self.lost.get();
         for attempt in 1..=MAX_ATTEMPTS {
-            let wait_ms = match get() {
+            let answer = get().await;
+            reached |= !matches!(answer, Err(SourceError::Network(_)));
+            let slowed_down = matches!(answer, Err(SourceError::RateLimited { .. }));
+            if reached {
+                self.lost.set(false);
+            } else if give_up_early {
+                break;
+            }
+            let wait_ms = match answer {
                 Ok(answer) => return Ok(answer),
                 Err(SourceError::Forbidden | SourceError::Http { status: 403, .. }) => {
                     return failed("no permission".into(), Refusal::Forbidden);
@@ -96,13 +135,21 @@ impl Fetcher<'_> {
                 Err(SourceError::RateLimited { retry_after_ms }) => retry_after_ms.saturating_add(RATE_LIMIT_EXTRA_MS),
                 Err(SourceError::Http { .. } | SourceError::Network(_)) => RETRY_STEP_MS * attempt,
             };
-            self.source.wait(Duration::from_millis(wait_ms));
+            if attempt < MAX_ATTEMPTS && !slowed_down && !self.progress.cancelled() {
+                self.progress.trying_again(attempt + 1, MAX_ATTEMPTS);
+            }
+            self.source.wait(Duration::from_millis(wait_ms)).await;
+            if self.progress.cancelled() {
+                return failed("cancelled".into(), Refusal::Cancelled);
+            }
         }
-        failed("Too many failed attempts, giving up.".into(), Refusal::Other)
+        self.lost.set(!reached);
+        let kind = if reached { Refusal::Other } else { Refusal::NoConnection };
+        failed("Too many failed attempts, giving up.".into(), kind)
     }
 
-    pub(crate) fn page(&self, channel_id: &str, before: Option<&str>) -> Result<Vec<Message>, FetchError> {
-        self.ask(|| self.source.messages(channel_id, before, PAGE)).map_err(|e| {
+    pub(crate) async fn page(&self, channel_id: &str, before: Option<&str>) -> Result<Vec<Message>, FetchError> {
+        self.ask(|| self.source.messages(channel_id, before, PAGE)).await.map_err(|e| {
             if e.kind == Refusal::Forbidden {
                 let message = "No permission to read message history in this channel.".into();
                 return FetchError { message, ..e };
@@ -117,7 +164,7 @@ impl Fetcher<'_> {
     }
 
     /// The messages of one chat that `limits` wants, oldest first
-    pub fn chat(
+    pub async fn chat(
         &self,
         channel_id: &str,
         range: &DateRange,
@@ -129,7 +176,7 @@ impl Fetcher<'_> {
         let min_id = limits.min_id.clone().or_else(|| range.after.map(ms_to_snowflake));
         let max = limits.max.unwrap_or(usize::MAX);
         let start_ms = min_id.as_deref().map_or(limits.start_ms, snowflake_to_ms);
-        let mut newest_ms = None;
+        let (mut newest_ms, mut asked) = (None, false);
         // false once the start of the chat (or the "from" date) was reached
         let mut more = true;
 
@@ -138,7 +185,18 @@ impl Fetcher<'_> {
                 reading.cancelled = true;
                 break;
             }
-            let page = self.page(channel_id, before.as_deref())?;
+            let page = match self.page(channel_id, before.as_deref()).await {
+                Ok(page) => page,
+                Err(e) if e.kind == Refusal::Cancelled => {
+                    reading.cancelled = true;
+                    break;
+                }
+                Err(e) if self.keep_partial && e.kind == Refusal::NoConnection && !kept.is_empty() => {
+                    reading.broken_off = true;
+                    break;
+                }
+                Err(e) => return Err(e),
+            };
             let (Some(first), Some(last)) = (page.first(), page.last()) else {
                 more = false;
                 break;
@@ -147,6 +205,7 @@ impl Fetcher<'_> {
             let current_ms = parse_iso(&last.timestamp);
             before = Some(last.id.clone());
             more = page.len() >= PAGE;
+            let had = kept.len();
             for mut m in page {
                 if min_id.as_deref().is_some_and(|min| cmp_id(&m.id, min) == Ordering::Less) {
                     more = false; // this one and everything after it is older than "from"
@@ -161,6 +220,10 @@ impl Fetcher<'_> {
                     kept.push(m);
                 }
             }
+            if !self.found(&kept[had..], limits, &mut asked).await {
+                reading.refused = true;
+                break;
+            }
 
             let by_time = time_fraction(start_ms, newest_ms, current_ms);
             let by_count = limits.max.map(|max| kept.len() as f64 / max as f64).filter(|f| *f > 0.0);
@@ -172,8 +235,9 @@ impl Fetcher<'_> {
             };
             self.progress.update(fraction, &text);
             if more {
-                self.pause();
+                self.pause().await;
             }
+            breathe(self.source).await;
         }
         // the limit cut it short (not just "the chat happens to be exactly that long")
         reading.hit_cap = kept.len() > max || (kept.len() == max && more);

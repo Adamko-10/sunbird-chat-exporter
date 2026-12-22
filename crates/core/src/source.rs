@@ -47,7 +47,8 @@ pub struct ThreadPage {
 }
 
 /// Where messages and files come from. A client, or a tool that reads saved data, implements this.
-/// All calls wait for their answer; the exporter makes one at a time.
+/// All calls wait for their answer; the exporter makes one at a time. A client that must not block implements
+/// [`crate::engine::AsyncSource`] instead.
 pub trait Source: Names {
     /// Up to `limit` messages of a channel, newest first, all older than `before` when it's given
     fn messages(&self, channel_id: &str, before: Option<&str>, limit: usize) -> Result<Vec<Message>, SourceError>;
@@ -77,6 +78,14 @@ pub trait Source: Names {
     fn active_threads(&self, _guild_id: &str) -> Result<(Vec<Channel>, Vec<String>), SourceError> {
         Err(SourceError::Unsupported("this client can't list them".into()))
     }
+    /// Does the client list active threads for one channel at a time instead? Then `active_threads_in` is asked.
+    fn lists_active_by_channel(&self) -> bool {
+        false
+    }
+    /// One channel's active threads, and the ids of the ones you joined
+    fn active_threads_in(&self, _channel_id: &str) -> Result<(Vec<Channel>, Vec<String>), SourceError> {
+        Err(SourceError::Unsupported("this client can't list them".into()))
+    }
     /// Older public threads of a channel, newest archived first, all archived before `before` when it's given
     fn archived_threads(&self, _channel_id: &str, _before: Option<&str>) -> Result<ThreadPage, SourceError> {
         Err(SourceError::Unsupported("this client can't list them".into()))
@@ -93,6 +102,10 @@ pub trait Progress {
     fn update(&self, _fraction: Option<f64>, _text: &str) {}
     /// something worth telling the user (`code` is marked with backticks)
     fn note(&self, _text: &str) {}
+    /// the last request didn't work, the next try is number `_attempt` of `_of`
+    fn trying_again(&self, _attempt: u64, _of: u64) {}
+    /// this many files are fetched now, about this big together
+    fn downloading(&self, _files: usize, _bytes: u64) {}
     /// asked often; true stops the export, which then saves what it has
     fn cancelled(&self) -> bool {
         false

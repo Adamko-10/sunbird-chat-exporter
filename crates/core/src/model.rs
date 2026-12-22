@@ -228,16 +228,28 @@ pub struct Message {
     /// every link in it, worked out once when the message is read
     #[serde(skip)]
     pub links: Vec<String>,
-    /// the message exactly as Discord sent it; only JSON exports keep it, it is most of the memory
+    /// the message's JSON as Discord sent it; only JSON exports keep it, it is most of the memory
     #[serde(skip)]
-    pub raw: Option<Value>,
+    pub raw: Option<Box<str>>,
 }
 
 impl Message {
-    pub fn from_json(raw: Value) -> Result<Self, serde_json::Error> {
-        let mut m = Self::deserialize(&raw)?;
+    fn read(raw: &Value) -> Result<Self, serde_json::Error> {
+        let mut m = Self::deserialize(raw)?;
         m.links = links_in_message(m.content.as_deref(), &m.embeds, raw.get("components"), &m.message_snapshots);
-        m.raw = Some(raw);
+        Ok(m)
+    }
+
+    pub fn from_json(raw: Value) -> Result<Self, serde_json::Error> {
+        let mut m = Self::read(&raw)?;
+        m.raw = Some(raw.to_string().into());
+        Ok(m)
+    }
+
+    /// The same from Discord's text, without turning it into text once more
+    pub fn from_text(raw: &str) -> Result<Self, serde_json::Error> {
+        let mut m = Self::read(&serde_json::from_str(raw)?)?;
+        m.raw = Some(raw.into());
         Ok(m)
     }
 

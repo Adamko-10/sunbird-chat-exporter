@@ -5,10 +5,11 @@
 
 use crate::context::{channel_title, from_who, message_url, ExportInfo, Group, Look, Summary};
 use crate::date_range::describe_range;
+use crate::engine::{AsyncSource, Sink};
 use crate::html_message;
 use crate::model::{display_name, Channel, Message, User};
-use crate::select::{files_summary, in_posted_order, link_stats, links_in, links_summary, wanted_files};
-use crate::text::{count, esc, fmt_size};
+use crate::select::{files_summary, in_posted_order, wanted_files, Links};
+use crate::text::{count, esc, fmt_size, plural};
 use crate::time::{full_date, full_date_of};
 use std::io::{self, Write};
 
@@ -72,16 +73,14 @@ fn server_place(summary: &Summary) -> String {
     format!("server id {}", summary.guild_id)
 }
 
-type Counts<'a> = &'a dyn Fn(&Group) -> String;
-
 /// Shows one channel at a time, or all of them
-fn channel_picker(groups: &[Group], counts: Counts) -> String {
+fn channel_picker(groups: &[Group], counts: &[String]) -> String {
     let mut html = format!(
         "<select id=\"chan-pick\" title=\"Show one channel\"><option value=\"\">All channels ({})</option>",
         groups.len()
     );
-    for g in groups {
-        html += &format!("<option value=\"{}\">#{} ({})</option>", g.target.id, esc(&g.target.name), esc(&counts(g)));
+    for (g, counts) in groups.iter().zip(counts) {
+        html += &format!("<option value=\"{}\">#{} ({})</option>", g.target.id, esc(&g.target.name), esc(counts));
     }
     html + "</select>"
 }
@@ -91,15 +90,15 @@ fn channel_list(
     out: Out,
     title: &str,
     groups: &[Group],
-    counts: Counts,
+    counts: &[String],
     more: &str,
     summary: &Summary,
 ) -> io::Result<()> {
-    let one = |g: &Group| {
+    let one = |(g, counts): (&Group, &String)| {
         let (id, name) = (&g.target.id, esc(&g.target.name));
-        format!("<a href=\"#c{id}\">#{name}</a> <span class=\"time\">({})</span>", esc(&counts(g)))
+        format!("<a href=\"#c{id}\">#{name}</a> <span class=\"time\">({})</span>", esc(counts))
     };
-    let links = groups.iter().map(one).collect::<Vec<_>>().join(" · ");
+    let links = groups.iter().zip(counts).map(one).collect::<Vec<_>>().join(" · ");
     write!(out, "<section class=\"toc\" id=\"chan-list\"><b>{title}</b><br>{links}{more}")?;
     for line in summary.skipped_lines() {
         write!(out, "<div class=\"time\">{}</div>", esc(&line))?;
@@ -107,26 +106,40 @@ fn channel_list(
     write!(out, "</section>")
 }
 
-/// One channel's part of a whole-server page
-fn section(out: Out, g: &Group, counts: &str, body: impl FnOnce(Out) -> io::Result<()>) -> io::Result<()> {
+/// Starts one channel's part of a whole-server page
+fn section(out: Out, g: &Group, counts: &str) -> io::Result<()> {
     let (id, name) = (&g.target.id, esc(&g.target.name));
-    write!(out, "<section class=\"chan-sec\" data-chan=\"{id}\"><h2 class=\"chan\" id=\"c{id}\">#{name} <span>{counts}</span></h2>")?;
-    body(out)?;
+    write!(out, "<section class=\"chan-sec\" data-chan=\"{id}\"><h2 class=\"chan\" id=\"c{id}\">#{name} <span>{counts}</span></h2>")
+}
+
+fn end_section(out: Out) -> io::Result<()> {
     write!(out, "</section>")
 }
 
 // ---------- whole messages ----------
-pub fn chat(out: Out, channel: &Channel, messages: &[&Message], info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub(crate) async fn chat(
+    out: &mut Sink<'_>,
+    channel: &Channel,
+    messages: &[&Message],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     let what = format!("{} messages{}", count(messages.len()), from_who(info.author.as_ref()));
     start(out, &channel_title(channel, look.names), &subtitle(&what, info, look, &chat_place(channel)), "")?;
-    html_message::all(out, messages, channel.guild_id.as_deref(), info, look)?;
+    html_message::all(out, messages, channel.guild_id.as_deref(), info, look).await?;
     end(out)
 }
 
-pub fn server(out: Out, summary: &Summary, groups: &[Group], info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub(crate) async fn server(
+    out: &mut Sink<'_>,
+    summary: &Summary,
+    groups: &[Group<'_>],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     let total: usize = groups.iter().map(|g| g.messages.len()).sum();
     let what = format!("{} messages{}", count(total), where_found(summary, groups, info));
-    let counts = |g: &Group| count(g.messages.len());
+    let counts: Vec<String> = groups.iter().map(|g| count(g.messages.len())).collect();
     let title = format!("{} - all channels", summary.guild_name);
     start(out, &title, &subtitle(&what, info, look, &server_place(summary)), &channel_picker(groups, &counts))?;
 
@@ -146,8 +159,9 @@ pub fn server(out: Out, summary: &Summary, groups: &[Group], info: &ExportInfo, 
     };
     channel_list(out, "Channels in this export", groups, &counts, &more, summary)?;
     for g in groups {
-        let n = format!("{} message{}", counts(g), if g.messages.len() == 1 { "" } else { "s" });
-        section(out, g, &n, |out| html_message::all(out, &g.messages, Some(&summary.guild_id), info, look))?;
+        section(out, g, &plural(g.messages.len(), "message"))?;
+        html_message::all(out, &g.messages, Some(&summary.guild_id), info, look).await?;
+        end_section(out)?;
     }
     end(out)
 }
@@ -173,12 +187,12 @@ fn name_span(m: &Message) -> String {
 }
 
 /// Who, when, a link to jump there, then the links
-fn message_links(
-    out: Out,
+async fn message_links(
+    out: &mut Sink<'_>,
     messages: &[&Message],
     guild_id: Option<&str>,
     channel_id: &str,
-    look: &Look,
+    look: &Look<'_>,
 ) -> io::Result<()> {
     for m in messages {
         list_message(out, m)?;
@@ -190,45 +204,66 @@ fn message_links(
             "{}<span class=\"time\">{when} · <a href=\"{jump}\">jump to message</a></span><div class=\"content\">{links}</div></div></div>",
             name_span(m)
         )?;
+        out.breathe().await?;
     }
     Ok(())
 }
 
 /// Every different link once, folded away at the top
-fn unique_links(out: Out, messages: &[&Message]) -> io::Result<()> {
-    let (_, unique) = link_stats(messages);
-    let links = unique.iter().map(|u| outside_link(u)).collect::<Vec<_>>().join("<br>");
-    let n = count(unique.len());
-    write!(out, "<section class=\"toc\"><details><summary>Each different link once ({n}), in the order they were first posted</summary>{links}</details></section>")
+async fn unique_links(out: &mut Sink<'_>, links: &Links<'_>) -> io::Result<()> {
+    let n = count(links.unique.len());
+    write!(out, "<section class=\"toc\"><details><summary>Each different link once ({n}), in the order they were first posted</summary>")?;
+    for (i, url) in links.unique.iter().enumerate() {
+        write!(out, "{}{}", if i > 0 { "<br>" } else { "" }, outside_link(url))?;
+        out.breathe().await?;
+    }
+    write!(out, "</details></section>")
 }
 
-pub fn chat_links(
-    out: Out,
+pub(crate) async fn chat_links(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
     channel: &Channel,
     messages: &[&Message],
     info: &ExportInfo,
-    look: &Look,
+    look: &Look<'_>,
 ) -> io::Result<()> {
-    let what = format!("{}{}", links_summary(messages), from_who(info.author.as_ref()));
+    let links = Links::of(messages, source).await;
+    let what = format!("{}{}", links.summary(), from_who(info.author.as_ref()));
     let title = format!("{} - links", channel_title(channel, look.names));
     start(out, &title, &subtitle(&what, info, look, &chat_place(channel)), "")?;
-    unique_links(out, messages)?;
-    message_links(out, messages, channel.guild_id.as_deref(), &channel.id, look)?;
+    unique_links(out, &links).await?;
+    message_links(out, messages, channel.guild_id.as_deref(), &channel.id, look).await?;
     end(out)
 }
 
-pub fn server_links(out: Out, summary: &Summary, groups: &[Group], info: &ExportInfo, look: &Look) -> io::Result<()> {
-    let all = in_posted_order(groups.iter().flat_map(|g| g.messages.iter().copied()));
-    let what = format!("{}{}", links_summary(&all), where_found(summary, groups, info));
-    let title = format!("{} - links, all channels", summary.guild_name);
-    let picker = channel_picker(groups, &|g| links_in(&g.messages));
-    start(out, &title, &subtitle(&what, info, look, &server_place(summary)), &picker)?;
-    unique_links(out, &all)?;
-    channel_list(out, "Channels with links", groups, &|g| count(link_stats(&g.messages).0), "", summary)?;
+pub(crate) async fn server_links(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
+    summary: &Summary,
+    groups: &[Group<'_>],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
+    let all = in_posted_order(groups, source).await;
+    let links = Links::of(&all, source).await;
+    // in the picker and the headings, and in the list at the top
+    let (mut counts, mut totals) = (Vec::new(), Vec::new());
     for g in groups {
-        section(out, g, &links_in(&g.messages), |out| {
-            message_links(out, &g.messages, Some(&summary.guild_id), &g.target.id, look)
-        })?;
+        let here = Links::of(&g.messages, source).await;
+        counts.push(here.in_messages());
+        totals.push(count(here.total));
+    }
+    let what = format!("{}{}", links.summary(), where_found(summary, groups, info));
+    let title = format!("{} - links, all channels", summary.guild_name);
+    let picker = channel_picker(groups, &counts);
+    start(out, &title, &subtitle(&what, info, look, &server_place(summary)), &picker)?;
+    unique_links(out, &links).await?;
+    channel_list(out, "Channels with links", groups, &totals, "", summary)?;
+    for (g, counts) in groups.iter().zip(&counts) {
+        section(out, g, counts)?;
+        message_links(out, &g.messages, Some(&summary.guild_id), &g.target.id, look).await?;
+        end_section(out)?;
     }
     end(out)
 }
@@ -240,12 +275,12 @@ fn is_picture(content_type: Option<&str>, filename: Option<&str>) -> bool {
 }
 
 /// Who, when, then the files (pictures shown, if wanted)
-fn message_files(
-    out: Out,
+async fn message_files(
+    out: &mut Sink<'_>,
     messages: &[&Message],
     guild_id: Option<&str>,
     info: &ExportInfo,
-    look: &Look,
+    look: &Look<'_>,
 ) -> io::Result<()> {
     for m in messages {
         list_message(out, m)?;
@@ -276,6 +311,7 @@ fn message_files(
             write!(out, "</div>")?;
         }
         write!(out, "</div></div></div>")?;
+        out.breathe().await?;
     }
     Ok(())
 }
@@ -291,32 +327,45 @@ fn files_subtitle(what: &str, info: &ExportInfo, look: &Look, place: &str) -> St
     format!("{what}{range}{} · exported {when} · {place}", types_note(info))
 }
 
-pub fn chat_files(
-    out: Out,
+pub(crate) async fn chat_files(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
     channel: &Channel,
     messages: &[&Message],
     info: &ExportInfo,
-    look: &Look,
+    look: &Look<'_>,
 ) -> io::Result<()> {
-    let summary = files_summary(messages, info.file_types.as_ref());
+    let summary = files_summary(messages, info.file_types.as_ref(), source).await;
     let what = format!("{summary}{}", from_who(info.author.as_ref()));
     let title = format!("{} - files", channel_title(channel, look.names));
     start(out, &title, &files_subtitle(&what, info, look, &chat_place(channel)), "")?;
-    message_files(out, messages, channel.guild_id.as_deref(), info, look)?;
+    message_files(out, messages, channel.guild_id.as_deref(), info, look).await?;
     end(out)
 }
 
-pub fn server_files(out: Out, summary: &Summary, groups: &[Group], info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub(crate) async fn server_files(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
+    summary: &Summary,
+    groups: &[Group<'_>],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     let types = info.file_types.as_ref();
     let all: Vec<&Message> = groups.iter().flat_map(|g| g.messages.iter().copied()).collect();
-    let what = format!("{}{}", files_summary(&all, types), where_found(summary, groups, info));
+    let mut counts = Vec::new();
+    for g in groups {
+        counts.push(files_summary(&g.messages, types, source).await);
+    }
+    let what = format!("{}{}", files_summary(&all, types, source).await, where_found(summary, groups, info));
     let title = format!("{} - files, all channels", summary.guild_name);
-    let counts = |g: &Group| files_summary(&g.messages, types);
     let picker = channel_picker(groups, &counts);
     start(out, &title, &files_subtitle(&what, info, look, &server_place(summary)), &picker)?;
     channel_list(out, "Channels with files", groups, &counts, "", summary)?;
-    for g in groups {
-        section(out, g, &esc(&counts(g)), |out| message_files(out, &g.messages, Some(&summary.guild_id), info, look))?;
+    for (g, counts) in groups.iter().zip(&counts) {
+        section(out, g, &esc(counts))?;
+        message_files(out, &g.messages, Some(&summary.guild_id), info, look).await?;
+        end_section(out)?;
     }
     end(out)
 }

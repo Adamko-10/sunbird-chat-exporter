@@ -3,15 +3,15 @@
 //! Puts the files people sent into a zip next to the export.
 
 use crate::context::Look;
+use crate::engine::{breathe, AsyncSource, AsyncStorage, Body};
 use crate::names::{unique_zip_name, zip_part_name};
 use crate::select::{Plan, PlannedFile};
-use crate::source::{Progress, Source, SourceError};
-use crate::storage::Storage;
+use crate::source::{Progress, SourceError};
 use crate::text::{count, fmt_size, plural};
 use crate::time::full_date;
-use crate::zip_writer::{ZipError, ZipLimits, ZipWriter};
+use crate::zip_writer::{AsyncZipWriter, ZipError, ZipLimits};
 use std::collections::HashSet;
-use std::io::{self, Read};
+use std::io;
 use std::time::Duration;
 
 /// stop when the drive would have less than this left after the next file
@@ -22,7 +22,6 @@ const RETRY_WAITS_MS: [u64; MAX_ATTEMPTS - 1] = [1000, 3000, 7000];
 const MAX_WAIT_MS: u64 = 60_000;
 /// waits are cut into pieces this long, so a cancel doesn't take a minute
 const WAIT_STEP_MS: u64 = 250;
-const CHUNK: usize = 64 * 1024;
 const PHOTO_EXTENSIONS: [&str; 7] = [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".avif"];
 const MISSING_LIST: &str = "_files that could not be downloaded.txt";
 const CANCELLED: &str = "not downloaded: you cancelled the export";
@@ -119,59 +118,100 @@ pub struct Downloaded {
 }
 
 pub struct Downloader<'a> {
-    pub source: &'a dyn Source,
+    pub source: &'a dyn AsyncSource,
     pub progress: &'a dyn Progress,
-    pub storage: &'a dyn Storage,
+    pub storage: &'a dyn AsyncStorage,
     pub look: Look<'a>,
     pub limits: ZipLimits,
 }
 
 impl Downloader<'_> {
-    fn wait(&self, ms: u64) {
+    async fn wait(&self, ms: u64) {
         let mut left = ms;
         while left > 0 && !self.progress.cancelled() {
             let step = left.min(WAIT_STEP_MS);
-            self.source.wait(Duration::from_millis(step));
+            self.source.wait(Duration::from_millis(step)).await;
             left -= step;
         }
     }
 
-    /// Streams one download into the zip. Whatever goes wrong, the zip then has nothing of this file.
-    fn try_once(&self, zip: &mut ZipWriter, file: &PlannedFile, name: &str) -> Result<u64, Problem> {
-        let mut entry = zip.begin_entry(name, file.at, file.size)?;
-        let mut body = self.source.open_file(&file.url).map_err(Problem::Source)?;
-        let mut chunk = vec![0; CHUNK];
-        let mut bytes = 0;
+    /// The next piece of a file. A piece that didn't come is asked for again when the client can do that, so a
+    /// hiccup near the end of a big video doesn't cost everything before it.
+    async fn piece(&self, body: &mut (dyn Body + '_)) -> Result<Option<Vec<u8>>, Problem> {
+        let mut attempt = 1;
         loop {
             if self.progress.cancelled() {
                 return Err(Problem::Cancelled);
             }
-            match body.read(&mut chunk) {
-                Ok(0) => break,
-                Ok(n) => {
-                    entry.write(&chunk[..n])?;
-                    bytes += n as u64;
-                }
-                Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
-                Err(e) => return Err(Problem::Source(SourceError::Network(e.to_string()))),
+            let e = match body.next().await {
+                Ok(piece) => return Ok(piece),
+                Err(e) => e,
+            };
+            match retry_wait(&e, attempt).filter(|_| body.resumes()) {
+                Some(ms) => self.wait(ms).await,
+                None => return Err(Problem::Source(e)),
             }
+            attempt += 1;
         }
-        entry.commit()?;
+    }
+
+    /// Streams the rest of a download into the file that was begun in the zip
+    async fn stream(
+        &self,
+        zip: &mut AsyncZipWriter<'_>,
+        body: &mut (dyn Body + '_),
+        first: impl IntoIterator<Item = Vec<u8>>,
+    ) -> Result<u64, Problem> {
+        let mut bytes = 0;
+        for piece in first {
+            bytes += piece.len() as u64;
+            zip.write(piece).await?;
+        }
+        while let Some(piece) = self.piece(body).await? {
+            bytes += piece.len() as u64;
+            zip.write(piece).await?;
+            breathe(self.source).await;
+        }
+        zip.commit().await?;
         Ok(bytes)
     }
 
-    fn fetch(&self, zip: &mut ZipWriter, file: &PlannedFile, name: &str) -> Result<u64, Failure> {
+    /// One download into the zip. Whatever goes wrong, the zip then has nothing of this file.
+    async fn try_once(&self, zip: &mut AsyncZipWriter<'_>, file: &PlannedFile, name: &str) -> Result<u64, Problem> {
+        if !self.storage.append_only() {
+            zip.begin(name, file.at, file.size).await?;
+            let mut body = self.source.open_file(&file.url).await.map_err(Problem::Source)?;
+            return self.stream(zip, body.as_mut(), None).await;
+        }
+        // nothing can be taken back here, so a file only goes in once it's clear that it comes; and one that's
+        // complete already doesn't need its sizes behind the data
+        let mut body = self.source.open_file(&file.url).await.map_err(Problem::Source)?;
+        let first = self.piece(body.as_mut()).await?.unwrap_or_default();
+        let Some(second) = self.piece(body.as_mut()).await? else {
+            let bytes = first.len() as u64;
+            zip.add(name, file.at, first).await?;
+            return Ok(bytes);
+        };
+        zip.begin(name, file.at, file.size).await?;
+        self.stream(zip, body.as_mut(), [first, second]).await
+    }
+
+    async fn fetch(&self, zip: &mut AsyncZipWriter<'_>, file: &PlannedFile, name: &str) -> Result<u64, Failure> {
         if !allowed_url(&file.url) {
             return Err(Failure::Gone("skipped for safety: not a link to Discord's own file servers".into()));
         }
         let mut attempt = 1;
         loop {
-            match self.try_once(zip, file, name) {
+            let tried = self.try_once(zip, file, name).await;
+            if tried.is_err() {
+                zip.discard().await;
+            }
+            match tried {
                 Ok(bytes) => return Ok(bytes),
                 Err(Problem::Cancelled) => return Err(Failure::Cancelled),
                 Err(Problem::Zip(e)) => return Err(describe_zip(e)),
                 Err(Problem::Source(e)) => match retry_wait(&e, attempt) {
-                    Some(ms) => self.wait(ms),
+                    Some(ms) => self.wait(ms).await,
                     None if can_retry(&e) => return Err(Failure::File(describe(&e, attempt))),
                     None => return Err(Failure::Gone(describe(&e, attempt))),
                 },
@@ -184,7 +224,7 @@ impl Downloader<'_> {
     }
 
     /// Downloads the planned files into a zip named after the saved export, and says how it went
-    pub fn run(&self, plan: &Plan, export_name: &str) -> Downloaded {
+    pub async fn run(&self, plan: &Plan, export_name: &str) -> Downloaded {
         let list = &plan.files;
         let is_photo = |f: &PlannedFile| {
             let name = f.original.to_ascii_lowercase();
@@ -193,11 +233,12 @@ impl Downloader<'_> {
         // Discord's sizes are only a guide: the photo files it serves can be several times bigger
         let bigger = if list.iter().any(is_photo) { ", photos can end up bigger" } else { "" };
         let (files, about) = (plural(list.len(), "file"), fmt_size(plan.total_bytes()));
+        self.progress.downloading(list.len(), plan.total_bytes());
         self.progress.update(Some(0.0), &format!("Downloading {files}..."));
         self.progress.note(&format!("Downloading {files} (about {about}{bigger}) into a zip next to it..."));
 
         let part_name = |part| zip_part_name(export_name, part);
-        let mut zip = ZipWriter::new(self.storage, self.look.clock, self.limits, part_name);
+        let mut zip = AsyncZipWriter::new(self.storage, self.look.clock, Some(self.source), self.limits, part_name);
         let mut names = HashSet::new();
         let mut failed: Vec<(&PlannedFile, String)> = Vec::new();
         let (mut saved, mut saved_bytes) = (0, 0u64);
@@ -227,7 +268,7 @@ impl Downloader<'_> {
             }
             // the plan's names are already safe and different; this only guards against surprises
             let name = unique_zip_name(&file.name, &mut names);
-            let fetched = self.fetch(&mut zip, file, &name);
+            let fetched = self.fetch(&mut zip, file, &name).await;
             missing |= !matches!(fetched, Ok(_) | Err(Failure::Gone(_)));
             match fetched {
                 Ok(bytes) => {
@@ -246,13 +287,15 @@ impl Downloader<'_> {
             self.progress.update(Some((i + 1) as f64 / list.len() as f64), &text);
         }
 
-        // a list of what's missing and why, inside the zip (skipped when nothing was saved at all)
-        let list_saved = saved > 0 && !failed.is_empty() && self.add_missing_list(&mut zip, &failed, &mut names);
-        let (zips, zip_error) = match zip.finish() {
+        // a list of what's missing and why, inside the zip (skipped when nothing was saved at all, unless an empty
+        // zip can't be removed)
+        let list_wanted = !failed.is_empty() && (saved > 0 || zip.must_stay());
+        let list_saved = list_wanted && self.add_missing_list(&mut zip, &failed, &mut names).await;
+        let (zips, zip_error) = match zip.finish().await {
             Ok(zips) => (zips, None),
-            Err(e) => (Vec::new(), Some(e.to_string())),
+            Err(e) => (zip.done().to_vec(), Some(e.to_string())),
         };
-        missing |= saved > 0 && zips.is_empty();
+        missing |= saved > 0 && (zips.is_empty() || zip_error.is_some());
 
         if zips.is_empty() || saved == 0 {
             let first = failed.first().map(|(_, why)| why.trim_start_matches("not downloaded: ").to_string());
@@ -262,6 +305,12 @@ impl Downloader<'_> {
             } else {
                 format!("None of the {} files could be downloaded{why}. The messages are saved.", count(list.len()))
             };
+            return Downloaded { text, ok: false, zips, missing };
+        }
+        if let Some(why) = zip_error {
+            let text = format!(
+                "The last zip couldn't be finished ({why}), so the files in it may not open. The messages are saved."
+            );
             return Downloaded { text, ok: false, zips, missing };
         }
 
@@ -285,9 +334,9 @@ impl Downloader<'_> {
         Downloaded { text, ok: true, zips, missing }
     }
 
-    fn add_missing_list(
+    async fn add_missing_list(
         &self,
-        zip: &mut ZipWriter,
+        zip: &mut AsyncZipWriter<'_>,
         failed: &[(&PlannedFile, String)],
         names: &mut HashSet<String>,
     ) -> bool {
@@ -300,6 +349,6 @@ impl Downloader<'_> {
         };
         let entries = failed.iter().map(one).collect::<Vec<_>>().join("\n");
         let text = format!("{} file(s) from this export could not be saved into the zip:\n\n{entries}", failed.len());
-        zip.add_bytes(&unique_zip_name(MISSING_LIST, names), self.look.clock.now_ms(), text.as_bytes()).is_ok()
+        zip.add(&unique_zip_name(MISSING_LIST, names), self.look.clock.now_ms(), text.into_bytes()).await.is_ok()
     }
 }

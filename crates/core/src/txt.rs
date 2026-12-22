@@ -3,8 +3,9 @@
 //! The TXT exports: whole messages (same layout as DiscordKit / DiscordChatExporter), only links, only files.
 
 use crate::context::{guild_label, hierarchical_name, message_url, ExportInfo, Group, Look, Summary};
+use crate::engine::{AsyncSource, Sink};
 use crate::model::{full_name, Channel, Embed, Message, Sticker, User};
-use crate::select::{files_summary, in_posted_order, link_stats, links_in, links_summary, wanted_files};
+use crate::select::{files_summary, in_posted_order, wanted_files, Links};
 use crate::text::{count, filled, fmt_size, plural};
 use crate::time::{dk_date, dk_date_of};
 use std::io::{self, Write};
@@ -55,19 +56,18 @@ fn server_lines(summary: &Summary, groups: &[Group], found: &str) -> Vec<String>
 }
 
 /// The channels at the top of a whole-server TXT, so you know what to search for
-fn channel_list(out: Out, groups: &[Group], counts: &dyn Fn(&Group) -> String) -> io::Result<()> {
+fn channel_list(out: Out, groups: &[Group], counts: &[String]) -> io::Result<()> {
     writeln!(out, "Channels in this file (search for \"### #name\" to jump to one):")?;
-    let lines: Vec<String> = groups.iter().map(|g| format!("  #{} ({})", g.target.name, counts(g))).collect();
+    let lines: Vec<String> = groups.iter().zip(counts).map(|(g, n)| format!("  #{} ({n})", g.target.name)).collect();
     write!(out, "{}\n\n", lines.join("\n"))
 }
 
 /// A heading that's easy to spot while scrolling (search for "### #general")
-fn channel_heading(out: Out, g: &Group, counts: &dyn Fn(&Group) -> String) -> io::Result<()> {
+fn channel_heading(out: Out, g: &Group, counts: &str) -> io::Result<()> {
     write!(
         out,
-        "\n{BIG_RULE}\n{BIG_RULE}\n###\n### #{}\n### {}\n###\n{BIG_RULE}\n{BIG_RULE}\n\n",
-        g.target.name,
-        counts(g)
+        "\n{BIG_RULE}\n{BIG_RULE}\n###\n### #{}\n### {counts}\n###\n{BIG_RULE}\n{BIG_RULE}\n\n",
+        g.target.name
     )
 }
 
@@ -183,24 +183,38 @@ fn message(out: Out, m: &Message, guild_id: Option<&str>, info: &ExportInfo, loo
     writeln!(out)
 }
 
-pub fn chat(out: Out, channel: &Channel, messages: &[&Message], info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub(crate) async fn chat(
+    out: &mut Sink<'_>,
+    channel: &Channel,
+    messages: &[&Message],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     let mut lines = chat_lines(channel, look);
     lines.extend(filled(&channel.topic).map(|t| format!("Topic: {t}")));
     header(out, &lines, info, look, &[])?;
     for m in messages {
         message(out, m, channel.guild_id.as_deref(), info, look)?;
+        out.breathe().await?;
     }
     write!(out, "{RULE}\nExported {} message(s)\n{RULE}\n", messages.len())
 }
 
-pub fn server(out: Out, summary: &Summary, groups: &[Group], info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub(crate) async fn server(
+    out: &mut Sink<'_>,
+    summary: &Summary,
+    groups: &[Group<'_>],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     header(out, &server_lines(summary, groups, "in this export"), info, look, &[])?;
-    let counts = |g: &Group| format!("{} message(s)", g.messages.len());
+    let counts: Vec<String> = groups.iter().map(|g| format!("{} message(s)", g.messages.len())).collect();
     channel_list(out, groups, &counts)?;
-    for g in groups {
-        channel_heading(out, g, &counts)?;
+    for (g, counts) in groups.iter().zip(&counts) {
+        channel_heading(out, g, counts)?;
         for m in &g.messages {
             message(out, m, Some(&summary.guild_id), info, look)?;
+            out.breathe().await?;
         }
     }
     writeln!(out, "{RULE}")?;
@@ -226,42 +240,56 @@ fn message_links(out: Out, m: &Message, guild_id: Option<&str>, info: &ExportInf
 }
 
 /// The totals, then every different link once (easy to copy)
-fn links_end(out: Out, messages: &[&Message], extra: &[String]) -> io::Result<()> {
+fn links_end(out: Out, links: &Links, extra: &[String]) -> io::Result<()> {
     writeln!(out, "{RULE}")?;
     for line in extra {
         writeln!(out, "{line}")?;
     }
-    let (_, unique) = link_stats(messages);
-    writeln!(out, "{}.", links_summary(messages))?;
+    writeln!(out, "{}.", links.summary())?;
+    let unique = &links.unique;
     write!(out, "Each different link once ({}):\n{}\n{RULE}\n", count(unique.len()), unique.join("\n"))
 }
 
-pub fn chat_links(
-    out: Out,
+pub(crate) async fn chat_links(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
     channel: &Channel,
     messages: &[&Message],
     info: &ExportInfo,
-    look: &Look,
+    look: &Look<'_>,
 ) -> io::Result<()> {
     header(out, &chat_lines(channel, look), info, look, &links_note(info))?;
     for m in messages {
         message_links(out, m, channel.guild_id.as_deref(), info, look)?;
+        out.breathe().await?;
     }
-    links_end(out, messages, &[])
+    links_end(out, &Links::of(messages, source).await, &[])
 }
 
-pub fn server_links(out: Out, summary: &Summary, groups: &[Group], info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub(crate) async fn server_links(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
+    summary: &Summary,
+    groups: &[Group<'_>],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     header(out, &server_lines(summary, groups, "with links"), info, look, &links_note(info))?;
-    let counts = |g: &Group| links_in(&g.messages);
-    channel_list(out, groups, &counts)?;
+    let mut counts = Vec::new();
     for g in groups {
-        channel_heading(out, g, &counts)?;
+        counts.push(Links::of(&g.messages, source).await.in_messages());
+    }
+    channel_list(out, groups, &counts)?;
+    for (g, counts) in groups.iter().zip(&counts) {
+        channel_heading(out, g, counts)?;
         for m in &g.messages {
             message_links(out, m, Some(&summary.guild_id), info, look)?;
+            out.breathe().await?;
         }
     }
-    let all = in_posted_order(groups.iter().flat_map(|g| g.messages.iter().copied()));
-    links_end(out, &all, &left_out(summary, groups, "no links found", "no links among the newest messages"))
+    let all = in_posted_order(groups, source).await;
+    let extra = left_out(summary, groups, "no links found", "no links among the newest messages");
+    links_end(out, &Links::of(&all, source).await, &extra)
 }
 
 // ---------- only files ----------
@@ -287,29 +315,42 @@ fn message_files(out: Out, m: &Message, guild_id: Option<&str>, info: &ExportInf
     writeln!(out)
 }
 
-pub fn chat_files(
-    out: Out,
+pub(crate) async fn chat_files(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
     channel: &Channel,
     messages: &[&Message],
     info: &ExportInfo,
-    look: &Look,
+    look: &Look<'_>,
 ) -> io::Result<()> {
     header(out, &chat_lines(channel, look), info, look, &files_note(info))?;
     for m in messages {
         message_files(out, m, channel.guild_id.as_deref(), info, look)?;
+        out.breathe().await?;
     }
-    write!(out, "{RULE}\n{}\n{RULE}\n", files_summary(messages, info.file_types.as_ref()))
+    write!(out, "{RULE}\n{}\n{RULE}\n", files_summary(messages, info.file_types.as_ref(), source).await)
 }
 
-pub fn server_files(out: Out, summary: &Summary, groups: &[Group], info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub(crate) async fn server_files(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
+    summary: &Summary,
+    groups: &[Group<'_>],
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     let types = info.file_types.as_ref();
     header(out, &server_lines(summary, groups, "with files"), info, look, &files_note(info))?;
-    let counts = |g: &Group| files_summary(&g.messages, types);
-    channel_list(out, groups, &counts)?;
+    let mut counts = Vec::new();
     for g in groups {
-        channel_heading(out, g, &counts)?;
+        counts.push(files_summary(&g.messages, types, source).await);
+    }
+    channel_list(out, groups, &counts)?;
+    for (g, counts) in groups.iter().zip(&counts) {
+        channel_heading(out, g, counts)?;
         for m in &g.messages {
             message_files(out, m, Some(&summary.guild_id), info, look)?;
+            out.breathe().await?;
         }
     }
     writeln!(out, "{RULE}")?;
@@ -317,5 +358,6 @@ pub fn server_files(out: Out, summary: &Summary, groups: &[Group], info: &Export
         writeln!(out, "{line}")?;
     }
     let all: Vec<&Message> = groups.iter().flat_map(|g| g.messages.iter().copied()).collect();
-    write!(out, "{} from {}\n{RULE}\n", files_summary(&all, types), plural(groups.len(), "channel"))
+    let files = files_summary(&all, types, source).await;
+    write!(out, "{files} from {}\n{RULE}\n", plural(groups.len(), "channel"))
 }

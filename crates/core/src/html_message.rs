@@ -3,6 +3,7 @@
 //! Whole messages as HTML: name, text, files, embeds, polls and reactions.
 
 use crate::context::{message_url, ExportInfo, Look};
+use crate::engine::Sink;
 use crate::html::avatar_url;
 use crate::markdown::render;
 use crate::model::{display_name, Attachment, Embed, Media, Message, Poll, Reaction, Referenced, REPLY};
@@ -210,7 +211,13 @@ fn message(
 }
 
 /// One channel's messages, oldest first
-pub fn all(out: Out, messages: &[&Message], guild_id: Option<&str>, info: &ExportInfo, look: &Look) -> io::Result<()> {
+pub async fn all(
+    out: &mut Sink<'_>,
+    messages: &[&Message],
+    guild_id: Option<&str>,
+    info: &ExportInfo,
+    look: &Look<'_>,
+) -> io::Result<()> {
     let mut prev = None;
     for m in messages {
         if let Some(text) = system_text(m.kind) {
@@ -222,6 +229,7 @@ pub fn all(out: Out, messages: &[&Message], guild_id: Option<&str>, info: &Expor
             message(out, m, continues(prev, m), guild_id, info, look)?;
             prev = Some(*m);
         }
+        out.breathe().await?;
     }
     Ok(())
 }

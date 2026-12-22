@@ -3,6 +3,7 @@
 //! What the writers share: what an export covers, and the names and titles in its header.
 
 use crate::date_range::DateRange;
+use crate::engine::{breathe, AsyncSource};
 use crate::file_types::FileTypes;
 use crate::model::{Channel, LastMessage, Message, Recipient};
 use crate::source::Names;
@@ -57,16 +58,31 @@ impl Who {
 
     /// Someone the client hadn't loaded (left the server...) only had their id as a name so far;
     /// their messages know it
-    pub fn learn_names<'m>(&mut self, names: &dyn Names, messages: impl Iterator<Item = &'m Message> + Clone) {
+    pub async fn learn_names<'m>(
+        &mut self,
+        source: &dyn AsyncSource,
+        messages: impl Iterator<Item = &'m Message> + Clone,
+    ) {
         if !self.name.split(", ").any(|n| self.ids.iter().any(|id| id == n)) {
             return;
         }
-        let name = |id: &String| {
-            let in_messages = || messages.clone().find(|m| m.author_id() == Some(id)).and_then(|m| m.username());
-            let known = names.user(id).and_then(|u| u.username);
-            known.or_else(|| in_messages().map(str::to_string)).unwrap_or_else(|| id.clone())
-        };
-        self.name = self.ids.iter().map(name).collect::<Vec<_>>().join(", ");
+        let mut found = Vec::new();
+        for id in &self.ids {
+            let mut name = source.user(id).and_then(|u| u.username);
+            let mut messages = messages.clone();
+            while name.is_none() {
+                let Some(m) = messages.next() else { break };
+                if m.author_id() == Some(id) {
+                    name = m.username().map(str::to_string);
+                    if name.is_none() {
+                        break;
+                    }
+                }
+                breathe(source).await;
+            }
+            found.push(name.unwrap_or_else(|| id.clone()));
+        }
+        self.name = found.join(", ");
     }
 }
 

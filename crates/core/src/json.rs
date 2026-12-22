@@ -4,10 +4,11 @@
 //! JavaScript's JSON.stringify(value, null, 2), numbers included.
 
 use crate::context::{channel_title, message_url, ExportInfo, Group, Look, Summary};
+use crate::engine::{AsyncSource, Sink};
 use crate::model::{Channel, Message};
-use crate::select::{in_posted_order, link_stats, wanted_files};
+use crate::select::{in_posted_order, wanted_files, Links};
 use crate::time::to_iso;
-use serde::ser::{Serialize, SerializeMap, Serializer};
+use serde::ser::Serialize;
 use serde_json::ser::{Formatter, PrettyFormatter};
 use serde_json::{json, Value};
 use std::io::{self, Write};
@@ -86,22 +87,91 @@ pub fn write_pretty(out: Out, value: &impl Serialize) -> io::Result<()> {
     value.serialize(&mut ser).map_err(io::Error::from)
 }
 
-/// A list that's made one entry at a time while it's written, so it never sits in memory as a whole
-struct Each<F>(F);
+const INDENT: &[u8] = b"  ";
 
-impl<F, I> Serialize for Each<F>
-where
-    F: Fn() -> I,
-    I: Iterator<Item = Value>,
-{
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        s.collect_seq((self.0)())
+fn new_line(out: Out, depth: usize) -> io::Result<()> {
+    out.write_all(b"\n")?;
+    (0..depth).try_for_each(|_| out.write_all(INDENT))
+}
+
+/// A big value on its way out, one entry at a time, so it never sits in memory as a whole and others get their turn
+/// in between. Looks the same as [`write_pretty`] in one go.
+struct Doc<'s, 'a> {
+    out: &'s mut Sink<'a>,
+    /// the lists and objects that are open: how each one ends, and whether it has something in it
+    open: Vec<(&'static str, bool)>,
+    /// one entry before it's moved to its depth
+    entry: Vec<u8>,
+}
+
+impl<'s, 'a> Doc<'s, 'a> {
+    fn new(out: &'s mut Sink<'a>) -> Self {
+        Self { out, open: Vec::new(), entry: Vec::new() }
+    }
+
+    /// The place for one more entry of a list
+    fn next(&mut self) -> io::Result<()> {
+        if let Some((_, filled)) = self.open.last_mut() {
+            if std::mem::replace(filled, true) {
+                self.out.write_all(b",")?;
+            }
+            new_line(self.out, self.open.len())?;
+        }
+        Ok(())
+    }
+
+    fn key(&mut self, key: &str) -> io::Result<()> {
+        self.next()?;
+        write!(self.out, "\"{key}\": ")
+    }
+
+    fn begin_list(&mut self) -> io::Result<()> {
+        self.open.push(("]", false));
+        self.out.write_all(b"[")
+    }
+
+    fn begin_object(&mut self) -> io::Result<()> {
+        self.open.push(("}", false));
+        self.out.write_all(b"{")
+    }
+
+    fn end(&mut self) -> io::Result<()> {
+        if let Some((close, filled)) = self.open.pop() {
+            if filled {
+                new_line(self.out, self.open.len())?;
+            }
+            self.out.write_all(close.as_bytes())?;
+        }
+        Ok(())
+    }
+
+    /// A small value. Line breaks inside texts are written as \n, so a real one only ever starts a new line.
+    fn value(&mut self, value: &impl Serialize) -> io::Result<()> {
+        self.entry.clear();
+        write_pretty(&mut self.entry, value)?;
+        for (i, line) in self.entry.split(|b| *b == b'\n').enumerate() {
+            if i > 0 {
+                new_line(self.out, self.open.len())?;
+            }
+            self.out.write_all(line)?;
+        }
+        Ok(())
+    }
+
+    fn field(&mut self, key: &str, value: &impl Serialize) -> io::Result<()> {
+        self.key(key)?;
+        self.value(value)
+    }
+
+    fn item(&mut self, value: &Value) -> io::Result<()> {
+        self.next()?;
+        self.value(value)
     }
 }
 
 /// Discord's own JSON of a message, plus where its files were saved and a link to it, when wanted
 fn raw_message(m: &Message, guild_id: Option<&str>, info: &ExportInfo) -> Value {
-    let mut raw = m.raw.clone().unwrap_or(Value::Null);
+    let mut raw: Value = m.raw.as_deref().and_then(|raw| serde_json::from_str(raw).ok()).unwrap_or(Value::Null);
     if info.saved_as.is_some() {
         let own = if m.attachments.is_empty() { "/message_snapshots/0/message/attachments" } else { "/attachments" };
         for a in raw.pointer_mut(own).and_then(Value::as_array_mut).into_iter().flatten() {
@@ -169,157 +239,170 @@ fn files<'a>(
     })
 }
 
-fn when_and_who<M: SerializeMap>(map: &mut M, info: &ExportInfo) -> Result<(), M::Error> {
-    map.serialize_entry("exportedAt", &to_iso(info.exported_at))?;
+fn when_and_who(doc: &mut Doc, info: &ExportInfo) -> io::Result<()> {
+    doc.field("exportedAt", &to_iso(info.exported_at))?;
     let range = json!({ "after": info.range.after.map(to_iso), "before": info.range.before.map(to_iso) });
-    map.serialize_entry("range", &range)?;
+    doc.field("range", &range)?;
     let who = info.author.as_ref().map(|a| json!({ "id": a.key(), "username": a.name }));
-    map.serialize_entry("onlyFrom", &who)
+    doc.field("onlyFrom", &who)
 }
 
 /// What a JSON export lists
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub enum List {
+pub(crate) enum List {
     Messages,
     Links,
     Files,
 }
 
-struct Chat<'a> {
-    list: List,
-    channel: &'a Channel,
-    messages: &'a [&'a Message],
-    info: &'a ExportInfo,
-    look: &'a Look<'a>,
-}
-
-impl Serialize for Chat<'_> {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        let Self { channel, messages, info, .. } = *self;
-        let guild_id = channel.guild_id.as_deref();
-        let mut map = s.serialize_map(None)?;
-        let title = channel_title(channel, self.look.names);
-        let about = json!({ "id": channel.id, "name": title, "guild_id": guild_id, "type": channel.kind });
-        map.serialize_entry("channel", &about)?;
-        when_and_who(&mut map, info)?;
-        match self.list {
-            List::Messages => {
-                map.serialize_entry("messageCount", &messages.len())?;
-                map.serialize_entry("messages", &Each(|| messages.iter().map(|m| raw_message(m, guild_id, info))))?;
-            }
-            List::Links => {
-                let (total, unique) = link_stats(messages);
-                map.serialize_entry("onlyLinks", &true)?;
-                map.serialize_entry("messagesWithLinks", &messages.len())?;
-                map.serialize_entry("linkCount", &total)?;
-                map.serialize_entry("differentLinks", &unique)?;
-                map.serialize_entry(
-                    "links",
-                    &Each(|| messages.iter().flat_map(|m| links(m, guild_id, &channel.id, None))),
-                )?;
-            }
-            List::Files => {
-                map.serialize_entry("onlyFiles", &true)?;
-                map.serialize_entry("fileTypes", &info.file_types.as_ref().map(|t| &t.label))?;
-                map.serialize_entry("messagesWithFiles", &messages.len())?;
-                map.serialize_entry("files", &Each(|| messages.iter().flat_map(|m| files(m, info, guild_id, None))))?;
-            }
-        }
-        map.end()
+/// "messages": all of them as Discord sent them
+async fn messages(
+    doc: &mut Doc<'_, '_>,
+    messages: &[&Message],
+    guild_id: Option<&str>,
+    info: &ExportInfo,
+) -> io::Result<()> {
+    doc.key("messages")?;
+    doc.begin_list()?;
+    for m in messages {
+        doc.item(&raw_message(m, guild_id, info))?;
+        doc.out.breathe().await?;
     }
+    doc.end()
 }
 
-struct Server<'a> {
-    list: List,
-    summary: &'a Summary,
-    groups: &'a [Group<'a>],
-    info: &'a ExportInfo,
-}
-
-/// One channel of a whole-server export, with its messages
-struct ServerChannel<'a> {
-    group: &'a Group<'a>,
-    guild_id: &'a str,
-    info: &'a ExportInfo,
-}
-
-impl Serialize for ServerChannel<'_> {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        let Self { group, guild_id, info } = *self;
-        let mut map = s.serialize_map(None)?;
-        map.serialize_entry("id", &group.target.id)?;
-        map.serialize_entry("name", &group.target.name)?;
-        map.serialize_entry("type", &group.target.kind)?;
-        map.serialize_entry("parent_id", &group.target.parent_id)?;
-        map.serialize_entry("messageCount", &group.messages.len())?;
-        let messages = Each(|| group.messages.iter().map(|m| raw_message(m, Some(guild_id), info)));
-        map.serialize_entry("messages", &messages)?;
-        map.end()
+/// How many links there are, and the different ones
+async fn different_links(doc: &mut Doc<'_, '_>, links: &Links<'_>) -> io::Result<()> {
+    doc.field("linkCount", &links.total)?;
+    doc.key("differentLinks")?;
+    doc.begin_list()?;
+    for url in &links.unique {
+        doc.item(&Value::from(*url))?;
+        doc.out.breathe().await?;
     }
+    doc.end()
 }
 
-impl Serialize for Server<'_> {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        let Self { summary, groups, info, .. } = *self;
-        let guild_id = summary.guild_id.as_str();
-        let count: usize = groups.iter().map(|g| g.messages.len()).sum();
-        let searched = summary.searched.len();
-        let notes = summary.skipped_lines();
-        let mut map = s.serialize_map(None)?;
-        map.serialize_entry("guild", &json!({ "id": guild_id, "name": summary.guild_name }))?;
-        map.serialize_entry("scope", "all channels and threads you can read")?;
-        when_and_who(&mut map, info)?;
-        match self.list {
-            List::Messages => {
-                map.serialize_entry("channelsSearched", &searched)?;
-                map.serialize_entry("messageCount", &count)?;
-                map.serialize_entry("notes", &notes)?;
-                let channels: Vec<_> = groups.iter().map(|group| ServerChannel { group, guild_id, info }).collect();
-                map.serialize_entry("channels", &channels)?;
-            }
-            List::Links => {
-                let all = in_posted_order(groups.iter().flat_map(|g| g.messages.iter().copied()));
-                let (total, unique) = link_stats(&all);
-                map.serialize_entry("onlyLinks", &true)?;
-                map.serialize_entry("channelsSearched", &searched)?;
-                map.serialize_entry("messagesWithLinks", &count)?;
-                map.serialize_entry("linkCount", &total)?;
-                map.serialize_entry("differentLinks", &unique)?;
-                map.serialize_entry("notes", &notes)?;
-                let of = |g: &'_ Group<'_>| -> Vec<Value> {
-                    let (id, name) = (g.target.id.as_str(), Some(g.target.name.as_str()));
-                    g.messages.iter().flat_map(|m| links(m, Some(guild_id), id, name)).collect()
-                };
-                map.serialize_entry("links", &Each(|| groups.iter().flat_map(of)))?;
-            }
-            List::Files => {
-                map.serialize_entry("onlyFiles", &true)?;
-                map.serialize_entry("fileTypes", &info.file_types.as_ref().map(|t| &t.label))?;
-                map.serialize_entry("channelsSearched", &searched)?;
-                map.serialize_entry("messagesWithFiles", &count)?;
-                map.serialize_entry("notes", &notes)?;
-                let of = |g: &'_ Group<'_>| -> Vec<Value> {
-                    let name = Some(g.target.name.as_str());
-                    g.messages.iter().flat_map(|m| files(m, info, Some(guild_id), name)).collect()
-                };
-                map.serialize_entry("files", &Each(|| groups.iter().flat_map(of)))?;
-            }
-        }
-        map.end()
-    }
-}
-
-pub fn chat(
-    out: Out,
+pub(crate) async fn chat(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
     list: List,
     channel: &Channel,
-    messages: &[&Message],
+    all: &[&Message],
     info: &ExportInfo,
-    look: &Look,
+    look: &Look<'_>,
 ) -> io::Result<()> {
-    write_pretty(out, &Chat { list, channel, messages, info, look })
+    let guild_id = channel.guild_id.as_deref();
+    let doc = &mut Doc::new(out);
+    doc.begin_object()?;
+    let title = channel_title(channel, look.names);
+    doc.field("channel", &json!({ "id": channel.id, "name": title, "guild_id": guild_id, "type": channel.kind }))?;
+    when_and_who(doc, info)?;
+    match list {
+        List::Messages => {
+            doc.field("messageCount", &all.len())?;
+            messages(doc, all, guild_id, info).await?;
+        }
+        List::Links => {
+            doc.field("onlyLinks", &true)?;
+            doc.field("messagesWithLinks", &all.len())?;
+            different_links(doc, &Links::of(all, source).await).await?;
+            doc.key("links")?;
+            doc.begin_list()?;
+            for m in all {
+                links(m, guild_id, &channel.id, None).try_for_each(|entry| doc.item(&entry))?;
+                doc.out.breathe().await?;
+            }
+            doc.end()?;
+        }
+        List::Files => {
+            doc.field("onlyFiles", &true)?;
+            doc.field("fileTypes", &info.file_types.as_ref().map(|t| &t.label))?;
+            doc.field("messagesWithFiles", &all.len())?;
+            doc.key("files")?;
+            doc.begin_list()?;
+            for m in all {
+                files(m, info, guild_id, None).try_for_each(|entry| doc.item(&entry))?;
+                doc.out.breathe().await?;
+            }
+            doc.end()?;
+        }
+    }
+    doc.end()
 }
 
-pub fn server(out: Out, list: List, summary: &Summary, groups: &[Group], info: &ExportInfo) -> io::Result<()> {
-    write_pretty(out, &Server { list, summary, groups, info })
+pub(crate) async fn server(
+    out: &mut Sink<'_>,
+    source: &dyn AsyncSource,
+    list: List,
+    summary: &Summary,
+    groups: &[Group<'_>],
+    info: &ExportInfo,
+) -> io::Result<()> {
+    let guild_id = Some(summary.guild_id.as_str());
+    let count: usize = groups.iter().map(|g| g.messages.len()).sum();
+    let searched = summary.searched.len();
+    let notes = summary.skipped_lines();
+    let doc = &mut Doc::new(out);
+    doc.begin_object()?;
+    doc.field("guild", &json!({ "id": guild_id, "name": summary.guild_name }))?;
+    doc.field("scope", &"all channels and threads you can read")?;
+    when_and_who(doc, info)?;
+    match list {
+        List::Messages => {
+            doc.field("channelsSearched", &searched)?;
+            doc.field("messageCount", &count)?;
+            doc.field("notes", &notes)?;
+            doc.key("channels")?;
+            doc.begin_list()?;
+            for g in groups {
+                doc.next()?;
+                doc.begin_object()?;
+                doc.field("id", &g.target.id)?;
+                doc.field("name", &g.target.name)?;
+                doc.field("type", &g.target.kind)?;
+                doc.field("parent_id", &g.target.parent_id)?;
+                doc.field("messageCount", &g.messages.len())?;
+                messages(doc, &g.messages, guild_id, info).await?;
+                doc.end()?;
+            }
+            doc.end()?;
+        }
+        List::Links => {
+            let all = in_posted_order(groups, source).await;
+            doc.field("onlyLinks", &true)?;
+            doc.field("channelsSearched", &searched)?;
+            doc.field("messagesWithLinks", &count)?;
+            different_links(doc, &Links::of(&all, source).await).await?;
+            doc.field("notes", &notes)?;
+            doc.key("links")?;
+            doc.begin_list()?;
+            for g in groups {
+                let (id, name) = (g.target.id.as_str(), Some(g.target.name.as_str()));
+                for m in &g.messages {
+                    links(m, guild_id, id, name).try_for_each(|entry| doc.item(&entry))?;
+                    doc.out.breathe().await?;
+                }
+            }
+            doc.end()?;
+        }
+        List::Files => {
+            doc.field("onlyFiles", &true)?;
+            doc.field("fileTypes", &info.file_types.as_ref().map(|t| &t.label))?;
+            doc.field("channelsSearched", &searched)?;
+            doc.field("messagesWithFiles", &count)?;
+            doc.field("notes", &notes)?;
+            doc.key("files")?;
+            doc.begin_list()?;
+            for g in groups {
+                let name = Some(g.target.name.as_str());
+                for m in &g.messages {
+                    files(m, info, guild_id, name).try_for_each(|entry| doc.item(&entry))?;
+                    doc.out.breathe().await?;
+                }
+            }
+            doc.end()?;
+        }
+    }
+    doc.end()
 }

@@ -5,11 +5,12 @@
 
 use crate::context::{Failed, Summary, Target};
 use crate::date_range::DateRange;
+use crate::engine::breathe;
 use crate::fetch::{time_fraction, FetchError, Fetcher, Reading, Refusal, PAGE};
 use crate::marks::{ExportMark, ALL_THREADS};
 use crate::model::{Channel, LastMessage, Message};
 use crate::select::Limits;
-use crate::text::count;
+use crate::text::{count, plural};
 use crate::time::{cmp_id, ms_to_snowflake, next_id, parse_iso, snowflake_to_ms};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
@@ -121,8 +122,8 @@ impl Eq for Ranked {}
 impl Fetcher<'_> {
     /// The channels that can be read, ordered like the channel list: no category first, then by category;
     /// text above voice; then by position
-    fn readable_channels(&self, guild_id: &str, summary: &mut Summary) -> Result<Vec<Channel>, FetchError> {
-        let all = self.ask(|| self.source.server_channels(guild_id))?;
+    async fn readable_channels(&self, guild_id: &str, summary: &mut Summary) -> Result<Vec<Channel>, FetchError> {
+        let all = self.ask(|| self.source.server_channels(guild_id)).await?;
         let positions: HashMap<&str, i64> = all.iter().map(|c| (c.id.as_str(), c.position.unwrap_or(0))).collect();
         let category = |c: &Channel| c.parent_id.as_deref().map_or(0, |p| positions.get(p).copied().unwrap_or(0) + 1);
         let mut readable = Vec::new();
@@ -145,13 +146,20 @@ impl Fetcher<'_> {
     }
 
     /// Adds the server's active threads
-    fn list_active(&self, guild_id: &str, readable: &HashSet<&str>, threads: &mut Threads, summary: &mut Summary) {
-        match self.ask(|| self.source.active_threads(guild_id)) {
+    async fn list_active(
+        &self,
+        guild_id: &str,
+        readable: &HashSet<&str>,
+        threads: &mut Threads,
+        summary: &mut Summary,
+    ) {
+        match self.ask(|| self.source.active_threads(guild_id)).await {
             Ok((active, joined)) => {
                 threads.joined.extend(joined);
                 active.into_iter().for_each(|t| threads.add(t, readable));
                 summary.listed.insert(ALL_THREADS.into());
             }
+            Err(e) if e.kind == Refusal::Cancelled => {}
             Err(e) => {
                 summary.listed.remove(ALL_THREADS);
                 summary.unlisted.insert(ALL_THREADS.into(), e.is_lasting());
@@ -161,11 +169,57 @@ impl Fetcher<'_> {
                 ));
             }
         }
-        self.pause();
+        self.pause().await;
+    }
+
+    /// Adds one channel's active threads. False when they couldn't be listed.
+    async fn list_active_in(
+        &self,
+        c: &Channel,
+        readable: &HashSet<&str>,
+        threads: &mut Threads,
+        summary: &mut Summary,
+        refusals: &mut BTreeMap<String, usize>,
+    ) -> bool {
+        let answer = self.ask(|| self.source.active_threads_in(&c.id)).await;
+        self.pause().await;
+        match answer {
+            Ok((active, joined)) => {
+                threads.joined.extend(joined);
+                active.into_iter().for_each(|t| threads.add(t, readable));
+                true
+            }
+            Err(e) => {
+                if e.kind != Refusal::Cancelled {
+                    summary.unlisted.insert(c.id.clone(), e.is_lasting());
+                    *refusals.entry(e.message).or_default() += 1;
+                }
+                false
+            }
+        }
+    }
+
+    /// All of a channel's threads, for clients that list active ones by channel. The active ones come once more at
+    /// the end: a thread that was archived, or woken up by a new message, in between was in neither list.
+    async fn list_channel(
+        &self,
+        c: &Channel,
+        after: Option<i64>,
+        readable: &HashSet<&str>,
+        threads: &mut Threads,
+        summary: &mut Summary,
+        refusals: &mut BTreeMap<String, usize>,
+    ) {
+        let active = self.list_active_in(c, readable, threads, summary, refusals).await;
+        self.list_archived(c, after, readable, threads, summary).await;
+        let again = active && summary.listed.contains(&c.id) && !self.progress.cancelled();
+        if !(again && self.list_active_in(c, readable, threads, summary, refusals).await) {
+            summary.listed.remove(&c.id);
+        }
     }
 
     /// Adds a channel's older (archived) public threads, back to the ones archived before `after`
-    fn list_archived(
+    async fn list_archived(
         &self,
         c: &Channel,
         after: Option<i64>,
@@ -178,10 +232,11 @@ impl Fetcher<'_> {
             if self.progress.cancelled() {
                 return;
             }
-            let page = self.ask(|| self.source.archived_threads(&c.id, before.as_deref()));
-            self.pause();
+            let page = self.ask(|| self.source.archived_threads(&c.id, before.as_deref())).await;
+            self.pause().await;
             let page = match page {
                 Ok(page) => page,
+                Err(e) if e.kind == Refusal::Cancelled => return,
                 Err(e) => {
                     let name = c.name.as_deref().unwrap_or(&c.id);
                     summary.thread_notes.push(format!("#{name}: couldn't list old threads ({})", e.message));
@@ -203,7 +258,7 @@ impl Fetcher<'_> {
 
     /// Threads and forum posts: the ones the client knows, the active ones, and older archived public ones.
     /// Private threads only while they're active and joined, unless the last export still saw them active.
-    fn find_threads(
+    async fn find_threads(
         &self,
         guild_id: &str,
         channels: &[Channel],
@@ -218,9 +273,12 @@ impl Fetcher<'_> {
             threads.add(t, &readable);
         }
         let parents: Vec<&Channel> = channels.iter().filter(|c| THREAD_PARENT_KINDS.contains(&c.kind)).collect();
-        if !parents.is_empty() {
-            self.list_active(guild_id, &readable, &mut threads, summary);
+        let by_channel = self.source.lists_active_by_channel();
+        if !parents.is_empty() && !by_channel {
+            self.list_active(guild_id, &readable, &mut threads, summary).await;
         }
+        // why active threads couldn't be listed -> in how many channels
+        let mut refusals = BTreeMap::new();
         for (i, c) in parents.iter().enumerate() {
             if self.progress.cancelled() {
                 break;
@@ -231,14 +289,28 @@ impl Fetcher<'_> {
                 let missed = mark.threads_behind.get(&c.id).filter(|id| is_older(id, &mark.up_to_id));
                 snowflake_to_ms(missed.unwrap_or(&mark.up_to_id))
             });
-            self.list_archived(c, after, &readable, &mut threads, summary);
+            if by_channel {
+                self.list_channel(c, after, &readable, &mut threads, summary, &mut refusals).await;
+            } else {
+                self.list_archived(c, after, &readable, &mut threads, summary).await;
+            }
             let done = (i + 1) as f64 / parents.len() as f64;
             let text = format!("Finding threads... {} of {} channels", i + 1, parents.len());
             self.progress.update(Some(done * FINDING_SHARE), &text);
         }
+        for (why, n) in refusals {
+            summary.thread_notes.push(format!(
+                "couldn't list the active threads of {} ({why}), so they are missing unless they're archived",
+                plural(n, "channel")
+            ));
+        }
+        if by_channel && !self.progress.cancelled() {
+            // every channel was asked, and the ones that failed are remembered one by one
+            summary.listed.insert(ALL_THREADS.into());
+        }
         // once more: an archived thread somebody just posted in was in neither list
-        if summary.listed.contains(ALL_THREADS) && !self.progress.cancelled() {
-            self.list_active(guild_id, &readable, &mut threads, summary);
+        if !by_channel && summary.listed.contains(ALL_THREADS) && !self.progress.cancelled() {
+            self.list_active(guild_id, &readable, &mut threads, summary).await;
         }
 
         // threads the last export couldn't read, and its private ones: they may have been archived since
@@ -252,7 +324,7 @@ impl Fetcher<'_> {
             if is_closed || readable.contains(id.as_str()) || threads.has(id) {
                 continue;
             }
-            match self.ask(|| self.source.thread(id)) {
+            match self.ask(|| self.source.thread(id)).await {
                 Ok(t) => {
                     threads.joined.insert(id.clone()); // it was read before, or tried
                     threads.add(t, &readable);
@@ -262,7 +334,7 @@ impl Fetcher<'_> {
                 }
                 Err(_) => {}
             }
-            self.pause();
+            self.pause().await;
         }
         summary.unfinished = self.progress.cancelled();
         threads
@@ -270,7 +342,7 @@ impl Fetcher<'_> {
 
     /// Every channel and thread of a server that can be read, in the order of the channel list.
     /// since = the export to carry on from: threads it missed are looked for further back.
-    pub fn server_targets(
+    pub async fn server_targets(
         &self,
         guild_id: &str,
         range: &DateRange,
@@ -278,8 +350,8 @@ impl Fetcher<'_> {
     ) -> Result<(Vec<Target>, Summary), FetchError> {
         let guild_name = self.source.guild_name(guild_id).unwrap_or_else(|| "Unknown server".into());
         let mut summary = Summary { guild_id: guild_id.into(), guild_name, kept: "messages", ..Summary::default() };
-        let channels = self.readable_channels(guild_id, &mut summary)?;
-        let mut threads = self.find_threads(guild_id, &channels, range, since, &mut summary);
+        let channels = self.readable_channels(guild_id, &mut summary).await?;
+        let mut threads = self.find_threads(guild_id, &channels, range, since, &mut summary).await;
 
         let range_start = range.after.map(ms_to_snowflake);
         let before_id = range.before.map(ms_to_snowflake);
@@ -326,9 +398,13 @@ impl Fetcher<'_> {
     }
 
     /// Fetches a channel's next page into its cursor
-    fn fill(&self, c: &mut Cursor, target: &Target, summary: &mut Summary) {
+    async fn fill(&self, c: &mut Cursor, target: &Target, summary: &mut Summary) {
+        let page = self.page(&target.id, c.before.as_deref()).await;
+        if matches!(&page, Err(e) if e.kind == Refusal::Cancelled) {
+            return; // nothing was read, so nothing changes; the caller sees the cancel
+        }
         c.fetched = true;
-        match self.page(&target.id, c.before.as_deref()) {
+        match page {
             Ok(page) => {
                 c.done = page.len() < PAGE;
                 if let Some(last) = page.last() {
@@ -349,14 +425,14 @@ impl Fetcher<'_> {
                 c.done = true;
             }
         }
-        self.pause();
+        self.pause().await;
     }
 
     /// Reads many channels at once, newest messages first across all of them, so "Max messages" keeps the newest
     /// ones of the whole server. A channel is only read once its newest message could still make the cut, so quiet
     /// or old channels cost nothing when the limit is reached early.
     /// since = the export to carry on from: every channel is read back to where that one covered it.
-    pub fn server(
+    pub async fn server(
         &self,
         targets: Vec<Target>,
         summary: &mut Summary,
@@ -371,7 +447,7 @@ impl Fetcher<'_> {
         let base_min = limits.min_id.clone().or_else(|| range.after.map(ms_to_snowflake));
         let start_ms = base_min.as_deref().map_or(limits.start_ms, snowflake_to_ms);
         let mut newest_ms = None;
-        let (mut total, mut channels_done) = (0, 0);
+        let (mut total, mut channels_done, mut asked) = (0, 0, false);
 
         let mut heap = BinaryHeap::new();
         for (index, t) in targets.iter().enumerate() {
@@ -405,7 +481,7 @@ impl Fetcher<'_> {
             let target = &targets[c.index];
             if c.buf.is_empty() {
                 if !c.done {
-                    self.fill(&mut c, target, summary);
+                    self.fill(&mut c, target, summary).await;
                 }
                 if c.buf.is_empty() && c.done {
                     channels_done += 1;
@@ -419,6 +495,7 @@ impl Fetcher<'_> {
             // after it that are still newer than anything the other channels can give
             let next = heap.peek().map(|r| r.bound.clone());
             let had = total;
+            let had_here = kept[c.index].len();
             while total < max {
                 let Some(first) = c.buf.front() else { break };
                 if next.as_deref().is_some_and(|next| is_older(&first.id, next)) {
@@ -441,6 +518,10 @@ impl Fetcher<'_> {
                 // (messages come newest first across all channels)
                 reading.oldest_kept = kept[c.index].last().map(|m| m.id.clone());
             }
+            if !self.found(&kept[c.index][had_here..], limits, &mut asked).await {
+                reading.refused = true;
+                break;
+            }
             if c.buf.is_empty() && c.done {
                 channels_done += 1;
             } else {
@@ -458,6 +539,7 @@ impl Fetcher<'_> {
                 targets.len()
             );
             self.progress.update(Some(by_time.max(by_channels).max(by_count).min(1.0)), &text);
+            breathe(self.source).await;
         }
         // the limit cut it short while channels still had older messages
         reading.hit_cap = total >= max && !heap.is_empty();

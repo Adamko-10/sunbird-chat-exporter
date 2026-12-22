@@ -5,27 +5,27 @@
 use crate::context::{from_who, guild_label, plain_channel_name, ExportInfo, ExportKind, Group, Look, Summary, Who};
 use crate::date_range::DateRange;
 use crate::download::Downloader;
-use crate::fetch::{Fetcher, Reading};
-use crate::fetch_server::KeptGroup;
+use crate::engine::{breathe, now, AsyncSource, AsyncStorage, Later, Sink, Waiting};
+use crate::fetch::{Fetcher, FirstFound, Reading, Refusal};
 use crate::file_types::FileTypes;
 use crate::json::{self, List};
 use crate::marks::{guild_scope, mark_key, ExportMark, Marks, Since};
 use crate::model::{Channel, Message};
 use crate::names::{clean_export_name, safe_file_name};
-use crate::select::{files_summary, in_posted_order, link_stats, plan_files, repeats_note, Limits, Plan};
+use crate::select::{files_summary, in_posted_order, plan_files, Limits, Links, Plan};
 use crate::server_mark::server_mark;
 use crate::source::{Progress, Source};
-use crate::storage::{Appender, Storage};
+use crate::storage::Storage;
 use crate::text::{count, count_of, fmt_size, plural};
 use crate::time::{file_stamp, next_id, short_when, snowflake_to_ms, Clock, Locale};
 use crate::zip_writer::{ZipLimits, DEFAULT_LIMITS};
 use crate::{html, txt};
-use std::io::{self, BufWriter, Write};
+use std::cell::Cell;
+use std::io;
 use std::time::Duration;
 
 /// free space to leave on top of the files themselves
 const SPACE_MARGIN: u64 = 300 * 1024 * 1024;
-const WRITE_BUFFER: usize = 256 * 1024;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Format {
@@ -74,6 +74,9 @@ pub struct Settings {
     pub system_locale: Locale,
     pub discord_locale: Locale,
     pub zip_limits: ZipLimits,
+    /// Discord can't be reached anymore while a chat is read: save what's there (it isn't remembered as finished)
+    /// instead of throwing it away, as the original does
+    pub keep_partial: bool,
 }
 
 impl Default for Settings {
@@ -89,6 +92,7 @@ impl Default for Settings {
             system_locale: Locale::EnGb,
             discord_locale: Locale::EnGb,
             zip_limits: DEFAULT_LIMITS,
+            keep_partial: false,
         }
     }
 }
@@ -145,6 +149,12 @@ pub struct Outcome {
     pub zips: Vec<String>,
 }
 
+impl Outcome {
+    fn not_ok(self) -> Self {
+        Self { ok: false, ..self }
+    }
+}
+
 /// Everything an export needs from outside
 #[derive(Clone, Copy)]
 pub struct Exporter<'a> {
@@ -155,7 +165,44 @@ pub struct Exporter<'a> {
     pub settings: &'a Settings,
 }
 
-type WriteBody<'b> = &'b dyn Fn(&mut dyn Write, Format, &ExportInfo, &Look) -> io::Result<()>;
+impl Exporter<'_> {
+    /// Exports one chat
+    pub fn chat(&self, channel: &Channel, opts: &ExportOptions, marks: &mut Marks) -> Outcome {
+        let (source, storage) = (Waiting(self.source), Waiting(self.storage));
+        now(self.waiting(&source, &storage).chat(channel, opts, marks))
+    }
+
+    /// Exports every channel and thread of a server that can be read, into one file (and one zip)
+    pub fn server(&self, guild_id: &str, opts: &ExportOptions, marks: &mut Marks) -> Outcome {
+        let (source, storage) = (Waiting(self.source), Waiting(self.storage));
+        now(self.waiting(&source, &storage).server(guild_id, opts, marks))
+    }
+
+    fn waiting<'w>(&'w self, source: &'w dyn AsyncSource, storage: &'w dyn AsyncStorage) -> AsyncExporter<'w> {
+        AsyncExporter { source, progress: self.progress, storage, clock: self.clock, settings: self.settings }
+    }
+}
+
+/// The same for clients that must not block
+#[derive(Clone, Copy)]
+pub struct AsyncExporter<'a> {
+    pub source: &'a dyn AsyncSource,
+    pub progress: &'a dyn Progress,
+    pub storage: &'a dyn AsyncStorage,
+    pub clock: &'a dyn Clock,
+    pub settings: &'a Settings,
+}
+
+/// What goes into the file
+#[derive(Clone, Copy)]
+enum Content<'b> {
+    Chat(&'b Channel, &'b [&'b Message]),
+    Server(&'b Summary, &'b [Group<'b>]),
+}
+
+const CANCELLED_EMPTY: &str = "Export cancelled before any messages were found, nothing was saved.";
+const REFUSED: &str = "Export cancelled, nothing was saved.";
+const BROKEN_OFF: &str = "Discord couldn't be reached anymore, so this export only has what was read until then.";
 
 fn in_range_text(range: &DateRange) -> &'static str {
     if range.after.is_some() || range.before.is_some() {
@@ -165,8 +212,8 @@ fn in_range_text(range: &DateRange) -> &'static str {
     }
 }
 
-impl<'a> Exporter<'a> {
-    pub fn look(&self) -> Look<'a> {
+impl<'a> AsyncExporter<'a> {
+    fn look(&self) -> Look<'a> {
         Look {
             clock: self.clock,
             names: self.source,
@@ -177,7 +224,37 @@ impl<'a> Exporter<'a> {
     }
 
     fn fetcher(&self) -> Fetcher<'a> {
-        Fetcher { source: self.source, progress: self.progress, clock: self.clock, delay: self.settings.delay }
+        Fetcher {
+            source: self.source,
+            progress: self.progress,
+            clock: self.clock,
+            delay: self.settings.delay,
+            keep_partial: self.settings.keep_partial,
+            lost: Cell::new(false),
+            first_found: None,
+        }
+    }
+
+    /// Asks where to save the export of this place, once its first message is there
+    fn ask_first(self, place: String, opts: ExportOptions) -> Option<Box<FirstFound<'a>>> {
+        if !self.storage.asks() {
+            return None;
+        }
+        Some(Box::new(move |first: &Message| -> Later<'a, bool> {
+            let (first, mut opts, place) = (first.clone(), opts.clone(), place.clone());
+            Box::pin(async move {
+                if let Some(author) = &mut opts.author {
+                    author.learn_names(self.source, std::iter::once(&first)).await;
+                }
+                let name = self.file_base(&place, &opts) + self.format(&opts).extension();
+                // when the window can't be shown, writing the file fails too and says why
+                self.storage.ask(&clean_export_name(&name)).await.unwrap_or(true)
+            })
+        }))
+    }
+
+    fn format(&self, opts: &ExportOptions) -> Format {
+        opts.format.unwrap_or(self.settings.format)
     }
 
     fn limits(&self, opts: &ExportOptions, scope_id: &str) -> Limits {
@@ -190,7 +267,7 @@ impl<'a> Exporter<'a> {
             only_files: opts.only_files && !opts.links,
             file_types: opts.file_types.clone(),
             start_ms: snowflake_to_ms(scope_id),
-            keep_raw: opts.format.unwrap_or(self.settings.format) == Format::Json,
+            keep_raw: self.format(opts) == Format::Json,
         }
     }
 
@@ -209,24 +286,69 @@ impl<'a> Exporter<'a> {
         )
     }
 
-    /// Writes one file; nothing stays behind when that fails
-    fn write_file(&self, name: &str, body: impl FnOnce(&mut dyn Write) -> io::Result<()>) -> io::Result<String> {
-        let mut made = self.storage.create(&clean_export_name(name))?;
-        let mut out = BufWriter::with_capacity(WRITE_BUFFER, Appender(made.file.as_mut()));
-        let written = body(&mut out).and_then(|()| out.flush());
-        // taken apart, so a failed write isn't tried once more when the buffer is dropped
-        let _ = out.into_parts();
-        if let Err(e) = written.and_then(|()| made.file.finish()) {
-            drop(made.file);
-            self.storage.remove(&made.name);
+    /// Writes one file; nothing stays behind when that fails (where that's possible)
+    async fn write_file(
+        &self,
+        name: &str,
+        content: Content<'_>,
+        kind: ExportKind,
+        format: Format,
+        info: &ExportInfo,
+    ) -> io::Result<String> {
+        let made = self.storage.create(&clean_export_name(name)).await?;
+        let mut out = Sink::new(made.file, self.source);
+        let written = self.write_content(&mut out, content, kind, format, info).await;
+        let written = match written {
+            Ok(()) => out.finish().await,
+            failed => {
+                drop(out);
+                failed
+            }
+        };
+        if let Err(e) = written {
+            self.storage.remove(&made.name).await;
             return Err(e);
         }
         Ok(made.name)
     }
 
+    async fn write_content(
+        &self,
+        out: &mut Sink<'_>,
+        content: Content<'_>,
+        kind: ExportKind,
+        format: Format,
+        info: &ExportInfo,
+    ) -> io::Result<()> {
+        use {Content::*, ExportKind::*, Format::*};
+        let (from, look) = (self.source, &self.look());
+        match (content, format, kind) {
+            (Chat(c, all), Txt, Messages) => txt::chat(out, c, all, info, look).await,
+            (Chat(c, all), Txt, Links) => txt::chat_links(out, from, c, all, info, look).await,
+            (Chat(c, all), Txt, Files) => txt::chat_files(out, from, c, all, info, look).await,
+            (Chat(c, all), Html, Messages) => html::chat(out, c, all, info, look).await,
+            (Chat(c, all), Html, Links) => html::chat_links(out, from, c, all, info, look).await,
+            (Chat(c, all), Html, Files) => html::chat_files(out, from, c, all, info, look).await,
+            (Chat(c, all), Json, kind) => json::chat(out, from, list_of(kind), c, all, info, look).await,
+            (Server(summary, groups), Txt, Messages) => txt::server(out, summary, groups, info, look).await,
+            (Server(summary, groups), Txt, Links) => txt::server_links(out, from, summary, groups, info, look).await,
+            (Server(summary, groups), Txt, Files) => txt::server_files(out, from, summary, groups, info, look).await,
+            (Server(summary, groups), Html, Messages) => html::server(out, summary, groups, info, look).await,
+            (Server(summary, groups), Html, Links) => html::server_links(out, from, summary, groups, info, look).await,
+            (Server(summary, groups), Html, Files) => html::server_files(out, from, summary, groups, info, look).await,
+            (Server(summary, groups), Json, kind) => json::server(out, from, list_of(kind), summary, groups, info).await,
+        }
+    }
+
     /// The files to download, unless they're not wanted or don't fit. `missing` turns true when some were wanted but
     /// can't be had this time.
-    fn plan(&self, opts: &ExportOptions, limits: &Limits, messages: &[&Message], missing: &mut bool) -> Option<Plan> {
+    async fn plan(
+        &self,
+        opts: &ExportOptions,
+        limits: &Limits,
+        messages: &[&Message],
+        missing: &mut bool,
+    ) -> Option<Plan> {
         // a links export only gets files when asked; then all of them, not just those in messages with links
         let wanted = match opts.kind() {
             ExportKind::Links => limits.with_files,
@@ -236,7 +358,8 @@ impl<'a> Exporter<'a> {
         if !wanted {
             return None;
         }
-        let plan = plan_files(messages, opts.file_types.as_ref(), self.settings.skip_duplicate_files, self.clock);
+        let skip_duplicates = self.settings.skip_duplicate_files;
+        let plan = plan_files(messages, opts.file_types.as_ref(), skip_duplicates, self.clock, self.source).await;
         if plan.files.is_empty() {
             return None;
         }
@@ -259,18 +382,18 @@ impl<'a> Exporter<'a> {
 
     /// Everything after the messages are in. `messages` is everything that was kept, in file order; `what` is
     /// how the notes call it ("12 messages"). Also tells whether files are missing that could come another time.
-    fn save(
+    async fn save(
         &self,
         opts: &ExportOptions,
         limits: &Limits,
         messages: &[&Message],
         base: &str,
         what: &str,
-        body: WriteBody,
+        content: Content<'_>,
     ) -> io::Result<(Outcome, bool)> {
-        let format = opts.format.unwrap_or(self.settings.format);
+        let format = self.format(opts);
         let mut files_missing = false;
-        let mut plan = self.plan(opts, limits, messages, &mut files_missing);
+        let mut plan = self.plan(opts, limits, messages, &mut files_missing).await;
         let info = ExportInfo {
             range: opts.range,
             author: opts.author.clone(),
@@ -279,8 +402,14 @@ impl<'a> Exporter<'a> {
             file_types: opts.file_types.clone(),
             exported_at: self.clock.now_ms(),
         };
-        let look = self.look();
-        let name = self.write_file(&format!("{base}{}", format.extension()), |out| body(out, format, &info, &look))?;
+        self.source
+            .load_names(match content {
+                Content::Chat(channel, _) => channel.guild_id.as_deref(),
+                Content::Server(summary, _) => Some(&summary.guild_id),
+            })
+            .await;
+        let name = format!("{base}{}", format.extension());
+        let name = self.write_file(&name, content, opts.kind(), format, &info).await?;
         self.progress.note(&format!("Saved {what} to `{}`", self.storage.shown_as(&name)));
         let mut outcome = Outcome { text: format!("Saved {what}"), ok: true, saved: Some(name), zips: Vec::new() };
 
@@ -290,8 +419,8 @@ impl<'a> Exporter<'a> {
                 self.progress.note(&format!("Skipped {skipped} (same name and size as one already in the zip, your \"Skip duplicate files\" setting); the export points to that copy."));
             }
             let (source, progress, storage) = (self.source, self.progress, self.storage);
-            let limits = self.settings.zip_limits;
-            let done = Downloader { source, progress, storage, look, limits }.run(plan, name);
+            let (look, limits) = (self.look(), self.settings.zip_limits);
+            let done = Downloader { source, progress, storage, look, limits }.run(plan, name).await;
             self.progress.note(&done.text);
             files_missing = done.missing;
             outcome = Outcome { text: done.text.replace('`', ""), ok: done.ok, zips: done.zips, ..outcome };
@@ -307,7 +436,7 @@ impl<'a> Exporter<'a> {
     /// Nothing to save: `why` is an answer, not an error, unless the user cancelled
     fn nothing(&self, why: String, notes: &[String], cancelled: bool) -> Outcome {
         let text = if cancelled {
-            "Export cancelled before any messages were found, nothing was saved.".to_string()
+            CANCELLED_EMPTY.to_string()
         } else {
             why
         };
@@ -328,9 +457,12 @@ impl<'a> Exporter<'a> {
     }
 
     /// Tells what "since last export" does after an export that isn't remembered
-    fn incomplete_note(&self, marks: &Marks, scope: &str, opts: &ExportOptions) -> String {
-        let why =
-            if self.progress.cancelled() { "You stopped this one early" } else { "Some files couldn't be downloaded" };
+    fn incomplete_note(&self, marks: &Marks, scope: &str, opts: &ExportOptions, broken_off: bool) -> String {
+        let why = match self.progress.cancelled() {
+            true => "You stopped this one early",
+            false if broken_off => "This one isn't complete",
+            false => "Some files couldn't be downloaded",
+        };
         let start = format!("{why}, so it doesn't count as your last export: since_last");
         let Some(earlier) = marks.find(scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref(), self.source)
         else {
@@ -356,11 +488,13 @@ impl<'a> Exporter<'a> {
         marks: &mut Marks,
         scope: &str,
         opts: &ExportOptions,
-        complete: bool,
+        reading: &Reading,
+        files_missing: bool,
         mark: Option<ExportMark>,
     ) -> bool {
-        if !complete {
-            self.progress.note(&self.incomplete_note(marks, scope, opts));
+        let whole = !reading.cancelled && !reading.broken_off;
+        if !(whole && (opts.kind() == ExportKind::Messages || !files_missing)) {
+            self.progress.note(&self.incomplete_note(marks, scope, opts, reading.broken_off));
             return false;
         }
         let key = mark_key(scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref());
@@ -368,18 +502,27 @@ impl<'a> Exporter<'a> {
     }
 
     /// Exports one chat
-    pub fn chat(&self, channel: &Channel, opts: &ExportOptions, marks: &mut Marks) -> Outcome {
+    pub async fn chat(&self, channel: &Channel, opts: &ExportOptions, marks: &mut Marks) -> Outcome {
         let mut opts = opts.clone();
         let started_at = self.clock.now_ms();
         let limits = self.limits(&opts, &channel.id);
-        let (kept, reading) = match self.fetcher().chat(&channel.id, &opts.range, &limits) {
+        let guild = match channel.guild_id {
+            Some(_) => guild_label(channel, self.source),
+            None => "DirectMessages".to_string(),
+        };
+        let place = format!("{}_{guild}", plain_channel_name(channel, self.source));
+        let fetcher = Fetcher { first_found: self.ask_first(place.clone(), opts.clone()), ..self.fetcher() };
+        let (all, reading) = match fetcher.chat(&channel.id, &opts.range, &limits).await {
             Ok(read) => read,
             Err(e) => return self.failed(&e.message),
         };
-        if let Some(author) = &mut opts.author {
-            author.learn_names(self.source, kept.iter());
+        if reading.refused {
+            return self.nothing(REFUSED.into(), &[], false).not_ok();
         }
-        let kept: Vec<&Message> = kept.iter().collect();
+        if let Some(author) = &mut opts.author {
+            author.learn_names(self.source, all.iter()).await;
+        }
+        let kept: Vec<&Message> = all.iter().collect();
         let mut messages = kept.clone();
         if opts.links {
             messages.retain(|m| !m.links.is_empty());
@@ -390,32 +533,25 @@ impl<'a> Exporter<'a> {
         if reading.hit_cap {
             self.progress.note(&self.cap_note(kept.len(), &limits));
         }
+        if reading.broken_off {
+            self.progress.note(BROKEN_OFF);
+        }
 
         let new = opts.since.is_some();
         let what = match opts.kind() {
             ExportKind::Links => {
-                let links = plural(link_stats(&messages).0, if new { "new link" } else { "link" });
-                format!("{links} from {}{}", plural(messages.len(), "message"), repeats_note(&messages))
+                let links = Links::of(&messages, self.source).await;
+                let total = plural(links.total, if new { "new link" } else { "link" });
+                format!("{total} from {}{}", plural(messages.len(), "message"), links.repeats_note())
             }
-            ExportKind::Files => format!("the list of {}", files_summary(&messages, opts.file_types.as_ref())),
+            ExportKind::Files => {
+                format!("the list of {}", files_summary(&messages, opts.file_types.as_ref(), self.source).await)
+            }
             ExportKind::Messages => plural(messages.len(), if new { "new message" } else { "message" }),
         };
-        let guild = match channel.guild_id {
-            Some(_) => guild_label(channel, self.source),
-            None => "DirectMessages".to_string(),
-        };
-        let base = self.file_base(&format!("{}_{guild}", plain_channel_name(channel, self.source)), &opts);
-        let kind = opts.kind();
-        let body = |out: &mut dyn Write, format: Format, info: &ExportInfo, look: &Look| match (format, kind) {
-            (Format::Txt, ExportKind::Messages) => txt::chat(out, channel, &messages, info, look),
-            (Format::Txt, ExportKind::Links) => txt::chat_links(out, channel, &messages, info, look),
-            (Format::Txt, ExportKind::Files) => txt::chat_files(out, channel, &messages, info, look),
-            (Format::Html, ExportKind::Messages) => html::chat(out, channel, &messages, info, look),
-            (Format::Html, ExportKind::Links) => html::chat_links(out, channel, &messages, info, look),
-            (Format::Html, ExportKind::Files) => html::chat_files(out, channel, &messages, info, look),
-            (Format::Json, kind) => json::chat(out, list_of(kind), channel, &messages, info, look),
-        };
-        let (outcome, files_missing) = match self.save(&opts, &limits, &kept, &base, &what, &body) {
+        let base = self.file_base(&place, &opts);
+        let content = Content::Chat(channel, &messages);
+        let (outcome, files_missing) = match self.save(&opts, &limits, &kept, &base, &what, content).await {
             Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
@@ -428,9 +564,18 @@ impl<'a> Exporter<'a> {
             name: opts.author.as_ref().map(|a| a.name.clone()),
             ..ExportMark::default()
         });
-        let complete = !reading.cancelled && (opts.kind() == ExportKind::Messages || !files_missing);
-        self.remember(marks, &channel.id, &opts, complete, mark);
+        self.remember(marks, &channel.id, &opts, &reading, files_missing, mark);
+        drop((messages, kept));
+        self.let_go(all).await;
         outcome
+    }
+
+    /// Giving back the memory of a million messages takes a while too
+    async fn let_go(&self, messages: Vec<Message>) {
+        for m in messages {
+            drop(m);
+            breathe(self.source).await;
+        }
     }
 
     fn nothing_in_chat(&self, opts: &ExportOptions, reading: &Reading) -> String {
@@ -459,13 +604,14 @@ impl<'a> Exporter<'a> {
     }
 
     /// Exports every channel and thread of a server that can be read, into one file (and one zip)
-    pub fn server(&self, guild_id: &str, opts: &ExportOptions, marks: &mut Marks) -> Outcome {
+    pub async fn server(&self, guild_id: &str, opts: &ExportOptions, marks: &mut Marks) -> Outcome {
         let mut opts = opts.clone();
         let started_at = self.clock.now_ms();
-        let fetcher = self.fetcher();
+        let mut fetcher = self.fetcher();
         let since = opts.since.as_ref().map(|s| &s.mark);
-        let (targets, mut summary) = match fetcher.server_targets(guild_id, &opts.range, since) {
+        let (targets, mut summary) = match fetcher.server_targets(guild_id, &opts.range, since).await {
             Ok(found) => found,
+            Err(e) if e.kind == Refusal::Cancelled => return self.nothing(CANCELLED_EMPTY.into(), &[], true),
             Err(e) => return self.failed(&e.message),
         };
         if !self.progress.cancelled() {
@@ -476,17 +622,20 @@ impl<'a> Exporter<'a> {
             self.progress.note(&format!("Going through {} channels and threads{skipping}...", count(targets.len())));
         }
         let limits = self.limits(&opts, guild_id);
-        let (kept, reading) = fetcher.server(targets, &mut summary, &opts.range, &limits, since);
+        let place = format!("All channels_{}", summary.guild_name);
+        fetcher.first_found = self.ask_first(place.clone(), opts.clone());
+        let (kept, reading) = fetcher.server(targets, &mut summary, &opts.range, &limits, since).await;
+        if reading.refused {
+            return self.nothing(REFUSED.into(), &[], false).not_ok();
+        }
         if let Some(author) = &mut opts.author {
-            author.learn_names(self.source, kept.iter().flat_map(|g| &g.messages));
+            author.learn_names(self.source, kept.iter().flat_map(|g| &g.messages)).await;
         }
         let all_kept: Vec<&Message> = kept.iter().flat_map(|g| &g.messages).collect();
         let wanted = |m: &&Message| !opts.links || !m.links.is_empty();
-        let group =
-            |g: &'_ KeptGroup| -> Vec<usize> { (0..g.messages.len()).filter(|i| wanted(&&g.messages[*i])).collect() };
         let groups: Vec<Group> = kept
             .iter()
-            .map(|g| Group { target: &g.target, messages: group(g).into_iter().map(|i| &g.messages[i]).collect() })
+            .map(|g| Group { target: &g.target, messages: g.messages.iter().filter(wanted).collect() })
             .filter(|g| !g.messages.is_empty())
             .collect();
         summary.kept = limits.kept_kind();
@@ -502,29 +651,21 @@ impl<'a> Exporter<'a> {
         let channels = format!("from {}", plural(groups.len(), "channel"));
         let what = match opts.kind() {
             ExportKind::Links => {
-                let all = in_posted_order(messages.iter().copied());
-                let links = plural(link_stats(&all).0, if new { "new link" } else { "link" });
-                format!("{links} {channels}{}", repeats_note(&all))
+                let links = Links::of(&in_posted_order(&groups, self.source).await, self.source).await;
+                let total = plural(links.total, if new { "new link" } else { "link" });
+                format!("{total} {channels}{}", links.repeats_note())
             }
             ExportKind::Files => {
-                format!("the list of {} {channels}", files_summary(&messages, opts.file_types.as_ref()))
+                let files = files_summary(&messages, opts.file_types.as_ref(), self.source).await;
+                format!("the list of {files} {channels}")
             }
             ExportKind::Messages => {
                 format!("{} {channels}", plural(messages.len(), if new { "new message" } else { "message" }))
             }
         };
-        let base = self.file_base(&format!("All channels_{}", summary.guild_name), &opts);
-        let kind = opts.kind();
-        let body = |out: &mut dyn Write, format: Format, info: &ExportInfo, look: &Look| match (format, kind) {
-            (Format::Txt, ExportKind::Messages) => txt::server(out, &summary, &groups, info, look),
-            (Format::Txt, ExportKind::Links) => txt::server_links(out, &summary, &groups, info, look),
-            (Format::Txt, ExportKind::Files) => txt::server_files(out, &summary, &groups, info, look),
-            (Format::Html, ExportKind::Messages) => html::server(out, &summary, &groups, info, look),
-            (Format::Html, ExportKind::Links) => html::server_links(out, &summary, &groups, info, look),
-            (Format::Html, ExportKind::Files) => html::server_files(out, &summary, &groups, info, look),
-            (Format::Json, kind) => json::server(out, list_of(kind), &summary, &groups, info),
-        };
-        let (outcome, files_missing) = match self.save(&opts, &limits, &all_kept, &base, &what, &body) {
+        let base = self.file_base(&place, &opts);
+        let content = Content::Server(&summary, &groups);
+        let (outcome, files_missing) = match self.save(&opts, &limits, &all_kept, &base, &what, content).await {
             Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
@@ -539,8 +680,7 @@ impl<'a> Exporter<'a> {
             name: opts.author.as_ref().map(|a| a.name.clone()),
             ..server_mark(&reading, &summary, &opts.range, prior, opts.since.is_some(), started_at)
         };
-        let complete = !reading.cancelled && (opts.kind() == ExportKind::Messages || !files_missing);
-        let remembered = self.remember(marks, &scope, &opts, complete, Some(mark));
+        let remembered = self.remember(marks, &scope, &opts, &reading, files_missing, Some(mark));
         // (places without permission are tried again too, but that rarely changes)
         if remembered
             && (summary.failed.iter().any(|f| !f.lasting) || summary.unlisted.values().any(|lasting| !lasting))
@@ -548,6 +688,10 @@ impl<'a> Exporter<'a> {
             self.progress.note(
                 "What couldn't be read this time isn't forgotten: the next export with since_last goes back for it.",
             );
+        }
+        drop((messages, groups, all_kept));
+        for group in kept {
+            self.let_go(group.messages).await;
         }
         outcome
     }
