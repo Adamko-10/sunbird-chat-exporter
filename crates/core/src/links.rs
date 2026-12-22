@@ -20,7 +20,7 @@ fn ends_link(c: char) -> bool {
 
 /// Drops what ends a sentence or a bit of formatting, not the link: "see https://x.com/a." -> "https://x.com/a".
 /// A closing bracket stays only when the link opened it: wiki/Foo_(bar) yes, (see https://x.com) no.
-fn tidy(mut url: &str) -> &str {
+pub(crate) fn tidy(mut url: &str) -> &str {
     let count = |s: &str, c: char| s.matches(c).count();
     while let Some(last) = url.chars().next_back() {
         let extra = match last {

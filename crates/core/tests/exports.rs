@@ -85,9 +85,34 @@ fn first_difference(got: &[u8], want: &[u8]) -> String {
     format!("at byte {at} of {} / {}\n   rust: {:?}\n   ts:   {:?}", got.len(), want.len(), around(got), around(want))
 }
 
+/// The links in HTML that differ from the original on purpose (PORT-MAP.md, 3 and 4): what the original writes, and
+/// what's right. Everything else in the HTML files has to be the same.
+const CORRECTED_LINKS: [(&str, &str); 4] = [
+    // <https://...>: the > isn't part of it
+    (
+        r#"&lt;<a href="https://example.net/x?y=1&amp;z=2&gt;" target="_blank">https://example.net/x?y=1&amp;z=2&gt;</a>"#,
+        r#"&lt;<a href="https://example.net/x?y=1&amp;z=2" target="_blank">https://example.net/x?y=1&amp;z=2</a>&gt;"#,
+    ),
+    // a link in **bold** can be clicked
+    (
+        r#"<b>https://bold.example.com</b>"#,
+        r#"<b><a href="https://bold.example.com" target="_blank">https://bold.example.com</a></b>"#,
+    ),
+    // neither the full stop after a link nor the bracket around it is part of it
+    (
+        r#"<a href="https://example.com/a." target="_blank">https://example.com/a.</a>"#,
+        r#"<a href="https://example.com/a" target="_blank">https://example.com/a</a>."#,
+    ),
+    (
+        r#"<a href="https://example.org/wiki/Foo_(bar))" target="_blank">https://example.org/wiki/Foo_(bar))</a>"#,
+        r#"<a href="https://example.org/wiki/Foo_(bar)" target="_blank">https://example.org/wiki/Foo_(bar)</a>)"#,
+    ),
+];
+
 #[test]
 fn whole_exports_match_the_original() {
     let mut problems = Vec::new();
+    let mut corrected = [0; CORRECTED_LINKS.len()];
     let (mut scenarios, mut files) = (0, 0);
     for scenario in list(&fixture("exports.json")) {
         let name = text(&scenario["name"]);
@@ -126,7 +151,15 @@ fn whole_exports_match_the_original() {
             }
             for ((file, got), want) in made.iter().zip(list(&step["files"])) {
                 files += 1;
-                let want = fixture_bytes(text(&want["as"]));
+                let mut want = fixture_bytes(text(&want["as"]));
+                if file.ends_with(".html") {
+                    let mut html = String::from_utf8(want).unwrap();
+                    for ((wrong, right), n) in CORRECTED_LINKS.iter().zip(&mut corrected) {
+                        *n += html.matches(wrong).count();
+                        html = html.replace(wrong, right);
+                    }
+                    want = html.into_bytes();
+                }
                 if *got != want {
                     problems.push(format!("{name} {i}: {file} differs {}", first_difference(got, &want)));
                 }
@@ -137,6 +170,8 @@ fn whole_exports_match_the_original() {
             problems.push(format!("{name}: remembers {got}\n   not {}", scenario["marks"]));
         }
     }
+    println!("corrected links in the HTML files: {corrected:?}");
+    assert!(corrected.iter().all(|n| *n > 0), "a corrected link that isn't in any file: {corrected:?}");
     assert!(scenarios >= 50 && files >= 60, "only {scenarios} exports with {files} files were compared");
     let shown = problems.iter().take(12).cloned().collect::<Vec<_>>().join("\n\n");
     assert!(problems.is_empty(), "{} differences in {scenarios} exports with {files} files:\n{shown}", problems.len());

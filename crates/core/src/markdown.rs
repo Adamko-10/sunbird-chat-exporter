@@ -1,10 +1,12 @@
 // ChatExporter, Rust port. Copyright (c) 2026 Adamko-10. SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Discord's text formatting -> HTML. The original is a chain of regular expressions, each working on what the
-//! one before left behind. This follows the same steps in the same order, because their side effects
-//! (what happens to `*` inside a link, say) are part of how an export looks. See PORT-MAP.md for its known faults.
+//! one before left behind. This follows the same steps in the same order, because their side effects are part of how
+//! an export looks. Links are the exception: the original looks for them last, when the formatting already went
+//! through them, and so breaks some. Here they are taken out first (PORT-MAP.md, 3 and 4).
 
 use crate::context::Look;
+use crate::links::tidy;
 use crate::model::{display_name, User};
 use crate::text::{esc, is_js_space, is_line_end, is_word};
 use crate::time::full_date;
@@ -95,34 +97,82 @@ fn url_len(s: &str, allowed: impl Fn(char) -> bool) -> Option<usize> {
     (rest > 0).then_some(scheme + rest)
 }
 
-/// [text](https://...)
-fn masked_link(rest: &str) -> Option<(usize, String)> {
+/// [text](https://...): the length of it all, the text and the address
+fn masked_link(rest: &str) -> Option<(usize, &str, &str)> {
     let inner = rest.strip_prefix('[')?;
     let text = &inner[..run(inner, |c| c != ']')];
     let link = inner[text.len()..].strip_prefix("](")?;
-    let len = url_len(link, |c| !is_js_space(c) && c != ')')?;
+    let len = url_len(link, |c| !is_js_space(c) && !matches!(c, ')' | '\0'))?;
     if text.is_empty() || !link[len..].starts_with(')') {
         return None;
     }
-    let total = "[](".len() + text.len() + len + ")".len();
-    Some((total, format!("<a href=\"{}\" target=\"_blank\">{text}</a>", &link[..len])))
+    Some(("[](".len() + text.len() + len + ")".len(), text, &link[..len]))
 }
 
-/// a link written out, unless it's already part of a tag
-fn bare_link(at: usize, rest: &str) -> Option<(usize, String)> {
-    let link = |s: &str, before: &str| {
-        let len = url_len(s, |c| !is_js_space(c) && c != '<')?;
-        let url = &s[..len];
-        Some((before.len() + len, format!("{before}<a href=\"{url}\" target=\"_blank\">{url}</a>")))
-    };
-    if at == 0 {
-        if let Some(found) = link(rest, "") {
-            return Some(found);
+/// Is there a _ or __ in this line that still waits for its end? One in the middle of a word doesn't count.
+fn underscore_open(line: &str) -> bool {
+    let (mut open, mut before, mut rest) = (false, None, line);
+    while let Some(c) = rest.chars().next() {
+        let len = run(rest, |c| c == '_').max(c.len_utf8());
+        let after = &rest[len..];
+        if c == '_' {
+            let starts = !before.is_some_and(is_word) && !after.starts_with(is_js_space);
+            open = if open { after.starts_with(is_word) } else { starts };
+        }
+        (before, rest) = (Some(c), after);
+    }
+    open
+}
+
+/// How long the link at the start of `rest` is. `line` is what comes before it in the same line. What only stands
+/// around a link doesn't belong to it: <...>, quotes, the full stop of a sentence, the end of **bold** text.
+fn bare_link(rest: &str, line: &str) -> Option<usize> {
+    let whole = url_len(rest, |c| !is_js_space(c) && !matches!(c, '<' | '>' | '"' | '\0'))?;
+    let scheme = rest.find("//")? + 2;
+    let tail = &rest[scheme..whole];
+    let open_marks = ["**", "~~"].into_iter().filter(|mark| line.matches(mark).count() % 2 == 1);
+    let mark_end = open_marks.chain(["||"]).filter_map(|mark| tail.find(mark)).min();
+    // a masked link right behind it is one of its own
+    let masked = tail.match_indices('[').map(|(at, _)| at).find(|at| masked_link(&rest[scheme + at..]).is_some());
+    let end = mark_end.into_iter().chain(masked).min().unwrap_or(tail.len());
+
+    let ends: &[char] = if underscore_open(line) { &['\'', '_'] } else { &['\''] };
+    let mut url = &rest[..scheme + end];
+    loop {
+        let shorter = tidy(url).trim_end_matches(ends);
+        if shorter.len() == url.len() {
+            break;
+        }
+        url = shorter;
+    }
+    // just "https://" with nothing after it isn't a link
+    (url.len() > scheme).then_some(url.len())
+}
+
+/// Takes the links out before anything else is formatted, so no formatting gets into them, and leaves placeholders.
+/// The text of a masked link stays, as it can be formatted.
+fn take_links(s: &str) -> (String, Vec<String>) {
+    let mut links = Vec::new();
+    let mut out = String::with_capacity(s.len());
+    let mut at = 0;
+    while let Some(c) = s[at..].chars().next() {
+        let rest = &s[at..];
+        let line = &out[out.rfind(is_line_end).unwrap_or(0)..];
+        if let Some((len, text, url)) = masked_link(rest) {
+            out += &put_away(&mut links, LINK_TAG, format!("<a href=\"{}\" target=\"_blank\">", esc(url)));
+            out += text;
+            out += &put_away(&mut links, LINK_TAG, "</a>".into());
+            at += len;
+        } else if let Some(len) = (c == 'h').then_some(rest).and_then(|rest| bare_link(rest, line)) {
+            let url = esc(&rest[..len]);
+            out += &put_away(&mut links, LINK, format!("<a href=\"{url}\" target=\"_blank\">{url}</a>"));
+            at += len;
+        } else {
+            out.push(c);
+            at += c.len_utf8();
         }
     }
-    let c = rest.chars().next().filter(|c| !matches!(c, '"' | '\'' | '>' | '='))?;
-    let (before, after) = rest.split_at(c.len_utf8());
-    link(after, before)
+    (out, links)
 }
 
 /// ```code```, with or without a language on the first line. Gives the length and the code.
@@ -199,17 +249,31 @@ fn line_html(line: &str) -> String {
     line.to_string()
 }
 
-/// Puts the code back where its placeholder is: NUL, two letters, a number, NUL
-fn put_back(s: &str, letters: &str, saved: &[String]) -> String {
+/// What stands in the text for something that's already finished: how the placeholder starts and ends, around a number
+type Holder = (&'static str, &'static str);
+const CODE_BLOCK: Holder = ("\0CB", "\0");
+const INLINE_CODE: Holder = ("\0IC", "\0");
+/// a written-out link is a word for the formatting next to it, so this starts and ends like one
+const LINK: Holder = ("k\0LK", "\0k");
+/// the start and the end of a masked link's tag
+const LINK_TAG: Holder = ("\0LT", "\0");
+
+/// Keeps the finished HTML and gives its placeholder
+fn put_away(saved: &mut Vec<String>, (start, end): Holder, html: String) -> String {
+    saved.push(html);
+    format!("{start}{}{end}", saved.len() - 1)
+}
+
+/// Puts the finished HTML back where its placeholder is
+fn put_back(s: &str, (start, end): Holder, saved: &[String]) -> String {
     if saved.is_empty() {
         return s.to_string();
     }
-    let start = format!("\0{letters}");
     replace(s, |_, rest| {
-        let tail = rest.strip_prefix(start.as_str())?;
+        let tail = rest.strip_prefix(start)?;
         let n = digits(tail);
         let html = saved.get(tail[..n].parse::<usize>().ok()?)?;
-        tail[n..].starts_with('\0').then(|| (start.len() + n + 1, html.clone()))
+        tail[n..].starts_with(end).then(|| (start.len() + n + end.len(), html.clone()))
     })
 }
 
@@ -219,15 +283,15 @@ pub fn render(text: &str, mentions: &[User], guild_id: Option<&str>, look: &Look
     let mut blocks = Vec::new();
     let s = replace(text, |_, rest| {
         let (len, code) = code_block(rest)?;
-        blocks.push(format!("<pre class=\"cb\">{}</pre>", esc(code.strip_prefix('\n').unwrap_or(code))));
-        Some((len, format!("\0CB{}\0", blocks.len() - 1)))
+        let html = format!("<pre class=\"cb\">{}</pre>", esc(code.strip_prefix('\n').unwrap_or(code)));
+        Some((len, put_away(&mut blocks, CODE_BLOCK, html)))
     });
     let mut inline = Vec::new();
     let s = replace(&s, |_, rest| {
         let (len, code) = inline_code(rest)?;
-        inline.push(format!("<code>{}</code>", esc(code)));
-        Some((len, format!("\0IC{}\0", inline.len() - 1)))
+        Some((len, put_away(&mut inline, INLINE_CODE, format!("<code>{}</code>", esc(code)))))
     });
+    let (s, links) = take_links(&s);
     let s = esc(&s);
 
     let mention = |sign: char, name: &str| format!("<span class=\"mention\">{sign}{}</span>", esc(name));
@@ -261,8 +325,7 @@ pub fn render(text: &str, mentions: &[User], guild_id: Option<&str>, look: &Look
     let s = pairs(&s, "~~", "<s>", "</s>");
     let s = pairs(&s, "||", "<span class=\"spoiler\" onclick=\"this.classList.add('shown')\">", "</span>");
 
-    let s = replace(&s, |_, rest| masked_link(rest));
-    let s = replace(&s, bare_link);
     let s = s.split('\n').map(line_html).collect::<Vec<_>>().join("<br>");
-    put_back(&put_back(&s, "IC", &inline), "CB", &blocks)
+    let s = put_back(&put_back(&s, LINK, &links), LINK_TAG, &links);
+    put_back(&put_back(&s, INLINE_CODE, &inline), CODE_BLOCK, &blocks)
 }
