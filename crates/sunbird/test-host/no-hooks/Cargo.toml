@@ -1,0 +1,7 @@
+[package]
+name = "sunhook-sys"
+description = "Stands in for Sunbird's hooking library in tests: refuses every hook, so nothing can ever be patched"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false

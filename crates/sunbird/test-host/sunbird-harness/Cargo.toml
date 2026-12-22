@@ -1,0 +1,27 @@
+# Sunbird's own harness (its source, unchanged): does the plugin start, take everything back when it's turned off, and
+# start again? Built here so that Sunbird's folder stays untouched.
+#   sunbird-harness <stand_in.dll> <events> <folder with chat-exporter.wasm> windows
+[workspace]
+
+[package]
+name = "sunbird-harness"
+version = "0.0.0"
+edition = "2024"
+license = "EUPL-1.2"
+publish = false
+
+[[bin]]
+name = "sunbird-harness"
+path = "../../../../../sunbird-ref/src/crates/plugin-harness/src/main.rs"
+
+[dependencies]
+misstep = { version = "0.4.1", features = ["panic-hook", "pretty"] }
+phoenix-runtime = { path = "../../../../../sunbird-ref/src/crates/runtime" }
+plugin-harness = { path = "../../../../../sunbird-ref/src/crates/plugin-harness" }
+
+[profile.release]
+debug = false
+codegen-units = 16
+
+[patch."https://github.com/sunbird-tools/sunhook"]
+sunhook-sys = { path = "../no-hooks" }

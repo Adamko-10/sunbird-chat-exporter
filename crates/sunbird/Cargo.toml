@@ -1,0 +1,32 @@
+# A workspace of its own: it needs Sunbird's source (v0.8.7) in ../../../sunbird-ref/src, the rest of this repository doesn't.
+[workspace]
+exclude = ["test-host"]
+
+[package]
+name = "chat-exporter-sunbird"
+description = "ChatExporter as a plugin for Sunbird, a mod for Discord's new desktop app"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "GPL-3.0-or-later"
+authors = ["Adamko-10"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+chat-exporter-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+
+# Only the glue needs it (src/plugin.rs), and that is only built as WebAssembly. Before publishing: Sunbird's git address, tag v0.8.7.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+sunbird-sdk = { path = "../../../sunbird-ref/src/crates/sdk" }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

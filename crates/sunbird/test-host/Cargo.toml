@@ -1,0 +1,29 @@
+# Runs the packed plugin in Sunbird's own runtime (v0.8.7, source in ../../../../sunbird-ref/src) with a made-up
+# Discord. Not a part of the plugin. A workspace of its own: about 130 packages, with the versions Sunbird uses.
+[workspace]
+exclude = ["stand-in", "no-hooks", "sunbird-harness"]
+
+[package]
+name = "chat-exporter-test-host"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+chat-exporter-core = { path = "../../core" }
+chat-exporter-desktop = { path = "../../desktop" }
+phoenix-hook = { path = "../../../../sunbird-ref/src/crates/hook" }
+phoenix-runtime = { path = "../../../../sunbird-ref/src/crates/runtime" }
+phoenix-sigs = { path = "../../../../sunbird-ref/src/crates/sigs" }
+rquickjs = { version = "0.15", features = ["parallel"] }
+serde_json = "1"
+wit-component = "0.264"
+
+[profile.release]
+debug = false
+codegen-units = 16
+
+# Sunbird's library for changing running programs is left out: here every such change is refused.
+[patch."https://github.com/sunbird-tools/sunhook"]
+sunhook-sys = { path = "no-hooks" }
