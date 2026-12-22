@@ -31,9 +31,9 @@ lists the bugs found in it.
 
 ## What was checked
 
-With Rust 1.100 on Windows, 2026-12-21:
+With Rust 1.100 on Windows, 2026-12-22:
 
-- `cargo test`: 25 tests pass. `cargo clippy --all-targets -- -D warnings` is clean.
+- `cargo test`: 44 tests pass. `cargo clippy --all-targets -- -D warnings` is clean.
 - The core builds for `wasm32-unknown-unknown`. It was **not run** as WebAssembly.
 - **Nothing here has ever run inside a Discord client or on real chats.**
 
@@ -42,22 +42,39 @@ With Rust 1.100 on Windows, 2026-12-21:
 `fixtures/` holds the answers of the *original* plugin, and the Rust tests must give the same ones. The original's code
 runs in Node with pretend Vencord, Discord and Electron parts around it, on an invented server with invented people:
 
-- 58 whole exports (`/exportchat` with all kinds of options): same notes, same 67 files byte for byte, zips included,
-  and the same remembered "last export"
-- 2,524 texts through the formatting, 1,750 typed dates, 707 texts with links, 716 file names, and zips split into parts
+- 67 whole exports (`/exportchat` with all kinds of options): same notes, same 76 files byte for byte, zips included,
+  and the same remembered "last export". The only exception: four links in the HTML files, corrected on purpose. The
+  test has them as a list (`CORRECTED_LINKS`).
+- 2,524 texts through the formatting (480 of them with links corrected on purpose, see below), 1,750 typed dates,
+  707 texts with links, 716 file names, and zips split into parts
 
-To make them again (needs Node, the original next to this folder, and VS Code, whose TypeScript copy is used):
+They come from the plugin with the `since_last` fix: commit a07ca45, branch `fable/no-skipped-messages`. To make them again
+(needs Node, and VS Code, whose TypeScript copy is used; without `CHAT_EXPORTER_TS` it takes the plugin in
+`../vencord-chat-exporter`, which must have the fix):
 
 ```
-node tools/make-fixtures.js
+CHAT_EXPORTER_TS=<plugin folder> node tools/make-fixtures.js
 ```
 
-Checked only by tests of its own, as the fixtures can't show it: cancelling, broken and repeated downloads, full
-drives, links to other sites. The 2 GB limit was tested with small numbers, never with a real 2 GB zip.
+### Nothing gets skipped
+
+`crates/core/tests/skips.rs` exports a made-up server again and again while things go wrong: cancelled exports, channels and
+thread lists that don't load, closed channels, archived and deleted threads, new messages during an export, a wrong clock.
+After one more undisturbed export every message must be in some file, and the next one must have nothing new. It runs 300
+random histories each time (`SKIP_RUNS=2000 cargo test --test skips` for more; 2,000 were run without a loss).
+What an export remembers for this, and the known limits, are in PORT-MAP.md.
+
+`tools/skip-tests.js` does the same with the plugin's own code: `CHAT_EXPORTER_TS=<plugin folder> node tools/skip-tests.js 300`.
+
+Checked only by tests of its own, as the fixtures can't show it: cancelling, places that fail for a while, broken and repeated
+downloads, full drives, links to other sites. The 2 GB limit was tested with small numbers, never with a real 2 GB zip.
 
 ### Different from the original on purpose
 
-- A cancelled export isn't remembered as the "last export" (the original then skips messages for good).
+- **Links in HTML are whole and can be clicked.** In the original, `<https://...>` takes the `>` into the address, a link in
+  `**bold**` isn't clickable, and `__` or `*` inside an address cuts it in two. The full stop, quote or bracket after a link
+  isn't part of it either. A test allows a different answer only where the original has one of these faults.
+- Fields in a saved "last export" that this version doesn't know are kept.
 - Long file names are the same in the export and in the zip.
 - Dates are written in American or British English only. The original follows the system's language.
 - Two kinds of nonsense input get an explanation instead of an error (PORT-MAP.md, 6 and 7).

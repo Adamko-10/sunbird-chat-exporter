@@ -1,6 +1,8 @@
 # Port map: ChatExporter TypeScript -> Rust
 
-Source: `vencord-chat-exporter` at commit 71f5db3 (read only, never changed). Line numbers are for that version.
+Source: `vencord-chat-exporter` at commit 71f5db3 (read only, never changed), plus the `since_last` fix made after it:
+commit a07ca45 on the plugin's branch `fable/no-skipped-messages`. Line numbers are for 71f5db3; what the fix added is
+listed under "The since_last fix".
 
 Kinds: **pure** = plain logic; **data** = needs messages, names or channels from Discord; **UI** = needs Vencord or
 Discord's window; **desktop** = needs files, a clock or the network of a computer.
@@ -32,7 +34,7 @@ Discord's window; **desktop** = needs files, a clock or the network of a compute
 | 20-83 | settings | UI + pure | values: `export::Settings`; the page is the client's |
 | 86-110 | `ExportState` | pure | `fetch::Reading`, `Progress` |
 | 113-117 | `Who` (several people) | pure | `context::Who` |
-| 126-240 | marks, `rememberExport`, `findMark`, `noMarkMessage` | pure | `marks.rs`, `request.rs` |
+| 126-240 | marks, `rememberExport`, `findMark`, `noMarkMessage` | pure | `marks.rs`, `request.rs` (what a whole server remembers: `server_mark.rs`) |
 | 253-276 | pop-ups | UI | the client's |
 | 279-324 | `apiGet` (rate limits, retries), `fetchPage` | data | `fetch.rs`; waiting goes through `Source::wait` |
 | 327-366 | limits, `keeper`, `timeFraction`, texts | pure | `select.rs`, `fetch.rs` |
@@ -40,7 +42,7 @@ Discord's window; **desktop** = needs files, a clock or the network of a compute
 | 429-607 | `findServerTargets` | data | `Fetcher::server_targets` |
 | 609-771 | `fetchMany` | data | `Fetcher::server` |
 | 774-819, 1138-1167 | titles, avatars, sizes, names | pure (names: data) | `context.rs`, `text.rs`, `model.rs`, `html.rs` |
-| 847-906 | `renderMarkdown` | pure (names: data) | `markdown.rs` |
+| 847-906 | `renderMarkdown` | pure (names: data) | `markdown.rs` (links differ on purpose, see 3 and 4 below) |
 | 922-1124 | HTML | pure | `html.rs`, `html_message.rs`, `assets/page.css`, `assets/page.js` |
 | 1127-1307 | TXT | pure | `txt.rs` |
 | 1310-1431 | links only | pure | `txt.rs`, `html.rs`, `select.rs` |
@@ -56,16 +58,36 @@ Discord's window; **desktop** = needs files, a clock or the network of a compute
 | 2410-2537 | `/exportchat`: how the options go together | pure | `request.rs` |
 | 2322-2409, 2541-2556 | registering the command and menus | UI | the client's |
 
+## The since_last fix (plugin commit a07ca45)
+
+| in the plugin | what it does | Rust |
+|---|---|---|
+| `ExportMark.behind`, `threadsBehind`, `privateThreads` | saved with a whole-server export: places that couldn't be opened, read or listed, and where they were covered before; active private threads | `ExportMark` in `marks.rs`, the same names in the JSON |
+| `coveredTo`, `threadsCoveredTo` | how far an earlier export covered one place | `ExportMark::covered_to`, `threads_covered_to` |
+| `serverMark` | what a whole-server export remembers | `server_mark.rs` |
+| `isComplete`, `incompleteNote` | which exports count as the last one, and what the note says | `Exporter::remember`, `incomplete_note` |
+| `rememberExport` (true or false), `findMark` with file types, keys like `...\|files\|<who>\|<types>` | | `Marks::remember`, `find`, `mark_key` |
+| `findServerTargets`: threads back to the missed point, the active list read twice, missed threads by id | | `Fetcher::server_targets`, `find_threads`; `Source::thread` is new |
+| `filesMissing`, `gone` | files that could come another time, and ones that can't | `Downloaded::missing`, `Failure::Gone` |
+
+Small differences:
+
+- Fields in a saved mark that the port doesn't know stay in it, also when the next export replaces the mark. The plugin
+  drops them then.
+- A client that can't list threads has to say so. Without an answer they count as "couldn't be listed", quietly, like
+  places without permission.
+
 ## Bugs found in the original
 
-"Run" = seen by running the original on made-up data. Nothing was changed there.
+"Run" = seen by running the original (71f5db3) on made-up data. 1 and 2 are fixed in the plugin since a07ca45, the others
+are still in it.
 
 | # | where | what happens | in Rust |
 |---|---|---|---|
-| 1 | index.tsx:2068, 2212 | **Messages get skipped for good.** Cancel a `since_last` export half-way: what was read is saved, but the export is remembered as complete. The next `since_last` says "Nothing new" (run: 90 messages lost). | **fixed**: a cancelled export isn't remembered |
-| 2 | index.tsx:2217 | The same for a channel that fails during a whole-server export (no permission, network): the next `since_last` never goes back for it (run: 230 messages). The note does name the failed channel. | same as the original, to be decided |
-| 3 | index.tsx:893 | `<https://example.com>` (Discord's way to hide a preview) gives a broken link in HTML: the `>` ends up in the address (run). | same, output has to match |
-| 4 | index.tsx:884-893 | Formatting runs before links, so `https://x.com/__init__/a` is cut in two, and a link inside `**bold**` isn't clickable (run). | same |
+| 1 | index.tsx:2068, 2212 | **Messages get skipped for good.** Cancel a `since_last` export half-way: what was read is saved, but the export is remembered as complete. The next `since_last` says "Nothing new" (run: 90 messages lost). | **fixed**, in the plugin too: an export cancelled while reading isn't remembered |
+| 2 | index.tsx:2217 | The same for a channel that fails during a whole-server export (no permission, network): the next `since_last` never goes back for it (run: 230 messages). The note does name the failed channel. | **fixed**, in the plugin too: the next one goes back there. That includes channels that can't be opened, and threads that couldn't be listed |
+| 3 | index.tsx:893 | `<https://example.com>` (Discord's way to hide a preview) gives a broken link in HTML: the `>` ends up in the address (run). The same happens with quotes, with the full stop or bracket after a link, and with code right behind it. | **fixed** here only: these stay outside the link |
+| 4 | index.tsx:884-893 | Formatting runs before links, so `https://x.com/__init__/a` is cut in two, and a link inside `**bold**` isn't clickable (run). Neither is one right after `=` or `'`. | **fixed** here only: links are taken out before the formatting |
 | 5 | native.ts:340 with zipNames.ts:67 | Two files of the same long name (147 or 148 characters with date and sender): the export says `... (2).txt`, the zip has `... (2.txt` or `... (.txt` (run). | **fixed**: the zip uses the name the export says |
 | 6 | fileTypes.ts:42 | `file_types: constructor` crashes the command, JavaScript finds a built-in of that name (run). | explained like any unknown type |
 | 7 | dateRange.ts:97-106 | `from: 9999999999999d` is accepted and then fails with "NaN cannot be converted to a BigInt" (run). | "couldn't read the date" |
@@ -77,6 +99,18 @@ Discord's window; **desktop** = needs files, a clock or the network of a compute
 | 13 | index.tsx:762 | "Stopped at N" can be shown although nothing was cut off, when the limit is reached exactly and the other channels only have too-old messages (read, not run). | same |
 | 14 | index.tsx:1907, 1921 | The export is written before the downloads, so files that then fail still say "saved as" (run). The list in the zip names them. | same |
 | 15 | index.tsx:388, 2070 | If the connection stays away for 20 tries while one chat is read, everything read so far is thrown away (read, not run). | same, to be decided |
+
+Not a bug: when a quiet thread is caught up on, "Searched 2 channels" doesn't count it if it turns out to have nothing new.
+Other quiet threads aren't counted either. The port does the same.
+
+Known limits of `since_last`, the same in both:
+
+- If Discord never gives the list of active threads, an active thread the client hasn't loaded only comes once it is archived
+  or loaded.
+- If the computer's clock runs ahead, a message posted during a long export can still be missed.
+- A private thread that was archived before any export saw it stays left out.
+- Exports with dates, or cut short by "Max messages", count as the last export; what they left out doesn't come later.
+- If a file keeps failing with a server error, a files-only export never counts, and `since_last` repeats from the same point.
 
 Not a bug, but a gap: messages built from Discord's newer "components" (some bots) have no text field, so only their
 link buttons are exported.
