@@ -190,6 +190,10 @@ fn a_broken_download_leaves_only_a_gap() {
     let (done, files) = export_files(&pieces(2, false));
     assert!(done.ok, "{}", done.text);
     let zip = &files[1].1;
+    // KEEP_ZIP=<file> to look at it with real unzip tools
+    if let Some(path) = std::env::var_os("KEEP_ZIP") {
+        std::fs::write(path, zip).unwrap();
+    }
     assert_eq!(contents(zip).len(), 4);
     assert_eq!(contents(zip)[1], (BIG.into(), true));
     let started = zip.windows(16).filter(|w| *w == &BIG.as_bytes()[..16]).count();

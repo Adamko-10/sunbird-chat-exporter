@@ -96,6 +96,8 @@ Only the real Discord can show these:
 - `src/plugin.rs` is the only part that knows Sunbird's interface; everything else runs in normal tests (`cargo test`).
 - `bash build.sh` builds the plugin, packs it, and runs it in **Sunbird's own runtime** with a made-up Discord behind it (`test-host/`). The first
   time takes about 20 minutes. `bash build.sh all` adds the tests with 300,000 messages.
+- `test-host/sunbird-harness` builds Sunbird's own harness, which checks that the plugin starts, takes everything back when it's turned
+  off, and starts again.
 - Needed: Rust 1.100 (stable is enough) with the target `wasm32-unknown-unknown`, and Sunbird's source, v0.8.7, in `sunbird-ref/src` next to this
   repository's folder.
 - Sunbird's own packer shrinks plugins with `wasm-opt`. That step is left out here, so the file is bigger than it has to be.

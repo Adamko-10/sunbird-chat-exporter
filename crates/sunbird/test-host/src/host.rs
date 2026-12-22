@@ -274,7 +274,27 @@ impl Platform for Desktop {
 // ---------- starting it ----------
 type Events = unsafe extern "C" fn(*const u8, usize) -> *const usize;
 
+/// Windows' PROCESS_MEMORY_COUNTERS
+#[repr(C)]
+#[derive(Default)]
+struct Memory {
+    size: u32,
+    faults: u32,
+    peak: usize,
+    rest: [usize; 7],
+}
+
+/// The most memory this process ever used, in MB
+pub fn peak_memory() -> usize {
+    let mut memory = Memory { size: size_of::<Memory>() as u32, ..Memory::default() };
+    // SAFETY: -1 is this process, and `memory` is as long as it says
+    let known = unsafe { K32GetProcessMemoryInfo(usize::MAX as *mut c_void, &mut memory, memory.size) };
+    assert_ne!(known, 0);
+    memory.peak >> 20
+}
+
 unsafe extern "system" {
+    fn K32GetProcessMemoryInfo(process: *mut c_void, memory: *mut Memory, size: u32) -> i32;
     fn LoadLibraryW(name: *const u16) -> *mut c_void;
     fn GetProcAddress(module: *mut c_void, name: *const u8) -> *mut c_void;
 }

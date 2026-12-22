@@ -6,7 +6,7 @@
 //! there at once, so [`now`] gets the result in one go.
 
 use crate::model::{Channel, Message, User};
-use crate::source::{Names, Source, SourceError, ThreadPage};
+use crate::source::{Names, Progress, Source, SourceError, ThreadPage};
 use crate::storage::{OutFile, Storage};
 use std::future::{ready, Future};
 use std::io::{self, Read, Write};
@@ -159,6 +159,8 @@ impl<T: AsyncStorage + ?Sized> AsyncStorage for &T {
 // ---------- the text of an export on its way out ----------
 /// how much text is collected before it's written
 const WRITE_BUFFER: usize = 256 * 1024;
+/// writing tells how far it is every so many messages (small exports are done before anyone could read it)
+const TELL_EVERY: usize = 2000;
 
 /// Where the writers put their text. They write as if it was memory and call `breathe` after every message; that
 /// saves what has piled up and gives others a turn.
@@ -166,14 +168,29 @@ pub struct Sink<'a> {
     buffer: Vec<u8>,
     file: Box<dyn AsyncOutFile>,
     source: &'a dyn AsyncSource,
+    progress: &'a dyn Progress,
+    /// messages written, and how many there will be
+    written: usize,
+    total: usize,
 }
 
 impl<'a> Sink<'a> {
-    pub fn new(file: Box<dyn AsyncOutFile>, source: &'a dyn AsyncSource) -> Self {
-        Self { buffer: Vec::with_capacity(WRITE_BUFFER + WRITE_BUFFER / 8), file, source }
+    pub fn new(
+        file: Box<dyn AsyncOutFile>,
+        source: &'a dyn AsyncSource,
+        progress: &'a dyn Progress,
+        total: usize,
+    ) -> Self {
+        let buffer = Vec::with_capacity(WRITE_BUFFER + WRITE_BUFFER / 8);
+        Self { buffer, file, source, progress, written: 0, total }
     }
 
     pub async fn breathe(&mut self) -> io::Result<()> {
+        self.written += 1;
+        if self.written.is_multiple_of(TELL_EVERY) {
+            let done = self.written as f64 / self.total.max(self.written) as f64;
+            self.progress.update(Some(done), "Writing the file...");
+        }
         if self.buffer.len() >= WRITE_BUFFER {
             self.save().await?;
         }

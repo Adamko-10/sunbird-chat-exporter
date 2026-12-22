@@ -469,7 +469,7 @@ fn no_panel() {
 fn endless(messages: usize, format: &str) {
     desk().world.endless = messages;
     desk().answer_ms = 0;
-    let start = Instant::now();
+    let (start, before) = (Instant::now(), peak_memory());
     command(ENDLESS, &[("format", text(format)), ("files", Value::Boolean(false))]);
     let (mut asked, mut unanswered, mut slowest) = (0, 0, Duration::ZERO);
     let row = desk().rows.iter().find(|r| r.target == MenuTarget::Channel).unwrap().id;
@@ -488,6 +488,8 @@ fn endless(messages: usize, format: &str) {
     });
     let (all, read) = (start.elapsed(), reading.unwrap_or_default());
     println!("  {messages} messages as {format}: read in {read:.0?}, written in {:.1?}", all - read);
+    println!("  memory: {before} MB before, {} MB at most", peak_memory());
+    assert!(desk().shown.iter().any(|s| s.text == "Writing the file..." && s.value > Some(0.5)));
     println!("  menus asked {asked} times, {unanswered} without an answer, slowest {slowest:.1?}");
     assert!(unanswered * 50 <= asked, "more than 2 % of the menus stay without our rows");
     let file = as_text(&newest_folder());

@@ -7,6 +7,10 @@ listed under "The since_last fix".
 Kinds: **pure** = plain logic; **data** = needs messages, names or channels from Discord; **UI** = needs Vencord or
 Discord's window; **desktop** = needs files, a clock or the network of a computer.
 
+"The client's" parts are in `crates/sunbird` now, for Sunbird: menus and command in `rows.rs`, `command.rs` and `plugin.rs`, the
+progress bar in `progress.rs`, requests to Discord in `discord.rs` and `answers.rs`, saving in `saving.rs`, the marks in
+`remembered.rs`, one export from the press to "Saved" in `run.rs`.
+
 ## Small files
 
 | TypeScript | kind | Rust |
@@ -98,7 +102,7 @@ are still in it.
 | 12 | index.tsx:864 with 886 | `__` in a server emoji's name puts `<u>` into its hover text (run). | same |
 | 13 | index.tsx:762 | "Stopped at N" can be shown although nothing was cut off, when the limit is reached exactly and the other channels only have too-old messages (read, not run). | same |
 | 14 | index.tsx:1907, 1921 | The export is written before the downloads, so files that then fail still say "saved as" (run). The list in the zip names them. | same |
-| 15 | index.tsx:388, 2070 | If the connection stays away for 20 tries while one chat is read, everything read so far is thrown away (read, not run). | same, to be decided |
+| 15 | index.tsx:388, 2070 | If the connection stays away for 20 tries while one chat is read, everything read so far is thrown away (read, not run). | same, unless the client sets `keep_partial`: then it's saved, but not remembered as finished. The Sunbird plugin does |
 
 Not a bug: when a quiet thread is caught up on, "Searched 2 channels" doesn't count it if it turns out to have nothing new.
 Other quiet threads aren't counted either. The port does the same.

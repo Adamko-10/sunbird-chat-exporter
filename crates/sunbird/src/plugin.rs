@@ -757,6 +757,9 @@ impl Plugin for ChatExporter {
     }
 
     async fn ui_event(hook: Hook, event: Event, _here: Here) {
+        if hook == Hook::Still && matches!(event, Event::Dismissed) {
+            with(|state| state.details = None);
+        }
         if !matches!(event, Event::Press) {
             return;
         }

@@ -306,7 +306,11 @@ impl<'a> AsyncExporter<'a> {
         info: &ExportInfo,
     ) -> io::Result<String> {
         let made = self.storage.create(&clean_export_name(name)).await?;
-        let mut out = Sink::new(made.file, self.source);
+        let total = match content {
+            Content::Chat(_, messages) => messages.len(),
+            Content::Server(_, groups) => groups.iter().map(|g| g.messages.len()).sum(),
+        };
+        let mut out = Sink::new(made.file, self.source, self.progress, total);
         let written = self.write_content(&mut out, content, kind, format, info).await;
         let written = match written {
             Ok(()) => out.finish().await,
