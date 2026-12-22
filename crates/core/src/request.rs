@@ -103,7 +103,13 @@ impl Request {
         };
         if self.since_last {
             let scope = guild_id.map_or_else(|| channel.id.clone(), guild_scope);
-            let found = marks.find(&scope, options.author.as_ref(), options.kind(), exporter.source);
+            let found = marks.find(
+                &scope,
+                options.author.as_ref(),
+                options.kind(),
+                options.file_types.as_ref(),
+                exporter.source,
+            );
             let since = found.ok_or_else(|| no_mark(self.all_channels, options.kind()))?;
             // shown in the notes and the file's header; the exact cut is the message id
             range.after = snowflake_to_ms(&since.mark.up_to_id);
@@ -120,7 +126,7 @@ fn since_text(since: &Since, opts: &ExportOptions, all_channels: bool, exporter:
     let nice = |at| nice_date(exporter.clock, at, exporter.settings.discord_locale);
     let all = if all_channels { "all-channels " } else { "" };
     let file = since.mark.file.as_ref().map(|f| format!(", `{f}`")).unwrap_or_default();
-    let only = since.only_from.as_ref().map(|n| format!(", which only had {n}'s messages")).unwrap_or_default();
+    let only = since.only_had.as_ref().map(|had| format!(", which only had {had}")).unwrap_or_default();
     let up_to = opts.range.before.map(|b| format!(" up to {}", nice(b - 1))).unwrap_or_default();
     format!("since your last {all}{}export ({}{file}{only}){up_to}", opts.kind().word(), nice(since.mark.at))
 }

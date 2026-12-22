@@ -54,5 +54,8 @@ module.exports = [
     { name: "since-other-person", steps: [{ channel: "general", args: { user: "fox", files: false } }, { channel: "general", args: { since_last: true, user: "kettle", format: "json" } }] },
     { name: "since-links", steps: [{ channel: "general", args: { links: true } }, { channel: "general", args: { links: true, since_last: true, format: "html" } }] },
     { name: "since-server", steps: [{ channel: "general", args: { channels: all, files: false } }, { channel: "general", args: { channels: all, since_last: true, format: "json" } }] },
-    { name: "since-server-files", steps: [{ channel: "general", args: { channels: all, only_files: true, to: "2026-10-10" } }, { channel: "general", args: { channels: all, only_files: true, since_last: true } }] }
+    { name: "since-server-files", steps: [{ channel: "general", args: { channels: all, only_files: true, to: "2026-10-10" } }, { channel: "general", args: { channels: all, only_files: true, since_last: true } }] },
+    { name: "since-file-types", steps: [{ channel: "general", args: { only_files: true, file_types: "images" } }, { channel: "general", args: { only_files: true, since_last: true } }, { channel: "general", args: { only_files: true, since_last: true, file_types: "images" } }] },
+    { name: "since-server-ranges", steps: [{ channel: "general", args: { channels: all, to: "2026-10-01", files: false } }, { channel: "general", args: { channels: all, from: "2026-10-04", user: "fox", files: false } }, { channel: "general", args: { channels: all, from: "2026-10-04", files: false } }, { channel: "general", args: { channels: all, since_last: true, user: "fox", files: false } }] },
+    { name: "since-server-max", settings: { maxMessages: 40 }, steps: [{ channel: "general", args: { channels: all, files: false } }, { channel: "general", args: { channels: all, since_last: true, files: false } }] }
 ];

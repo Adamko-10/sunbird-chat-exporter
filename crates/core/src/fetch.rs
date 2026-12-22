@@ -20,10 +20,27 @@ const RATE_LIMIT_EXTRA_MS: u64 = 250;
 const RETRY_STEP_MS: u64 = 2000;
 const FIRST_SERVER_ERROR: u16 = 500;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Refusal {
+    Forbidden,
+    /// it doesn't exist (anymore)
+    NotFound,
+    /// the client can't do this at all
+    Unsupported,
+    Other,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FetchError {
     pub message: String,
-    pub forbidden: bool,
+    pub kind: Refusal,
+}
+
+impl FetchError {
+    /// Trying again soon is unlikely to help
+    pub fn is_lasting(&self) -> bool {
+        matches!(self.kind, Refusal::Forbidden | Refusal::Unsupported)
+    }
 }
 
 /// What reading found out, besides the messages
@@ -33,12 +50,14 @@ pub struct Reading {
     pub scanned: usize,
     /// stopped because of the "Max messages" limit
     pub hit_cap: bool,
-    /// stopped because the user cancelled: older messages were not looked at
+    /// stopped because the user cancelled: older messages were not looked at (a cancel after the last page doesn't count)
     pub cancelled: bool,
     /// newest message looked at, for "since last export" (one chat)
     pub newest_id: Option<String>,
     /// the same per channel and thread (whole server)
     pub newest_by_target: HashMap<String, String>,
+    /// the oldest message kept (whole server)
+    pub oldest_kept: Option<String>,
 }
 
 pub struct Fetcher<'a> {
@@ -62,30 +81,31 @@ impl Fetcher<'_> {
 
     /// Asks, waiting out rate limits and trying again after hiccups
     pub(crate) fn ask<T>(&self, get: impl Fn() -> Result<T, SourceError>) -> Result<T, FetchError> {
-        let failed = |message: String| Err(FetchError { message, forbidden: false });
+        let failed = |message: String, kind| Err(FetchError { message, kind });
         for attempt in 1..=MAX_ATTEMPTS {
             let wait_ms = match get() {
                 Ok(answer) => return Ok(answer),
-                Err(SourceError::Forbidden) => {
-                    return Err(FetchError { message: "no permission".into(), forbidden: true });
+                Err(SourceError::Forbidden | SourceError::Http { status: 403, .. }) => {
+                    return failed("no permission".into(), Refusal::Forbidden);
                 }
-                Err(SourceError::Unsupported(why)) => return failed(why),
+                Err(SourceError::Unsupported(why)) => return failed(why, Refusal::Unsupported),
                 Err(SourceError::Http { status, message }) if status < FIRST_SERVER_ERROR => {
-                    return failed(format!("Request failed ({status}): {message}"));
+                    let kind = if status == 404 { Refusal::NotFound } else { Refusal::Other };
+                    return failed(format!("Request failed ({status}): {message}"), kind);
                 }
                 Err(SourceError::RateLimited { retry_after_ms }) => retry_after_ms.saturating_add(RATE_LIMIT_EXTRA_MS),
                 Err(SourceError::Http { .. } | SourceError::Network(_)) => RETRY_STEP_MS * attempt,
             };
             self.source.wait(Duration::from_millis(wait_ms));
         }
-        failed("Too many failed attempts, giving up.".into())
+        failed("Too many failed attempts, giving up.".into(), Refusal::Other)
     }
 
     pub(crate) fn page(&self, channel_id: &str, before: Option<&str>) -> Result<Vec<Message>, FetchError> {
         self.ask(|| self.source.messages(channel_id, before, PAGE)).map_err(|e| {
-            if e.forbidden {
+            if e.kind == Refusal::Forbidden {
                 let message = "No permission to read message history in this channel.".into();
-                return FetchError { message, forbidden: true };
+                return FetchError { message, ..e };
             }
             e
         })

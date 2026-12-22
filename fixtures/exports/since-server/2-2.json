@@ -6,14 +6,15 @@
   "scope": "all channels and threads you can read",
   "exportedAt": "2026-12-02T12:34:56.789Z",
   "range": {
-    "after": "2026-12-01T12:34:56.788Z",
+    "after": "2026-10-25T01:30:00.000Z",
     "before": null
   },
   "onlyFrom": null,
   "channelsSearched": 6,
   "messageCount": 2,
   "notes": [
-    "Skipped 1 channel you can't open."
+    "Skipped 1 channel you can't open.",
+    "Couldn't read #half-locked: no permission."
   ],
   "channels": [
     {

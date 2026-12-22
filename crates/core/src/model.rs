@@ -303,6 +303,8 @@ pub enum Recipient {
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct ThreadMetadata {
+    #[serde(default, deserialize_with = "or_default")]
+    pub archived: bool,
     pub archive_timestamp: Option<String>,
 }
 

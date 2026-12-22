@@ -1,0 +1,35 @@
+==============================================================
+Guild: Paper Lantern Club
+Channels: all channels and threads you can read (6 searched, 1 in this export)
+After: 10/25/26, 2:30 AM
+==============================================================
+
+Channels in this file (search for "### #name" to jump to one):
+  #general (2 message(s))
+
+
+##############################################################
+##############################################################
+###
+### #general
+### 2 message(s)
+###
+##############################################################
+##############################################################
+
+[12/1/26, 7:00 PM] tin_whistle
+new since then https://later.example.com/1
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600302/late.gif?ex=1&is=2&hm=3
+
+
+[12/1/26, 8:00 PM] old_kettle#4821
+also new
+
+
+==============================================================
+Also searched, nothing found: #📢・news, #Kitchen Table, #build-log, #quiet-corner, #half-locked
+Skipped 1 channel you can't open.
+Exported 2 message(s) from 1 channel(s)
+==============================================================

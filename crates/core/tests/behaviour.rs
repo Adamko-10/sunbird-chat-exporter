@@ -68,7 +68,7 @@ fn a_cancelled_export_never_makes_since_last_skip_messages() {
     };
     assert!(export(&source, &Quiet, &storage, &settings, &news, &old, &mut marks).ok);
     let first = marks.clone();
-    let since = || ExportOptions::new_since(marks.find(&news.id, None, ExportKind::Messages, &source).unwrap());
+    let since = || ExportOptions::new_since(marks.find(&news.id, None, ExportKind::Messages, None, &source).unwrap());
 
     let opts = since();
     let mut after_cancel = marks.clone();
@@ -309,25 +309,24 @@ fn the_export_and_the_zip_agree_on_long_names() {
 fn marks_only_move_forward_and_know_whose_messages_they_had() {
     let mark = |up_to: &str, name: Option<&str>| ExportMark {
         up_to_id: up_to.into(),
-        channels: None,
         at: 1,
-        file: None,
         count: 1,
         name: name.map(str::to_string),
+        ..ExportMark::default()
     };
     let (_, names) = world();
     let bob = Who { ids: vec!["22".into(), "11".into()], name: "bob, al".into() };
     assert_eq!(bob.key(), "11+22");
     let mut marks = Marks::default();
-    marks.remember("5|everyone".into(), mark("900", None));
-    marks.remember("5|everyone".into(), mark("100", None));
+    assert!(marks.remember("5|everyone".into(), mark("900", None)));
+    assert!(!marks.remember("5|everyone".into(), mark("100", None)));
     marks.remember("6|11+22".into(), mark("50", Some("bob, al")));
     marks.remember("6|links|everyone".into(), mark("999", None));
 
-    let find = |scope: &str, who: Option<&Who>, kind| marks.find(scope, who, kind, &names);
+    let find = |scope: &str, who: Option<&Who>, kind| marks.find(scope, who, kind, None, &names);
     assert_eq!(find("5", Some(&bob), ExportKind::Messages).unwrap().mark.up_to_id, "900");
     let other = find("6", None, ExportKind::Messages).unwrap();
-    assert_eq!((other.mark.up_to_id.as_str(), other.only_from.as_deref()), ("50", Some("bob, al")));
+    assert_eq!((other.mark.up_to_id.as_str(), other.only_had.as_deref()), ("50", Some("bob, al's messages")));
     assert_eq!(find("6", None, ExportKind::Links).unwrap().mark.up_to_id, "999");
     assert_eq!(find("6", None, ExportKind::Files), None);
 }

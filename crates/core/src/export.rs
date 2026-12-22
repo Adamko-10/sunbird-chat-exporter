@@ -13,14 +13,13 @@ use crate::marks::{guild_scope, mark_key, ExportMark, Marks, Since};
 use crate::model::{Channel, Message};
 use crate::names::{clean_export_name, safe_file_name};
 use crate::select::{files_summary, in_posted_order, link_stats, plan_files, repeats_note, Limits, Plan};
+use crate::server_mark::server_mark;
 use crate::source::{Progress, Source};
 use crate::storage::{Appender, Storage};
 use crate::text::{count, count_of, fmt_size, plural};
-use crate::time::{cmp_id, file_stamp, ms_to_snowflake, next_id, prev_id, short_when, snowflake_to_ms, Clock, Locale};
+use crate::time::{file_stamp, next_id, short_when, snowflake_to_ms, Clock, Locale};
 use crate::zip_writer::{ZipLimits, DEFAULT_LIMITS};
 use crate::{html, txt};
-use std::cmp::Ordering;
-use std::collections::BTreeMap;
 use std::io::{self, BufWriter, Write};
 use std::time::Duration;
 
@@ -195,9 +194,9 @@ impl<'a> Exporter<'a> {
         }
     }
 
-    /// "your last links export (3 Oct, 17:17)", saying so when that one only had other people's messages
+    /// "your last links export (3 Oct, 17:17)", saying so when that one only had a part (other people's messages...)
     fn last_export(&self, since: &Since, opts: &ExportOptions, scope: &str) -> String {
-        let only = since.only_from.as_ref().map(|n| format!(", which only had {n}'s messages")).unwrap_or_default();
+        let only = since.only_had.as_ref().map(|had| format!(", which only had {had}")).unwrap_or_default();
         let when = short_when(self.clock, since.mark.at, self.settings.discord_locale);
         format!("your last {scope}{}export ({when}{only})", opts.kind().word())
     }
@@ -225,18 +224,26 @@ impl<'a> Exporter<'a> {
         Ok(made.name)
     }
 
-    /// The files to download, unless they're not wanted or don't fit
-    fn plan(&self, opts: &ExportOptions, limits: &Limits, messages: &[&Message]) -> Option<Plan> {
+    /// The files to download, unless they're not wanted or don't fit. `missing` turns true when some were wanted but
+    /// can't be had this time.
+    fn plan(&self, opts: &ExportOptions, limits: &Limits, messages: &[&Message], missing: &mut bool) -> Option<Plan> {
         // a links export only gets files when asked; then all of them, not just those in messages with links
         let wanted = match opts.kind() {
             ExportKind::Links => limits.with_files,
             ExportKind::Files => true,
             ExportKind::Messages => opts.files.unwrap_or(self.settings.save_files),
         };
-        if !wanted || self.progress.cancelled() {
+        if !wanted {
             return None;
         }
         let plan = plan_files(messages, opts.file_types.as_ref(), self.settings.skip_duplicate_files, self.clock);
+        if plan.files.is_empty() {
+            return None;
+        }
+        if self.progress.cancelled() {
+            *missing = true;
+            return None;
+        }
         let need = plan.total_bytes();
         if let Some(free) = self.storage.free_space().filter(|f| *f < need.saturating_add(SPACE_MARGIN)) {
             self.progress.note(&format!(
@@ -244,13 +251,14 @@ impl<'a> Exporter<'a> {
                 fmt_size(need),
                 fmt_size(free)
             ));
+            *missing = true;
             return None;
         }
-        Some(plan).filter(|p| !p.files.is_empty())
+        Some(plan)
     }
 
     /// Everything after the messages are in. `messages` is everything that was kept, in file order; `what` is
-    /// how the notes call it ("12 messages").
+    /// how the notes call it ("12 messages"). Also tells whether files are missing that could come another time.
     fn save(
         &self,
         opts: &ExportOptions,
@@ -259,9 +267,10 @@ impl<'a> Exporter<'a> {
         base: &str,
         what: &str,
         body: WriteBody,
-    ) -> io::Result<Outcome> {
+    ) -> io::Result<(Outcome, bool)> {
         let format = opts.format.unwrap_or(self.settings.format);
-        let mut plan = self.plan(opts, limits, messages);
+        let mut files_missing = false;
+        let mut plan = self.plan(opts, limits, messages, &mut files_missing);
         let info = ExportInfo {
             range: opts.range,
             author: opts.author.clone(),
@@ -284,9 +293,10 @@ impl<'a> Exporter<'a> {
             let limits = self.settings.zip_limits;
             let done = Downloader { source, progress, storage, look, limits }.run(plan, name);
             self.progress.note(&done.text);
+            files_missing = done.missing;
             outcome = Outcome { text: done.text.replace('`', ""), ok: done.ok, zips: done.zips, ..outcome };
         }
-        Ok(outcome)
+        Ok((outcome, files_missing))
     }
 
     fn failed(&self, why: &str) -> Outcome {
@@ -317,19 +327,44 @@ impl<'a> Exporter<'a> {
         safe_file_name(&format!("[ChatExporter] {place}{who}{kind}_{}", file_stamp(self.clock, self.clock.now_ms())))
     }
 
-    /// Remembers where an export ended. A reading the user stopped half-way isn't remembered: the original does
-    /// that, and its next since_last then silently skips the messages that were never read.
+    /// Tells what "since last export" does after an export that isn't remembered
+    fn incomplete_note(&self, marks: &Marks, scope: &str, opts: &ExportOptions) -> String {
+        let why =
+            if self.progress.cancelled() { "You stopped this one early" } else { "Some files couldn't be downloaded" };
+        let start = format!("{why}, so it doesn't count as your last export: since_last");
+        let Some(earlier) = marks.find(scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref(), self.source)
+        else {
+            return format!("{start} needs a finished one to carry on from.");
+        };
+        let when = short_when(self.clock, earlier.mark.at, self.settings.discord_locale);
+        let from = format!("{start} still carries on from the one before ({when}");
+        match (&earlier.only_had, &opts.since) {
+            (Some(had), _) => format!(
+                "{from}, which only had {had}). To get everything else too, finish an export without since_last."
+            ),
+            (None, Some(_)) => format!("{from}), so nothing gets skipped."),
+            (None, None) => format!("{from}). For anything older that one didn't have, run this export again."),
+        }
+    }
+
+    /// Remembers where an export ended, if it can be carried on from. Not when it was cancelled while reading (the
+    /// newest messages come first, so the ones in between are missing), and not when files are missing that a
+    /// files-only or links export was asked for: they would never come again. A normal export counts once all messages
+    /// are saved. True when it was remembered.
     fn remember(
         &self,
         marks: &mut Marks,
         scope: &str,
         opts: &ExportOptions,
-        reading: &Reading,
+        complete: bool,
         mark: Option<ExportMark>,
-    ) {
-        if let Some(mark) = mark.filter(|_| !reading.cancelled) {
-            marks.remember(mark_key(scope, opts.author.as_ref(), opts.kind()), mark);
+    ) -> bool {
+        if !complete {
+            self.progress.note(&self.incomplete_note(marks, scope, opts));
+            return false;
         }
+        let key = mark_key(scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref());
+        mark.is_some_and(|mark| marks.remember(key, mark))
     }
 
     /// Exports one chat
@@ -380,20 +415,21 @@ impl<'a> Exporter<'a> {
             (Format::Html, ExportKind::Files) => html::chat_files(out, channel, &messages, info, look),
             (Format::Json, kind) => json::chat(out, list_of(kind), channel, &messages, info, look),
         };
-        let outcome = match self.save(&opts, &limits, &kept, &base, &what, &body) {
-            Ok(outcome) => outcome,
+        let (outcome, files_missing) = match self.save(&opts, &limits, &kept, &base, &what, &body) {
+            Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
         // the next "since last export" carries on right after the newest message looked at
         let mark = reading.newest_id.clone().map(|up_to_id| ExportMark {
             up_to_id,
-            channels: None,
             at: started_at,
             file: outcome.saved.as_ref().map(|n| self.storage.shown_as(n)),
             count: messages.len(),
             name: opts.author.as_ref().map(|a| a.name.clone()),
+            ..ExportMark::default()
         });
-        self.remember(marks, &channel.id, &opts, &reading, mark);
+        let complete = !reading.cancelled && (opts.kind() == ExportKind::Messages || !files_missing);
+        self.remember(marks, &channel.id, &opts, complete, mark);
         outcome
     }
 
@@ -427,20 +463,20 @@ impl<'a> Exporter<'a> {
         let mut opts = opts.clone();
         let started_at = self.clock.now_ms();
         let fetcher = self.fetcher();
-        let (targets, mut summary) = match fetcher.server_targets(guild_id, &opts.range) {
+        let since = opts.since.as_ref().map(|s| &s.mark);
+        let (targets, mut summary) = match fetcher.server_targets(guild_id, &opts.range, since) {
             Ok(found) => found,
             Err(e) => return self.failed(&e.message),
         };
         if !self.progress.cancelled() {
-            let skipping = match summary.no_access {
+            let skipping = match summary.closed.len() {
                 0 => String::new(),
                 n => format!(" (skipping {n} you can't open)"),
             };
             self.progress.note(&format!("Going through {} channels and threads{skipping}...", count(targets.len())));
         }
         let limits = self.limits(&opts, guild_id);
-        let per_target = opts.since.as_ref().and_then(|s| s.mark.channels.clone()).unwrap_or_default();
-        let (kept, reading) = fetcher.server(targets, &mut summary, &opts.range, &limits, &per_target);
+        let (kept, reading) = fetcher.server(targets, &mut summary, &opts.range, &limits, since);
         if let Some(author) = &mut opts.author {
             author.learn_names(self.source, kept.iter().flat_map(|g| &g.messages));
         }
@@ -488,28 +524,31 @@ impl<'a> Exporter<'a> {
             (Format::Html, ExportKind::Files) => html::server_files(out, &summary, &groups, info, look),
             (Format::Json, kind) => json::server(out, list_of(kind), &summary, &groups, info),
         };
-        let outcome = match self.save(&opts, &limits, &all_kept, &base, &what, &body) {
-            Ok(outcome) => outcome,
+        let (outcome, files_missing) = match self.save(&opts, &limits, &all_kept, &base, &what, &body) {
+            Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
 
-        // Everything that existed when this started was looked at (channels are read one after another, so a single
-        // "newest message" could skip a quiet channel's later ones). Channels read later than that, with newer
-        // messages already in this export, remember their own point.
-        let until = opts.range.before.map_or(started_at, |b| b.min(started_at));
-        let up_to_id = prev_id(&ms_to_snowflake(until));
-        let further = |(_, newest): &(&String, &String)| cmp_id(newest, &up_to_id) == Ordering::Greater;
-        let own_points: BTreeMap<String, String> =
-            reading.newest_by_target.iter().filter(further).map(|(id, newest)| (id.clone(), newest.clone())).collect();
+        let scope = guild_scope(guild_id);
+        let own_key = mark_key(&scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref());
+        let prior = opts.since.as_ref().map(|s| &s.mark).or_else(|| marks.0.get(&own_key));
         let mark = ExportMark {
-            up_to_id,
-            channels: Some(own_points),
             at: started_at,
             file: outcome.saved.as_ref().map(|n| self.storage.shown_as(n)),
             count: messages.len(),
             name: opts.author.as_ref().map(|a| a.name.clone()),
+            ..server_mark(&reading, &summary, &opts.range, prior, opts.since.is_some(), started_at)
         };
-        self.remember(marks, &guild_scope(guild_id), &opts, &reading, Some(mark));
+        let complete = !reading.cancelled && (opts.kind() == ExportKind::Messages || !files_missing);
+        let remembered = self.remember(marks, &scope, &opts, complete, Some(mark));
+        // (places without permission are tried again too, but that rarely changes)
+        if remembered
+            && (summary.failed.iter().any(|f| !f.lasting) || summary.unlisted.values().any(|lasting| !lasting))
+        {
+            self.progress.note(
+                "What couldn't be read this time isn't forgotten: the next export with since_last goes back for it.",
+            );
+        }
         outcome
     }
 

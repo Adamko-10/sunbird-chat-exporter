@@ -3,20 +3,21 @@
 //! Reading a whole server: first which channels and threads there are, then their messages, newest first
 //! across all of them.
 
-use crate::context::{Summary, Target};
+use crate::context::{Failed, Summary, Target};
 use crate::date_range::DateRange;
-use crate::fetch::{time_fraction, FetchError, Fetcher, Reading, PAGE};
+use crate::fetch::{time_fraction, FetchError, Fetcher, Reading, Refusal, PAGE};
+use crate::marks::{ExportMark, ALL_THREADS};
 use crate::model::{Channel, LastMessage, Message};
 use crate::select::Limits;
 use crate::text::count;
 use crate::time::{cmp_id, ms_to_snowflake, next_id, parse_iso, snowflake_to_ms};
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
 
 /// channels with their own messages: text, announcement, and the chat inside voice / stage channels
-const MESSAGE_KINDS: [i64; 4] = [0, 5, 2, 13];
+pub(crate) const MESSAGE_KINDS: [i64; 4] = [0, 5, 2, 13];
 /// channels that can have threads: text, announcement, forum, media (the last two only have posts, which are threads)
-const THREAD_PARENT_KINDS: [i64; 4] = [0, 5, 15, 16];
+pub(crate) const THREAD_PARENT_KINDS: [i64; 4] = [0, 5, 15, 16];
 const VOICE_KINDS: [i64; 2] = [2, 13];
 const THREAD_KINDS: [i64; 3] = [10, 11, 12];
 const PRIVATE_THREAD: i64 = 12;
@@ -50,6 +51,10 @@ impl Threads {
         if THREAD_KINDS.contains(&t.kind) && readable.contains(parent.as_str()) {
             self.by_parent.entry(parent).or_default().insert(t.id.clone(), t);
         }
+    }
+
+    fn has(&self, id: &str) -> bool {
+        self.by_parent.values().any(|list| list.contains_key(id))
     }
 
     /// oldest first
@@ -129,7 +134,7 @@ impl Fetcher<'_> {
             if self.source.can_read(c).unwrap_or(true) {
                 readable.push(c.clone());
             } else {
-                summary.no_access += 1;
+                summary.closed.push(c.clone());
             }
         }
         readable.sort_by(|a, b| {
@@ -139,9 +144,73 @@ impl Fetcher<'_> {
         Ok(readable)
     }
 
+    /// Adds the server's active threads
+    fn list_active(&self, guild_id: &str, readable: &HashSet<&str>, threads: &mut Threads, summary: &mut Summary) {
+        match self.ask(|| self.source.active_threads(guild_id)) {
+            Ok((active, joined)) => {
+                threads.joined.extend(joined);
+                active.into_iter().for_each(|t| threads.add(t, readable));
+                summary.listed.insert(ALL_THREADS.into());
+            }
+            Err(e) => {
+                summary.listed.remove(ALL_THREADS);
+                summary.unlisted.insert(ALL_THREADS.into(), e.is_lasting());
+                summary.thread_notes.push(format!(
+                    "couldn't get the list of active threads ({}), only the ones Discord had loaded were read",
+                    e.message
+                ));
+            }
+        }
+        self.pause();
+    }
+
+    /// Adds a channel's older (archived) public threads, back to the ones archived before `after`
+    fn list_archived(
+        &self,
+        c: &Channel,
+        after: Option<i64>,
+        readable: &HashSet<&str>,
+        threads: &mut Threads,
+        summary: &mut Summary,
+    ) {
+        let mut before: Option<String> = None;
+        for _ in 0..MAX_THREAD_PAGES {
+            if self.progress.cancelled() {
+                return;
+            }
+            let page = self.ask(|| self.source.archived_threads(&c.id, before.as_deref()));
+            self.pause();
+            let page = match page {
+                Ok(page) => page,
+                Err(e) => {
+                    let name = c.name.as_deref().unwrap_or(&c.id);
+                    summary.thread_notes.push(format!("#{name}: couldn't list old threads ({})", e.message));
+                    summary.unlisted.insert(c.id.clone(), e.is_lasting());
+                    return;
+                }
+            };
+            let archived_at = page.threads.last().and_then(|t| t.thread_metadata.as_ref()?.archive_timestamp.clone());
+            page.threads.into_iter().for_each(|t| threads.add(t, readable));
+            // threads archived before "from" can't have anything newer than that
+            let too_old = |at: &String| after.is_some_and(|after| parse_iso(at).is_some_and(|at| at < after));
+            before = archived_at.filter(|at| page.has_more && !too_old(at));
+            if before.is_none() {
+                break;
+            }
+        }
+        summary.listed.insert(c.id.clone());
+    }
+
     /// Threads and forum posts: the ones the client knows, the active ones, and older archived public ones.
-    /// Private threads only while they're active and joined.
-    fn find_threads(&self, guild_id: &str, channels: &[Channel], range: &DateRange, summary: &mut Summary) -> Threads {
+    /// Private threads only while they're active and joined, unless the last export still saw them active.
+    fn find_threads(
+        &self,
+        guild_id: &str,
+        channels: &[Channel],
+        range: &DateRange,
+        since: Option<&ExportMark>,
+        summary: &mut Summary,
+    ) -> Threads {
         let readable: HashSet<&str> = channels.iter().map(|c| c.id.as_str()).collect();
         let mut threads = Threads::default();
         for t in channels.iter().flat_map(|c| self.source.known_threads(&c.id)) {
@@ -149,85 +218,108 @@ impl Fetcher<'_> {
             threads.add(t, &readable);
         }
         let parents: Vec<&Channel> = channels.iter().filter(|c| THREAD_PARENT_KINDS.contains(&c.kind)).collect();
-        if parents.is_empty() {
-            return threads;
+        if !parents.is_empty() {
+            self.list_active(guild_id, &readable, &mut threads, summary);
         }
-        match self.ask(|| self.source.active_threads(guild_id)) {
-            Ok((active, joined)) => {
-                threads.joined.extend(joined);
-                active.into_iter().for_each(|t| threads.add(t, &readable));
-            }
-            Err(e) => summary.thread_notes.push(format!(
-                "couldn't get the list of active threads ({}), only the ones Discord had loaded were read",
-                e.message
-            )),
-        }
-        self.pause();
-
         for (i, c) in parents.iter().enumerate() {
-            let mut before: Option<String> = None;
-            for _ in 0..MAX_THREAD_PAGES {
-                if self.progress.cancelled() {
-                    return threads;
-                }
-                let page = self.ask(|| self.source.archived_threads(&c.id, before.as_deref()));
-                self.pause();
-                let page = match page {
-                    Ok(page) => page,
-                    Err(e) => {
-                        let name = c.name.as_deref().unwrap_or(&c.id);
-                        summary.thread_notes.push(format!("#{name}: couldn't list old threads ({})", e.message));
-                        break;
-                    }
-                };
-                let archived_at =
-                    page.threads.last().and_then(|t| t.thread_metadata.as_ref()?.archive_timestamp.clone());
-                page.threads.into_iter().for_each(|t| threads.add(t, &readable));
-                // threads archived before "from" can't have anything newer than that
-                let too_old = |at: &String| range.after.is_some_and(|after| parse_iso(at).is_some_and(|at| at < after));
-                before = archived_at.filter(|at| page.has_more && !too_old(at));
-                if before.is_none() {
-                    break;
-                }
+            if self.progress.cancelled() {
+                break;
             }
+            // how far back this channel's threads can matter (one that was active when the last export ran was archived
+            // after it, so a missing list of active threads doesn't need older ones)
+            let after = since.map_or(range.after, |mark| {
+                let missed = mark.threads_behind.get(&c.id).filter(|id| is_older(id, &mark.up_to_id));
+                snowflake_to_ms(missed.unwrap_or(&mark.up_to_id))
+            });
+            self.list_archived(c, after, &readable, &mut threads, summary);
             let done = (i + 1) as f64 / parents.len() as f64;
             let text = format!("Finding threads... {} of {} channels", i + 1, parents.len());
             self.progress.update(Some(done * FINDING_SHARE), &text);
         }
+        // once more: an archived thread somebody just posted in was in neither list
+        if summary.listed.contains(ALL_THREADS) && !self.progress.cancelled() {
+            self.list_active(guild_id, &readable, &mut threads, summary);
+        }
+
+        // threads the last export couldn't read, and its private ones: they may have been archived since
+        let missed: BTreeSet<&String> =
+            since.into_iter().flat_map(|mark| mark.behind.keys().chain(&mark.private_threads)).collect();
+        for id in missed {
+            if self.progress.cancelled() {
+                break;
+            }
+            let is_closed = summary.closed.iter().any(|c| c.id == *id);
+            if is_closed || readable.contains(id.as_str()) || threads.has(id) {
+                continue;
+            }
+            match self.ask(|| self.source.thread(id)) {
+                Ok(t) => {
+                    threads.joined.insert(id.clone()); // it was read before, or tried
+                    threads.add(t, &readable);
+                }
+                Err(e) if e.kind == Refusal::NotFound => {
+                    summary.settled.insert(id.clone()); // deleted
+                }
+                Err(_) => {}
+            }
+            self.pause();
+        }
+        summary.unfinished = self.progress.cancelled();
         threads
     }
 
-    /// Every channel and thread of a server that can be read, in the order of the channel list
-    pub fn server_targets(&self, guild_id: &str, range: &DateRange) -> Result<(Vec<Target>, Summary), FetchError> {
+    /// Every channel and thread of a server that can be read, in the order of the channel list.
+    /// since = the export to carry on from: threads it missed are looked for further back.
+    pub fn server_targets(
+        &self,
+        guild_id: &str,
+        range: &DateRange,
+        since: Option<&ExportMark>,
+    ) -> Result<(Vec<Target>, Summary), FetchError> {
         let guild_name = self.source.guild_name(guild_id).unwrap_or_else(|| "Unknown server".into());
         let mut summary = Summary { guild_id: guild_id.into(), guild_name, kept: "messages", ..Summary::default() };
         let channels = self.readable_channels(guild_id, &mut summary)?;
-        let mut threads = self.find_threads(guild_id, &channels, range, &mut summary);
+        let mut threads = self.find_threads(guild_id, &channels, range, since, &mut summary);
 
-        let after_id = range.after.map(ms_to_snowflake);
+        let range_start = range.after.map(ms_to_snowflake);
         let before_id = range.before.map(ms_to_snowflake);
         let mut targets = Vec::new();
         for c in channels {
             let name = c.name.clone().unwrap_or_else(|| c.id.clone());
-            for t in threads.of(&c.id) {
-                // old private threads you're not in can't be read; ones started after "to" have nothing in range
-                let hidden = t.kind == PRIVATE_THREAD && !threads.joined.contains(&t.id);
-                let too_new = before_id.as_deref().is_some_and(|b| !is_older(&t.id, b));
-                let too_old = match (&after_id, &t.last_message_id) {
-                    (Some(after), LastMessage::Id(last)) => is_older(last, after),
-                    _ => false,
-                };
-                if !hidden && !too_new && !too_old {
-                    let name = format!("{name} / {}", t.name.as_deref().unwrap_or(&t.id));
-                    let parent_id = Some(c.id.clone());
-                    targets.push(Target { id: t.id, name, kind: t.kind, parent_id, last_message: t.last_message_id });
-                }
-            }
             if MESSAGE_KINDS.contains(&c.kind) {
-                // the channel itself goes before its threads
-                let at = targets.iter().position(|t| t.parent_id.as_ref() == Some(&c.id)).unwrap_or(targets.len());
-                let own = Target { id: c.id, name, kind: c.kind, parent_id: None, last_message: c.last_message_id };
-                targets.insert(at, own);
+                targets.push(Target {
+                    id: c.id.clone(),
+                    name: name.clone(),
+                    kind: c.kind,
+                    parent_id: None,
+                    last_message: c.last_message_id,
+                });
+            }
+            for t in threads.of(&c.id) {
+                if t.kind == PRIVATE_THREAD {
+                    // old private threads you're not in can't be read
+                    if !threads.joined.contains(&t.id) {
+                        continue;
+                    }
+                    let archived = t.thread_metadata.as_ref().is_some_and(|m| m.archived);
+                    if !archived || before_id.is_some() {
+                        summary.private_threads.push(t.id.clone());
+                    }
+                }
+                // started after "to": nothing in range
+                if before_id.as_deref().is_some_and(|b| !is_older(&t.id, b)) {
+                    continue;
+                }
+                let after_id = since.map(|m| next_id(m.covered_to(&t.id, Some(&c.id)))).or_else(|| range_start.clone());
+                if let (Some(after), LastMessage::Id(last)) = (&after_id, &t.last_message_id) {
+                    if is_older(last, after) {
+                        summary.settled.insert(t.id);
+                        continue;
+                    }
+                }
+                let name = format!("{name} / {}", t.name.as_deref().unwrap_or(&t.id));
+                let parent_id = Some(c.id.clone());
+                targets.push(Target { id: t.id, name, kind: t.kind, parent_id, last_message: t.last_message_id });
             }
         }
         Ok((targets, summary))
@@ -251,8 +343,9 @@ impl Fetcher<'_> {
                 }
             }
             Err(e) => {
-                let why = if e.forbidden { "no permission".to_string() } else { e.message };
-                summary.failed.push((target.clone(), why));
+                let lasting = e.is_lasting();
+                let why = if e.kind == Refusal::Forbidden { "no permission".to_string() } else { e.message };
+                summary.failed.push(Failed { target: target.clone(), why, lasting });
                 c.done = true;
             }
         }
@@ -262,16 +355,16 @@ impl Fetcher<'_> {
     /// Reads many channels at once, newest messages first across all of them, so "Max messages" keeps the newest
     /// ones of the whole server. A channel is only read once its newest message could still make the cut, so quiet
     /// or old channels cost nothing when the limit is reached early.
-    /// per_target: where the last export ended in channels it had read further than the rest.
+    /// since = the export to carry on from: every channel is read back to where that one covered it.
     pub fn server(
         &self,
         targets: Vec<Target>,
         summary: &mut Summary,
         range: &DateRange,
         limits: &Limits,
-        per_target: &BTreeMap<String, String>,
+        since: Option<&ExportMark>,
     ) -> (Vec<KeptGroup>, Reading) {
-        let mut reading = Reading::default();
+        let mut reading = Reading { cancelled: summary.unfinished, ..Reading::default() };
         let mut kept: Vec<Vec<Message>> = targets.iter().map(|_| Vec::new()).collect();
         let max = limits.max.unwrap_or(usize::MAX);
         let start_before = self.start_before(range);
@@ -282,9 +375,9 @@ impl Fetcher<'_> {
 
         let mut heap = BinaryHeap::new();
         for (index, t) in targets.iter().enumerate() {
-            // "from", or right after where the last export ended there, whichever is later
-            let own = per_target.get(&t.id).map(|id| next_id(id));
-            let min_id = own.into_iter().chain(base_min.clone()).max_by(|a, b| cmp_id(a, b));
+            // "from", or right after where the last export ended there
+            let min_id =
+                since.map(|m| next_id(m.covered_to(&t.id, t.parent_id.as_deref()))).or_else(|| base_min.clone());
             let guess = match &t.last_message {
                 LastMessage::Never => None,
                 LastMessage::Unknown => Some(TOP),
@@ -305,7 +398,7 @@ impl Fetcher<'_> {
 
         while total < max {
             if self.progress.cancelled() {
-                reading.cancelled = !heap.is_empty();
+                reading.cancelled |= !heap.is_empty();
                 break;
             }
             let Some(Ranked { cursor: mut c, .. }) = heap.pop() else { break };
@@ -325,6 +418,7 @@ impl Fetcher<'_> {
             // this channel's newest message is the newest one left anywhere: take it, and the ones
             // after it that are still newer than anything the other channels can give
             let next = heap.peek().map(|r| r.bound.clone());
+            let had = total;
             while total < max {
                 let Some(first) = c.buf.front() else { break };
                 if next.as_deref().is_some_and(|next| is_older(&first.id, next)) {
@@ -342,6 +436,10 @@ impl Fetcher<'_> {
                     kept[c.index].push(m);
                     total += 1;
                 }
+            }
+            if total > had {
+                // (messages come newest first across all channels)
+                reading.oldest_kept = kept[c.index].last().map(|m| m.id.clone());
             }
             if c.buf.is_empty() && c.done {
                 channels_done += 1;

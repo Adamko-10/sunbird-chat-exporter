@@ -169,4 +169,9 @@ impl Source for MemorySource {
     fn archived_threads(&self, channel_id: &str, _before: Option<&str>) -> Result<ThreadPage, SourceError> {
         Ok(ThreadPage { threads: self.list(self.archived.get(channel_id)), has_more: false })
     }
+
+    fn thread(&self, id: &str) -> Result<Channel, SourceError> {
+        let found = self.threads.iter().find(|t| t.id == id).cloned();
+        found.ok_or(SourceError::Http { status: 404, message: "Unknown Channel".into() })
+    }
 }

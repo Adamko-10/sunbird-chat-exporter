@@ -23,7 +23,8 @@ late.gif (4 B)
   saved as: 2026-12-01 19.00.00 tin_whistle - late.gif
 
 ==============================================================
-Also searched, no files found: #📢・news, #Kitchen Table, #build-log, #quiet-corner, #half-locked
+Also searched, no files found: #📢・news, #Kitchen Table, #build-log, #quiet-corner
 Skipped 1 channel you can't open.
+Couldn't read #half-locked: no permission.
 1 file (4 B) in 1 message from 1 channel
 ==============================================================

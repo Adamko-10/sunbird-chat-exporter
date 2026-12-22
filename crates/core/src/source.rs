@@ -72,13 +72,18 @@ pub trait Source: Names {
     fn known_threads(&self, _channel_id: &str) -> Vec<Channel> {
         Vec::new()
     }
-    /// The server's active threads, and the ids of the ones you joined
+    /// The server's active threads, and the ids of the ones you joined. An empty list means there are none, and the
+    /// export is remembered like that; a client that can't list them has to say so.
     fn active_threads(&self, _guild_id: &str) -> Result<(Vec<Channel>, Vec<String>), SourceError> {
-        Ok((Vec::new(), Vec::new()))
+        Err(SourceError::Unsupported("this client can't list them".into()))
     }
     /// Older public threads of a channel, newest archived first, all archived before `before` when it's given
     fn archived_threads(&self, _channel_id: &str, _before: Option<&str>) -> Result<ThreadPage, SourceError> {
-        Ok(ThreadPage::default())
+        Err(SourceError::Unsupported("this client can't list them".into()))
+    }
+    /// One thread by its id, also when it's archived or private; HTTP 404 when it was deleted
+    fn thread(&self, _id: &str) -> Result<Channel, SourceError> {
+        Err(SourceError::Unsupported("this client can't look up a single thread".into()))
     }
 }
 

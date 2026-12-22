@@ -46,8 +46,10 @@ pub fn allowed_url(url: &str) -> bool {
 /// Why one file didn't make it
 enum Failure {
     Cancelled,
-    /// just this file
+    /// just this file, although it could work another time
     File(String),
+    /// just this file, and another try won't help (deleted, too big...)
+    Gone(String),
     /// nothing else can work either (drive full...)
     Fatal(String),
 }
@@ -64,14 +66,22 @@ impl From<ZipError> for Problem {
     }
 }
 
-/// How long to wait before the next try; None when trying again won't help
+/// Could the same download work at another time?
+fn can_retry(e: &SourceError) -> bool {
+    matches!(
+        e,
+        SourceError::RateLimited { .. }
+            | SourceError::Network(_)
+            | SourceError::Http { status: 408 | 425 | 429 | 500.., .. }
+    )
+}
+
+/// How long to wait before the next try; None when that was the last one
 fn retry_wait(e: &SourceError, attempt: usize) -> Option<u64> {
-    let usual = RETRY_WAITS_MS.get(attempt - 1).copied()?;
+    let usual = RETRY_WAITS_MS.get(attempt - 1).copied().filter(|_| can_retry(e))?;
     match e {
-        SourceError::RateLimited { retry_after_ms: 0 } | SourceError::Network(_) => Some(usual),
-        SourceError::RateLimited { retry_after_ms } => Some((*retry_after_ms).min(MAX_WAIT_MS)),
-        SourceError::Http { status: 408 | 425 | 429 | 500.., .. } => Some(usual),
-        _ => None,
+        SourceError::RateLimited { retry_after_ms } if *retry_after_ms > 0 => Some((*retry_after_ms).min(MAX_WAIT_MS)),
+        _ => Some(usual),
     }
 }
 
@@ -95,7 +105,7 @@ fn describe_zip(e: ZipError) -> Failure {
     match e {
         ZipError::Io(e) if e.kind() == io::ErrorKind::StorageFull => Failure::Fatal("the drive is full".into()),
         ZipError::Io(e) => Failure::Fatal(format!("couldn't write to the zip ({e})")),
-        other => Failure::File(other.to_string()),
+        other => Failure::Gone(other.to_string()),
     }
 }
 
@@ -104,6 +114,8 @@ pub struct Downloaded {
     pub text: String,
     pub ok: bool,
     pub zips: Vec<String>,
+    /// files aren't in the zip that could be another time (cancelled, connection, full drive)
+    pub missing: bool,
 }
 
 pub struct Downloader<'a> {
@@ -150,7 +162,7 @@ impl Downloader<'_> {
 
     fn fetch(&self, zip: &mut ZipWriter, file: &PlannedFile, name: &str) -> Result<u64, Failure> {
         if !allowed_url(&file.url) {
-            return Err(Failure::File("skipped for safety: not a link to Discord's own file servers".into()));
+            return Err(Failure::Gone("skipped for safety: not a link to Discord's own file servers".into()));
         }
         let mut attempt = 1;
         loop {
@@ -160,7 +172,8 @@ impl Downloader<'_> {
                 Err(Problem::Zip(e)) => return Err(describe_zip(e)),
                 Err(Problem::Source(e)) => match retry_wait(&e, attempt) {
                     Some(ms) => self.wait(ms),
-                    None => return Err(Failure::File(describe(&e, attempt))),
+                    None if can_retry(&e) => return Err(Failure::File(describe(&e, attempt))),
+                    None => return Err(Failure::Gone(describe(&e, attempt))),
                 },
             }
             if self.progress.cancelled() {
@@ -190,14 +203,17 @@ impl Downloader<'_> {
         let (mut saved, mut saved_bytes) = (0, 0u64);
         // set when something stops all further downloads: for the list of missing files, and for the message
         let mut stopped: Option<(String, String)> = None;
+        let mut missing = false;
 
         for (i, file) in list.iter().enumerate() {
             if let Some((why, _)) = &stopped {
                 failed.push((file, why.clone()));
+                missing = true;
                 continue;
             }
             if self.progress.cancelled() {
                 failed.push((file, CANCELLED.into()));
+                missing = true;
                 continue;
             }
             // stop while there is still room left, instead of filling the drive to the brim
@@ -206,17 +222,20 @@ impl Downloader<'_> {
                 let note = format!(" because the drive is almost full (only {} left)", fmt_size(free));
                 failed.push((file, format!("not downloaded: {why}")));
                 stopped = Some((format!("not downloaded: {why}"), note));
+                missing = true;
                 continue;
             }
             // the plan's names are already safe and different; this only guards against surprises
             let name = unique_zip_name(&file.name, &mut names);
-            match self.fetch(&mut zip, file, &name) {
+            let fetched = self.fetch(&mut zip, file, &name);
+            missing |= !matches!(fetched, Ok(_) | Err(Failure::Gone(_)));
+            match fetched {
                 Ok(bytes) => {
                     saved += 1;
                     saved_bytes += bytes;
                 }
                 Err(Failure::Cancelled) => failed.push((file, CANCELLED.into())),
-                Err(Failure::File(why)) => failed.push((file, why)),
+                Err(Failure::File(why) | Failure::Gone(why)) => failed.push((file, why)),
                 Err(Failure::Fatal(why)) => {
                     stopped = Some((format!("not downloaded: {why}"), format!(" (downloading stopped: {why})")));
                     failed.push((file, why));
@@ -233,6 +252,7 @@ impl Downloader<'_> {
             Ok(zips) => (zips, None),
             Err(e) => (Vec::new(), Some(e.to_string())),
         };
+        missing |= saved > 0 && zips.is_empty();
 
         if zips.is_empty() || saved == 0 {
             let first = failed.first().map(|(_, why)| why.trim_start_matches("not downloaded: ").to_string());
@@ -242,7 +262,7 @@ impl Downloader<'_> {
             } else {
                 format!("None of the {} files could be downloaded{why}. The messages are saved.", count(list.len()))
             };
-            return Downloaded { text, ok: false, zips };
+            return Downloaded { text, ok: false, zips, missing };
         }
 
         let first = self.storage.shown_as(&zips[0]);
@@ -262,7 +282,7 @@ impl Downloader<'_> {
             let list = if list_saved { ", the list is inside the zip." } else { "." };
             text += &format!(" {} {were} saved{because}{list}", count(failed.len()));
         }
-        Downloaded { text, ok: true, zips }
+        Downloaded { text, ok: true, zips, missing }
     }
 
     fn add_missing_list(

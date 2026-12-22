@@ -8,7 +8,7 @@ use crate::model::{Channel, LastMessage, Message, Recipient};
 use crate::source::Names;
 use crate::text::{count_of, filled};
 use crate::time::{Clock, Locale};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// How things are written down: time zone, language, names, pictures
 #[derive(Clone, Copy)]
@@ -116,6 +116,15 @@ pub struct Target {
     pub last_message: LastMessage,
 }
 
+/// A channel that couldn't be read
+#[derive(Clone, Debug, PartialEq)]
+pub struct Failed {
+    pub target: Target,
+    pub why: String,
+    /// no permission: trying again soon is unlikely to help
+    pub lasting: bool,
+}
+
 /// What a whole-server export went through, for the notes and the file's header
 #[derive(Clone, Debug, Default)]
 pub struct Summary {
@@ -123,9 +132,19 @@ pub struct Summary {
     pub guild_name: String,
     pub searched: Vec<Target>,
     /// channels that can't be opened, skipped
-    pub no_access: usize,
-    /// channels that failed while reading, with why
-    pub failed: Vec<(Target, String)>,
+    pub closed: Vec<Channel>,
+    /// channels that failed while reading
+    pub failed: Vec<Failed>,
+    /// channels whose old threads were all listed (back to where that was needed); ALL_THREADS for the active ones
+    pub listed: HashSet<String>,
+    /// the same for lists that didn't load, and whether trying again soon is unlikely to help
+    pub unlisted: BTreeMap<String, bool>,
+    /// threads there was nothing to read in (nothing new, or deleted), so they aren't in `searched`
+    pub settled: HashSet<String>,
+    /// active private threads: once archived they're in no list, so the next export has to ask for them by id
+    pub private_threads: Vec<String>,
+    /// cancelled before all threads were found
+    pub unfinished: bool,
     /// problems listing threads
     pub thread_notes: Vec<String>,
     /// set when "Max messages" cut the export short: how many were kept
@@ -150,11 +169,11 @@ impl Summary {
                 "Stopped at {what} (your \"Max messages\" setting), so only the newest ones are in here."
             ));
         }
-        if self.no_access > 0 {
-            let s = if self.no_access == 1 { "" } else { "s" };
-            lines.push(format!("Skipped {} channel{s} you can't open.", self.no_access));
+        if !self.closed.is_empty() {
+            let s = if self.closed.len() == 1 { "" } else { "s" };
+            lines.push(format!("Skipped {} channel{s} you can't open.", self.closed.len()));
         }
-        lines.extend(self.failed.iter().map(|(t, why)| format!("Couldn't read #{}: {why}.", t.name)));
+        lines.extend(self.failed.iter().map(|f| format!("Couldn't read #{}: {}.", f.target.name, f.why)));
         lines.extend(self.thread_notes.iter().map(|n| format!("Threads: {n}.")));
         lines
     }
@@ -162,7 +181,7 @@ impl Summary {
     /// Channels and threads that were searched but gave nothing
     pub fn empty_targets(&self, groups: &[Group]) -> Vec<&Target> {
         let mut skip: HashSet<&str> = groups.iter().map(|g| g.target.id.as_str()).collect();
-        skip.extend(self.failed.iter().map(|(t, _)| t.id.as_str()));
+        skip.extend(self.failed.iter().map(|f| f.target.id.as_str()));
         self.searched.iter().filter(|t| !skip.contains(t.id.as_str())).collect()
     }
 

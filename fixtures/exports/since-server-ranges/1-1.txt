@@ -1,0 +1,320 @@
+==============================================================
+Guild: Paper Lantern Club
+Channels: all channels and threads you can read (10 searched, 8 in this export)
+Before: 10/2/26, 12:00 AM
+==============================================================
+
+Channels in this file (search for "### #name" to jump to one):
+  #general (17 message(s))
+  #general / surprise party (1 message(s))
+  #general / which glue? (1 message(s))
+  #📢・news (16 message(s))
+  #Kitchen Table (1 message(s))
+  #build-log (1 message(s))
+  #questions / Old: rice paper (1 message(s))
+  #questions / How do I fold a star (1 message(s))
+
+
+##############################################################
+##############################################################
+###
+### #general
+### 17 message(s)
+###
+##############################################################
+##############################################################
+
+[9/14/26, 10:00 AM] marigold_fox
+Morning! **Bold**, *thin*, __under__, ~~gone~~ and ||secret||
+
+
+[9/14/26, 10:02 AM] marigold_fox
+second one, grouped
+with a line
+> quoted words
+# Big
+-# tiny
+
+
+[9/14/26, 10:09 AM] marigold_fox
+not grouped anymore? <@731419508736000003> <@!1017705922560000006> <@551312739532800002> <@&1335550279680000007> <#1335187900203008012> <#123> <t:1789372800:R>
+
+
+[9/14/26, 11:59 PM] old_kettle#4821
+links: https://example.com/a. (see https://example.org/wiki/Foo_(bar)) and <https://example.net/x?y=1&z=2>
+
+
+[9/15/26, 2:00 AM] BeaconBot#0042
+
+
+{Embed}
+CI & co
+https://ci.example.com/12
+Build #12
+All **green**, see https://ci.example.com/12/log
+Time
+3m `12`s
+https://field.example.com/1
+https://proxy.example.com/t.png
+footer https://foot.example.com
+
+{Embed}
+https://img.example.com/i.png
+https://img.example.com/i.png
+
+{Embed}
+https://gif.example.com/v
+https://gif.example.com/v.png
+
+
+[9/15/26, 11:00 AM] tin_whistle
+
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600029/lantern%20(1).png?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600030/Za%C5%BC%C3%B3%C5%82%C4%87%20g%C4%99%C5%9Bl%C4%85.pdf?ex=1&is=2&hm=3
+
+
+[9/15/26, 11:01 AM] marigold_fox
+same picture
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600032/lantern%20(1).png?ex=1&is=2&hm=3
+
+
+[9/15/26, 11:02 AM] marigold_fox
+clip and a missing one
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600034/clip.mp4?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600035/lost.zip?ex=1&is=2&hm=3
+
+
+[9/15/26, 11:03 AM] old_kettle#4821
+answering
+
+
+[9/15/26, 11:04 AM] old_kettle#4821
+answering a ghost
+
+
+[9/15/26, 12:00 PM] pebble_left
+Joined the server.
+
+
+[9/15/26, 12:01 PM] marigold_fox
+Pinned a message.
+
+
+[9/15/26, 12:02 PM] marigold_fox
+Started a thread: which glue?
+
+
+[9/15/26, 1:00 PM] tin_whistle
+forwarded text https://fwd.example.com/a_b
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600042/fwd.txt?ex=1&is=2&hm=3
+
+
+[9/15/26, 2:00 PM] tin_whistle (pinned)
+stickers + reactions <a:wave_hi:111222333444555666> <:lamp:111222333444555667>
+
+{Stickers}
+https://media.discordapp.net/stickers/900.png
+https://media.discordapp.net/stickers/901.gif
+https://media.discordapp.net/stickers/902.json
+
+{Reactions}
+🏮 (3) lamp null (2)
+
+[9/15/26, 2:30 PM] marigold_fox
+
+
+{Poll}
+Red or gold?
+- Red (0)
+- Gold & more (4)
+
+
+[9/15/26, 2:31 PM] marigold_fox
+```js
+const a = 1 < 2;
+```
+and `in <b> line`, [masked](https://masked.example.com/p) **https://bold.example.com**
+
+
+
+##############################################################
+##############################################################
+###
+### #general / surprise party
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[8/1/26, 11:30 AM] marigold_fox
+cake
+
+
+
+##############################################################
+##############################################################
+###
+### #general / which glue?
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[8/20/26, 11:05 AM] tin_whistle
+wheat paste
+
+
+
+##############################################################
+##############################################################
+###
+### #📢・news
+### 16 message(s)
+###
+##############################################################
+##############################################################
+
+[10/1/26, 8:04 AM] tin_whistle
+string gold red https://news.example.com/0
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600049/page%200.txt?ex=1&is=2&hm=3
+
+
+[10/1/26, 9:02 AM] old_kettle#4821
+fold string candle wick candle
+
+
+[10/1/26, 10:02 AM] old_kettle#4821
+bamboo bamboo glue paper wick candle
+
+
+[10/1/26, 11:07 AM] tin_whistle
+glue candle glue gold wind
+
+
+[10/1/26, 12:01 PM] marigold_fox
+candle red red bamboo
+
+
+[10/1/26, 1:10 PM] tin_whistle
+glue
+
+
+[10/1/26, 2:01 PM] tin_whistle
+bamboo string wind paper
+
+
+[10/1/26, 3:00 PM] marigold_fox
+string gold glue wick
+
+
+[10/1/26, 4:00 PM] old_kettle#4821
+string paper bamboo string
+
+
+[10/1/26, 5:10 PM] tin_whistle
+bamboo bamboo bamboo fold wick string https://news.example.com/9
+
+
+[10/1/26, 6:13 PM] old_kettle#4821
+candle fold candle paper
+
+
+[10/1/26, 7:01 PM] old_kettle#4821
+wind
+
+
+[10/1/26, 8:06 PM] old_kettle#4821
+glue glue glue
+
+
+[10/1/26, 9:03 PM] tin_whistle
+fold wind gold paper wind
+
+
+[10/1/26, 10:05 PM] old_kettle#4821
+glue red
+
+
+[10/1/26, 11:11 PM] marigold_fox
+paper gold candle gold red
+
+
+
+##############################################################
+##############################################################
+###
+### #Kitchen Table
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[9/20/26, 8:00 PM] tin_whistle
+voice chat text
+
+
+
+##############################################################
+##############################################################
+###
+### #build-log
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[9/18/26, 9:00 AM] marigold_fox
+day one
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600286/CON.txt?ex=1&is=2&hm=3
+https://cdn.discordapp.com/attachments/1/1544134695321600287/noext?ex=1&is=2&hm=3
+
+
+
+##############################################################
+##############################################################
+###
+### #questions / Old: rice paper
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[5/1/25, 11:05 AM] pebble_left
+old thread message
+
+
+
+##############################################################
+##############################################################
+###
+### #questions / How do I fold a star
+### 1 message(s)
+###
+##############################################################
+##############################################################
+
+[7/1/26, 11:01 AM] old_kettle#4821
+like this:
+
+{Attachments}
+https://cdn.discordapp.com/attachments/1/1544134695321600292/star.webp?ex=1&is=2&hm=3
+
+
+==============================================================
+Also searched, nothing found: #quiet-corner
+Skipped 1 channel you can't open.
+Couldn't read #half-locked: no permission.
+Exported 39 message(s) from 8 channel(s)
+==============================================================
