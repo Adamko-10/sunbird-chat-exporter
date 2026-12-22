@@ -106,10 +106,7 @@ impl Fetcher<'_> {
     }
 
     /// Asks, waiting out rate limits and trying again after hiccups
-    pub(crate) async fn ask<'f, T>(
-        &self,
-        get: impl Fn() -> Later<'f, Result<T, SourceError>>,
-    ) -> Result<T, FetchError> {
+    pub async fn ask<'f, T>(&self, get: impl Fn() -> Later<'f, Result<T, SourceError>>) -> Result<T, FetchError> {
         let failed = |message: String, kind| Err(FetchError { message, kind });
         let mut reached = false;
         let give_up_early = self.keep_partial && self.lost.get();

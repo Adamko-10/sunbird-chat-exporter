@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
 members = ["crates/core", "crates/desktop"]
+# the plugin for Sunbird needs Sunbird's source next to this folder; everything else builds without it
+exclude = ["crates/sunbird"]
 
 [workspace.package]
 version = "0.1.0"

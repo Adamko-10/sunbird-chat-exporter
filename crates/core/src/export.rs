@@ -147,6 +147,15 @@ pub struct Outcome {
     /// the export's name in the storage, when there was something to save
     pub saved: Option<String>,
     pub zips: Vec<String>,
+    /// what was saved: "12,400 messages"
+    pub what: String,
+    /// files people sent that are in the zip now, and how many should be
+    pub files_saved: usize,
+    pub files_wanted: usize,
+    /// channels and threads that failed while reading (not the ones that can't be opened)
+    pub unread: usize,
+    /// the user stopped it, or Discord couldn't be reached anymore: the messages aren't complete
+    pub cut_short: bool,
 }
 
 impl Outcome {
@@ -223,7 +232,8 @@ impl<'a> AsyncExporter<'a> {
         }
     }
 
-    fn fetcher(&self) -> Fetcher<'a> {
+    /// for requests of the client's own, with the same patience
+    pub fn fetcher(&self) -> Fetcher<'a> {
         Fetcher {
             source: self.source,
             progress: self.progress,
@@ -413,7 +423,14 @@ impl<'a> AsyncExporter<'a> {
         let name = format!("{base}{}", format.extension());
         let name = self.write_file(&name, content, opts.kind(), format, &info).await?;
         self.progress.note(&format!("Saved {what} to `{}`", self.storage.shown_as(&name)));
-        let mut outcome = Outcome { text: format!("Saved {what}"), ok: true, saved: Some(name), zips: Vec::new() };
+        let mut outcome = Outcome {
+            text: format!("Saved {what}"),
+            ok: true,
+            saved: Some(name),
+            what: what.to_string(),
+            files_wanted: plan.as_ref().map_or(0, |p| p.files.len()),
+            ..Outcome::default()
+        };
 
         if let (Some(plan), Some(name)) = (&plan, &outcome.saved) {
             if plan.duplicates > 0 {
@@ -425,7 +442,8 @@ impl<'a> AsyncExporter<'a> {
             let done = Downloader { source, progress, storage, look, limits }.run(plan, name).await;
             self.progress.note(&done.text);
             files_missing = done.missing;
-            outcome = Outcome { text: done.text.replace('`', ""), ok: done.ok, zips: done.zips, ..outcome };
+            let text = done.text.replace('`', "");
+            outcome = Outcome { text, ok: done.ok, zips: done.zips, files_saved: done.saved, ..outcome };
         }
         Ok((outcome, files_missing))
     }
@@ -549,10 +567,11 @@ impl<'a> AsyncExporter<'a> {
         };
         let base = self.file_base(&place, &opts);
         let content = Content::Chat(channel, &messages);
-        let (outcome, files_missing) = match self.save(&opts, &limits, &kept, &base, &what, content).await {
+        let (mut outcome, files_missing) = match self.save(&opts, &limits, &kept, &base, &what, content).await {
             Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
+        outcome.cut_short = reading.cancelled || reading.broken_off;
         // the next "since last export" carries on right after the newest message looked at
         let mark = reading.newest_id.clone().map(|up_to_id| ExportMark {
             up_to_id,
@@ -663,10 +682,12 @@ impl<'a> AsyncExporter<'a> {
         };
         let base = self.file_base(&place, &opts);
         let content = Content::Server(&summary, &groups);
-        let (outcome, files_missing) = match self.save(&opts, &limits, &all_kept, &base, &what, content).await {
+        let (mut outcome, files_missing) = match self.save(&opts, &limits, &all_kept, &base, &what, content).await {
             Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
+
+        (outcome.cut_short, outcome.unread) = (reading.cancelled, summary.failed.len());
 
         let scope = guild_scope(guild_id);
         let own_key = mark_key(&scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref());

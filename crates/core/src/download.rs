@@ -113,6 +113,8 @@ pub struct Downloaded {
     pub text: String,
     pub ok: bool,
     pub zips: Vec<String>,
+    /// how many files are in them
+    pub saved: usize,
     /// files aren't in the zip that could be another time (cancelled, connection, full drive)
     pub missing: bool,
 }
@@ -307,13 +309,13 @@ impl Downloader<'_> {
             } else {
                 format!("None of the {} files could be downloaded{why}. The messages are saved.", count(list.len()))
             };
-            return Downloaded { text, ok: false, zips, missing };
+            return Downloaded { text, ok: false, zips, saved: 0, missing };
         }
         if let Some(why) = zip_error {
             let text = format!(
                 "The last zip couldn't be finished ({why}), so the files in it may not open. The messages are saved."
             );
-            return Downloaded { text, ok: false, zips, missing };
+            return Downloaded { text, ok: false, zips, saved, missing };
         }
 
         let first = self.storage.shown_as(&zips[0]);
@@ -333,7 +335,7 @@ impl Downloader<'_> {
             let list = if list_saved { ", the list is inside the zip." } else { "." };
             text += &format!(" {} {were} saved{because}{list}", count(failed.len()));
         }
-        Downloaded { text, ok: true, zips, missing }
+        Downloaded { text, ok: true, zips, saved, missing }
     }
 
     async fn add_missing_list(
