@@ -109,7 +109,8 @@ ChatExporter is **GPL-3.0-or-later**, this plugin's own source included.
 The plugin is built with Sunbird's SDK, which is under the **EUPL 1.2**. The EUPL allows passing on a work made of both under one of the licenses it
 names as compatible (its article 5 and appendix), and GPL version 3 is one of them. So the finished file `chat-exporter.wasm`, which has parts of the SDK
 in it, is passed on under **GPL version 3**. Sunbird's SDK on its own stays under the EUPL: copyright its authors,
-[github.com/sunbird-tools](https://github.com/sunbird-tools), text of the license in Sunbird's `LICENSE` file. No code of Sunbird's own plugins is used.
-(That's our reading of the licenses, not a lawyer's.)
+[github.com/sunbird-tools](https://github.com/sunbird-tools), with the text of the license in `SUNBIRD-SDK-LICENSE.txt`. No code of Sunbird's own plugins
+is used. The smaller Rust packages in it (serde, wit-bindgen and others) are under MIT, Apache 2.0 and similar licenses, which fit the GPL version 3.
+(That's our reading of the licenses, not a lawyer's.) Whoever passes the file on has to offer this source with it.
 
 Made by [Adamko-10](https://github.com/Adamko-10), written together with Claude (Anthropic's AI). Not made or checked by Discord or by Sunbird's authors.

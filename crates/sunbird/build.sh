@@ -6,7 +6,11 @@ set -e
 cd "$(dirname "$0")"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
 JOBS="${JOBS:-2}"
-$LOCK cargo build -j "$JOBS" --release --target wasm32-unknown-unknown
+# Rust writes the places of source files into programs, and with them the name of the PC's user. They're cut off here;
+# "pack" refuses a file that still has one.
+native() { if command -v cygpath > /dev/null; then cygpath -w "$1"; else echo "$1"; fi; }
+CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$(native "$HOME")=home"$'\x1f'"--remap-path-prefix=$(native "$(cd ../.. && pwd)")=chat-exporter-rs" \
+    $LOCK cargo build -j "$JOBS" --release --target wasm32-unknown-unknown
 $LOCK cargo build -j "$JOBS" --release --manifest-path test-host/stand-in/Cargo.toml
 $LOCK cargo build -j "$JOBS" --release --manifest-path test-host/Cargo.toml
 HOST="$CARGO_TARGET_DIR/release/chat-exporter-test-host.exe"

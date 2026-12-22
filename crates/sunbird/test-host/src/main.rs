@@ -23,6 +23,10 @@ fn pack(module: &Path, out: &Path) {
         .expect("a module made with Sunbird's SDK");
     let manifest = b"\"author\":\"Adamko-10\"";
     assert!(component.windows(manifest.len()).any(|w| w == manifest), "Sunbird's information about the plugin is lost");
+    for private in [&b"Users\\"[..], b"Users/", b"/home/"] {
+        let found = component.windows(private.len()).any(|w| w == private);
+        assert!(!found, "a folder's name from this PC is in the plugin: build it with build.sh");
+    }
     std::fs::write(out, &component).expect("a place for the packed plugin");
     println!("{}: {} KB", out.display(), component.len() / 1024);
 }
