@@ -431,7 +431,8 @@ fn what_was_read_is_kept_whatever_ends_it() {
     let (done, _, _) = run(true, 0);
     assert!(!done.ok && done.saved.is_none(), "nothing was read, so nothing is saved");
 
-    let cases: [(fn(usize) -> SourceError, usize, &str); 4] = [
+    type Says = fn(usize) -> SourceError;
+    let cases: [(Says, usize, &str); 4] = [
         (|_| status(503), 20, "didn't give out more messages (Too many failed attempts, giving up (HTTP 503))"),
         // one answer, then the connection is gone too
         (|n| if n == 1 { status(502) } else { no_network(n) }, 20, "(HTTP 502)"),
