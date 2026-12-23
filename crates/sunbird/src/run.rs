@@ -6,7 +6,7 @@ use crate::discord::Discord;
 use crate::host::{Host, HostClock, HostFolder};
 use crate::progress::{Panel, Report, Shown};
 use crate::remembered::{self, Place};
-use crate::saving::Saving;
+use crate::saving::{Saving, WHERE_IT_IS};
 use chat_exporter_core::context::plain_channel_name;
 use chat_exporter_core::engine::AsyncSource;
 use chat_exporter_core::export::{AsyncExporter, Format, Settings};
@@ -25,6 +25,9 @@ const MAX_DELAY_MS: u32 = 60_000;
 const CATEGORY: i64 = 4;
 /// forums and media channels only have posts, which are threads
 const ONLY_POSTS: [i64; 2] = [15, 16];
+
+/// A normal export counts as soon as all its messages are saved
+const FILES_STAY_MISSING: &str = "All messages are saved, so this counts as your last export, although files are missing. since_last won't bring those: export everything again to get them.";
 
 /// The settings page
 #[derive(Clone, Debug, PartialEq)]
@@ -208,6 +211,9 @@ pub async fn run(host: &dyn Host, job: &Job, options: &Options, cancel: &Cell<bo
     };
     let mut remembered_it = true;
     if marks != before {
+        if outcome.files_missing {
+            shown.note(FILES_STAY_MISSING);
+        }
         shown.say("Almost done...");
         remembered_it = can_remember && remembered::save(host, user, &marks).await;
         if !remembered_it {
@@ -221,7 +227,7 @@ pub async fn run(host: &dyn Host, job: &Job, options: &Options, cancel: &Cell<bo
     let folder = storage.folder();
     if let Some(folder) = folder.as_ref().filter(|_| options.open_folder && outcome.saved.is_some()) {
         if folder.show().await.is_err() {
-            shown.note("The folder couldn't be opened. It's in Sunbird's folder, under \"exports\".");
+            shown.note(&format!("The folder couldn't be opened. {WHERE_IT_IS}"));
         }
     }
     Ended { report: Report::of(name, &outcome, shown.notes(), remembered_it), folder }

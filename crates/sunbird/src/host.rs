@@ -28,6 +28,8 @@ pub enum NoPiece {
     /// more than Sunbird hands over at once (64 MB)
     TooLarge,
     Timeout,
+    /// Sunbird refuses the address, or the server sent the request on to one that isn't allowed
+    Refused,
     Other(String),
 }
 
@@ -60,6 +62,8 @@ pub trait Host {
     /// the account in front, which requests go out as
     fn current_user(&self) -> Option<u64>;
     fn sleep(&self, ms: u32) -> Later<'_, ()>;
+    /// Is there hardly any memory left for this plugin?
+    fn memory_full(&self) -> bool;
     /// Asks Discord's API: status and text
     fn get(&self, path: String) -> Later<'_, Result<(u16, String), NoAnswer>>;
     /// Asks a file server for the bytes from..to (to not included)

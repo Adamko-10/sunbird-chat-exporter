@@ -10,6 +10,7 @@ mod scenarios;
 #[path = "../../tests/world/mod.rs"]
 mod world;
 
+use scenarios::When;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::{Duration, Instant};
@@ -36,8 +37,8 @@ fn run_all(args: &[String]) -> ExitCode {
     let mut failed = Vec::new();
     let wanted = &args[2..];
     let all = scenarios::ALL.iter().filter(|s| match wanted {
-        [] => !s.long,
-        [word] if word == "all" => true,
+        [] => s.when == When::Always,
+        [word] if word == "all" => s.when != When::ByName,
         names => names.iter().any(|n| n == s.name),
     });
     for scenario in all {
@@ -52,7 +53,7 @@ fn run_all(args: &[String]) -> ExitCode {
             .stderr(file)
             .spawn()
             .expect("the scenario starts");
-        let limit = Duration::from_secs(if scenario.long { 3000 } else { 400 });
+        let limit = Duration::from_secs(if scenario.when == When::Always { 400 } else { 3000 });
         let ended = loop {
             match child.try_wait().unwrap() {
                 None if start.elapsed() > limit => {

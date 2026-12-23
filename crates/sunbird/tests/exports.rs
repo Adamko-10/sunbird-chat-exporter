@@ -46,6 +46,8 @@ struct Fake {
     frozen: Cell<bool>,
     user: Cell<Option<u64>>,
     unplugged: Cell<bool>,
+    /// the memory is full after this many requests
+    full_at: Cell<usize>,
     files: Files,
     folders: Cell<usize>,
     shown: Rc<Cell<usize>>,
@@ -125,6 +127,9 @@ impl Host for Fake {
         self.tell(0);
         at_once(())
     }
+    fn memory_full(&self) -> bool {
+        self.world.borrow().asked.len() >= self.full_at.get()
+    }
     fn get(&self, path: String) -> Later<'_, Result<(u16, String), NoAnswer>> {
         assert!(path.starts_with('/') && !path.starts_with("/api"), "{path}");
         let n = self.world.borrow().asked.len() + 1;
@@ -177,6 +182,7 @@ impl Fake {
             frozen: Cell::new(false),
             user: Cell::new(Some(ME)),
             unplugged: Cell::new(false),
+            full_at: Cell::new(usize::MAX),
             files: Files::default(),
             folders: Cell::new(0),
             shown: Rc::default(),
@@ -456,6 +462,85 @@ fn without_a_connection_what_was_read_is_saved() {
 }
 
 #[test]
+fn what_was_read_is_saved_also_when_discord_only_has_errors_or_the_memory_is_full() {
+    let fake = Fake::new();
+    fake.world.borrow_mut().fault = Some(Box::new(|n, _| (n > 4).then(|| (503, "<html>".into()))));
+    let report = fake.chat(NEWS, Request { files: Some(false), ..Request::default() });
+    assert!(report.saved && report.text.starts_with("200 messages. But older messages are missing"), "{}", report.text);
+    assert!(!report.fine && report.notes.iter().any(|n| n.contains("HTTP 503")), "{:?}", report.notes);
+    assert!(remembered::load(&fake, ME).unwrap().0.is_empty(), "not remembered as finished");
+
+    let fake = Fake::new();
+    fake.full_at.set(4);
+    let report = fake.chat(NEWS, Request { files: Some(false), ..Request::default() });
+    assert!(report.saved && report.text.starts_with("200 messages. But older messages are missing"), "{}", report.text);
+    assert!(!report.fine && report.notes.iter().any(|n| n.contains("fits into the memory")), "{:?}", report.notes);
+    assert!(remembered::load(&fake, ME).unwrap().0.is_empty());
+}
+
+#[test]
+fn a_server_that_was_not_really_read_is_not_called_nothing_new() {
+    let fake = Fake::new();
+    assert!(fake.chat(GENERAL, all()).saved);
+    fake.world.borrow_mut().post_later();
+    fake.world.borrow_mut().fault =
+        Some(Box::new(|_, path| path.contains("/messages?").then(|| (503, "<html>".into()))));
+    let report = fake.chat(GENERAL, new_only(all()));
+    assert!(!report.saved && !report.fine, "{}", report.text);
+    assert!(report.text.starts_with("Careful: ") && report.text.contains("couldn't be read"), "{}", report.text);
+    fake.world.borrow_mut().fault = None;
+    let report = fake.chat(GENERAL, new_only(all()));
+    assert!(report.saved && report.text.starts_with("2 new messages"), "and nothing is skipped: {}", report.text);
+}
+
+#[test]
+fn threads_that_discord_does_not_list_are_said_in_the_panel() {
+    let fake = Fake::new();
+    let refused = || (403, json!({ "message": "Missing Access" }).to_string());
+    fake.world.borrow_mut().fault = Some(Box::new(move |_, path| path.contains("/threads/search").then(refused)));
+    let report = fake.chat(GENERAL, all());
+    assert!(report.saved && !report.fine, "{}", report.text);
+    assert!(report.text.contains("threads of ") && report.text.contains("may be missing"), "{}", report.text);
+}
+
+/// Everything asked in an export of the server with 60 posts in its forum, which come 25 at a time
+fn asked_with_many_posts(prepare: impl FnOnce(&Fake)) -> Vec<String> {
+    let fake = Fake::new();
+    fake.world.borrow_mut().many_posts(60);
+    prepare(&fake);
+    fake.chat(GENERAL, Request { files: Some(false), ..all() });
+    let asked = fake.world.borrow().asked.clone();
+    asked
+}
+
+#[test]
+fn a_failed_page_of_threads_is_asked_for_again_and_not_the_ones_before_it() {
+    let clean = asked_with_many_posts(|_| {});
+    let last_pages = clean.iter().filter(|p| p.contains(FORUM) && p.contains("offset=50")).count();
+    assert_eq!(last_pages, 2, "the list comes twice, three pages each time");
+    let mut failed = false;
+    let bumpy = asked_with_many_posts(|fake| {
+        fake.world.borrow_mut().fault = Some(Box::new(move |_, path| {
+            let now = path.contains("offset=50") && !std::mem::replace(&mut failed, true);
+            now.then(|| slow_down(0.5))
+        }));
+    });
+    // (the first try at offset 50 fails, and nothing else is different)
+    assert_eq!(bumpy.len(), clean.len() + 1);
+}
+
+#[test]
+fn a_cancel_stops_between_two_pages_of_threads() {
+    let asked = asked_with_many_posts(|fake| {
+        fake.on(|fake, n| {
+            let second = n > 0 && fake.world.borrow().asked.last().is_some_and(|p| p.contains("offset=25"));
+            fake.cancel.set(fake.cancel.get() || second);
+        });
+    });
+    assert!(asked.last().unwrap().contains("offset=25"), "{:?}", asked.last());
+}
+
+#[test]
 fn a_server_without_connection_is_done_in_minutes_and_nothing_is_forgotten() {
     let fake = Fake::new();
     // everything is listed, then the connection goes while messages are read
@@ -546,6 +631,36 @@ fn without_pieces_files_up_to_64_mb_still_work() {
     assert!(report.saved && report.text.contains("1 file is missing"), "{}", report.text);
     assert!(report.notes.iter().any(|n| n.contains("too big: over 64 MB")), "{:?}", report.notes);
     assert_eq!(fake.world.borrow().fetched.len(), 1, "trying again wouldn't help");
+}
+
+#[test]
+fn a_file_that_never_comes_is_asked_for_four_times() {
+    let fake = huge(PIECE * 3);
+    // the first piece comes, the second never does
+    fake.world.borrow_mut().file_fault =
+        Some(Box::new(|n, _| (n > 1).then(|| FilePiece { status: 503, ..FilePiece::default() })));
+    let report = fake.chat(GENERAL, Request::default());
+    assert!(report.saved && report.text.contains("1 file is missing"), "{}", report.text);
+    assert!(report.notes.iter().any(|n| n.contains("HTTP 503 (tried 4 times)")), "{:?}", report.notes);
+    let starts: Vec<u64> = fake.world.borrow().fetched.iter().map(|(_, from, _)| from / PIECE).collect();
+    assert_eq!(starts, [0, 1, 1, 1, 1]);
+}
+
+#[test]
+fn files_that_are_missing_after_an_export_that_counts_are_said() {
+    let told = |report: &Report| report.notes.iter().any(|n| n.contains("since_last won't bring those"));
+    let fake = Fake::new();
+    let report = fake.chat(GENERAL, Request::default());
+    assert!(report.text.contains("1 file is missing") && !told(&report), "it's gone from Discord: {:?}", report.notes);
+    let fake = Fake::new();
+    fake.world.borrow_mut().file_fault = Some(Box::new(|_, _| Some(FilePiece { status: 500, ..FilePiece::default() })));
+    let report = fake.chat(NEWS, Request::default());
+    assert!(told(&report) && remembered::load(&fake, ME).unwrap().0.len() == 1, "{:?}", report.notes);
+    // an export of only the files doesn't count then, and says that instead
+    let fake = Fake::new();
+    fake.world.borrow_mut().file_fault = Some(Box::new(|_, _| Some(FilePiece { status: 500, ..FilePiece::default() })));
+    let report = fake.chat(NEWS, Request { only_files: true, ..Request::default() });
+    assert!(!told(&report) && remembered::load(&fake, ME).unwrap().0.is_empty(), "{:?}", report.notes);
 }
 
 #[test]

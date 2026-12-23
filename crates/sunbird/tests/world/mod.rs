@@ -47,6 +47,8 @@ pub struct World {
     pub raw: Value,
     /// how many messages ENDLESS has
     pub endless: usize,
+    /// makes each of them this many times longer
+    pub endless_words: usize,
     pub asked: Vec<String>,
     pub fault: Option<Fault>,
     /// what the file servers were asked for: address and range
@@ -187,7 +189,10 @@ impl World {
     fn messages(&self, channel: &str, before: Option<&str>, limit: usize) -> Vec<Value> {
         if channel == ENDLESS {
             let end = before.map_or(self.endless, |b| b.parse::<usize>().unwrap() - 1_335_187_900_203_010_000);
-            return (end.saturating_sub(limit)..end).rev().map(endless_message).collect();
+            return (end.saturating_sub(limit)..end)
+                .rev()
+                .map(|n| endless_message(n, self.endless_words.max(1)))
+                .collect();
         }
         let all = list(&self.raw["messages"], channel).collect::<Vec<_>>().into_iter().rev();
         all.filter(|m| before.is_none_or(|b| older(text(m, "id"), b))).take(limit).cloned().collect()
@@ -300,6 +305,19 @@ impl World {
         FilePiece { status: 206, headers, body: bytes(from, to) }
     }
 
+    /// This many active posts in the forum, without messages
+    pub fn many_posts(&mut self, n: usize) {
+        for i in 0..n {
+            let id = (1_540_000_000_000_000_000 + i as u64).to_string();
+            self.raw["active"].as_array_mut().unwrap().push(id.clone().into());
+            self.raw["threads"].as_array_mut().unwrap().push(json!({
+                "id": id, "type": 11, "name": format!("post {i}"), "guild_id": GUILD, "parent_id": FORUM,
+                "last_message_id": null,
+                "thread_metadata": { "archived": false, "archive_timestamp": "2026-09-01T00:00:00.000000+00:00" }
+            }));
+        }
+    }
+
     /// One more message in #general, with a file of this many bytes
     pub fn post_huge(&mut self, bytes: u64) {
         self.huge = bytes;
@@ -312,12 +330,12 @@ impl World {
     }
 }
 
-/// Number n of ENDLESS, about as big as a real one
-fn endless_message(n: usize) -> Value {
+/// Number n of ENDLESS, about as big as a real one when longer is 1
+fn endless_message(n: usize, longer: usize) -> Value {
     let words = "paper lanterns hold their shape better when the glue is thin and the frame is dry ";
     json!({
         "id": (1_335_187_900_203_010_000 + n).to_string(), "channel_id": ENDLESS, "type": 0,
-        "content": format!("message {n}: {} https://example.com/{}", words.repeat(1 + n % 3), n % 500),
+        "content": format!("message {n}: {} https://example.com/{}", words.repeat((1 + n % 3) * longer), n % 500),
         "timestamp": "2026-05-01T10:00:00.000000+00:00", "edited_timestamp": null, "tts": false, "pinned": false,
         "mention_everyone": false, "mentions": [], "mention_roles": [], "attachments": [], "embeds": [], "components": [],
         "flags": 0,

@@ -17,19 +17,27 @@ use std::path::Path;
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
+#[derive(Clone, Copy, PartialEq)]
+pub enum When {
+    Always,
+    /// takes minutes: only with "all", or by its name
+    Long,
+    /// needs so much memory that only its name starts it
+    ByName,
+}
+
 pub struct Scenario {
     pub name: &'static str,
-    /// takes minutes, so it only runs when asked for
-    pub long: bool,
+    pub when: When,
     pub setup: Setup,
     pub run: fn(),
 }
 
 const fn usual(name: &'static str, run: fn()) -> Scenario {
-    Scenario { name, long: false, setup: Setup { panels: Panels::AboveName, before: |_| {} }, run }
+    Scenario { name, when: When::Always, setup: Setup { panels: Panels::AboveName, before: |_| {} }, run }
 }
 
-pub const ALL: [Scenario; 18] = [
+pub const ALL: [Scenario; 19] = [
     usual("page", page),
     usual("menus", menus),
     usual("every-kind", every_kind),
@@ -49,8 +57,9 @@ pub const ALL: [Scenario; 18] = [
     },
     Scenario { setup: Setup { panels: Panels::Floating, before: |_| {} }, ..usual("floating-panel", other_panels) },
     Scenario { setup: Setup { panels: Panels::None, before: |_| {} }, ..usual("no-panel", no_panel) },
-    Scenario { long: true, ..usual("endless-html", || endless(300_000, "html")) },
-    Scenario { long: true, ..usual("endless-json", || endless(100_000, "json")) },
+    Scenario { when: When::Long, ..usual("endless-html", || endless(300_000, "html")) },
+    Scenario { when: When::Long, ..usual("endless-json", || endless(100_000, "json")) },
+    Scenario { when: When::ByName, ..usual("full-memory", full_memory) },
 ];
 
 fn text(value: &str) -> Value {
@@ -495,4 +504,31 @@ fn endless(messages: usize, format: &str) {
     let file = as_text(&newest_folder());
     println!("  {} MB", file.len() / 1_000_000);
     assert!(file.contains("message 0:") && file.contains(&format!("message {}:", messages - 1)));
+}
+
+/// A chat that doesn't fit into 4 GB: 125,000 messages of about 20 KB. Needs 5 GB of free memory.
+/// (Only their links are written, so the file stays small.)
+fn full_memory() {
+    phoenix_runtime::set_setting(PLUGIN, "delay", Chosen::Number(100.0));
+    settle();
+    desk().world.endless = 1_000_000;
+    desk().world.endless_words = 125;
+    desk().answer_ms = 0;
+    command(ENDLESS, &[("links", YES), ("files", Value::Boolean(false))]);
+    wait_until("the end", 2900, || {
+        assert!(matches!(state(), PluginState::On), "Sunbird stopped the plugin: {:?}", state());
+        sleep(Duration::from_millis(200));
+        panel().is_some_and(|(title, _)| title.starts_with("Saved "))
+    });
+    let (_, said) = panel().unwrap();
+    println!("  {said}, {} requests, {} MB at most", desk().world.asked.len(), peak_memory());
+    assert!(said.contains("older messages are missing"), "{said}");
+    press("Details");
+    wait_until("the window", 5, || !desk().dialogs.is_empty());
+    let notes = dialog_texts(&desk().dialogs[0]);
+    assert!(notes.iter().any(|n| n.contains("as much as fits into the memory")), "{notes:?}");
+    // what it took is free again, although the memory doesn't get smaller: the next export is complete
+    command(NEWS, &[]);
+    wait_until("#news", 60, || panel().is_some_and(|(title, _)| title.contains("news") && title.starts_with("Saved")));
+    assert_eq!(panel().unwrap().1, "230 messages, 6 files");
 }

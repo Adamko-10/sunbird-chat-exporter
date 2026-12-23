@@ -191,9 +191,6 @@ impl Report {
     }
 
     pub fn of(name: String, outcome: &Outcome, notes: Vec<String>, remembered: bool) -> Self {
-        if outcome.saved.is_none() {
-            return Self { name, text: outcome.text.clone(), notes, saved: false, fine: outcome.ok };
-        }
         let mut problems = Vec::new();
         match outcome.files_wanted - outcome.files_saved {
             0 => {}
@@ -203,8 +200,19 @@ impl Report {
         if outcome.unread > 0 {
             problems.push(format!("{} couldn't be read", plural(outcome.unread, "channel")));
         }
+        if outcome.unlisted > 0 {
+            problems.push(format!("threads of {} may be missing", plural(outcome.unlisted, "channel")));
+        }
         if outcome.cut_short {
             problems.push("older messages are missing".to_string());
+        }
+        if outcome.saved.is_none() {
+            // what's missing goes first: the panel cuts off long texts, and "nothing new" may not be true then
+            let text = match problems.is_empty() {
+                true => outcome.text.clone(),
+                false => format!("Careful: {}. Apart from that: {}", problems.join(", "), outcome.text),
+            };
+            return Self { name, text, notes, saved: false, fine: problems.is_empty() && outcome.ok };
         }
         if !remembered {
             problems.push("it couldn't be remembered".to_string());
@@ -259,8 +267,22 @@ mod tests {
             "2 messages, 2 files. But 1 file is missing, 2 channels couldn't be read, it couldn't be remembered."
         );
         assert!(!report.fine);
-        let nothing = Outcome { text: "Nothing new since x.".into(), ok: true, ..Outcome::default() };
+        let mut nothing = Outcome { text: "Nothing new since x.".into(), ok: true, ..Outcome::default() };
         let report = Report::of("#a".into(), &nothing, Vec::new(), true);
         assert!(report.fine && !report.saved && !report.panel(true).buttons.contains(&PanelButton::OpenFolder));
+        (nothing.unread, nothing.unlisted) = (30, 1);
+        let report = Report::of("S".into(), &nothing, Vec::new(), true);
+        let want = "Careful: 30 channels couldn't be read, threads of 1 channel may be missing. Apart from that: Nothing new since x.";
+        assert_eq!((report.text.as_str(), report.fine), (want, false));
+    }
+
+    #[test]
+    fn threads_that_were_not_listed_are_said_too() {
+        let what = "12,400 messages from 20 channels".to_string();
+        let o = Outcome { saved: Some("x.txt".into()), ok: true, what, unlisted: 12, ..Outcome::default() };
+        let report = Report::of("S".into(), &o, Vec::new(), true);
+        assert_eq!(report.text, "12,400 messages from 20 channels. But threads of 12 channels may be missing.");
+        assert!(!report.fine, "so the panel stays");
+        assert!(!report.panel(true).text.ends_with("..."), "and all of it fits: {}", report.panel(true).text);
     }
 }

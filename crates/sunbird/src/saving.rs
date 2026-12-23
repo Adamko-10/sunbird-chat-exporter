@@ -19,6 +19,9 @@ const MAX_NAME: usize = 240;
 const ZIP_WORDS: usize = 20;
 /// gives up looking for a free name after this many
 const MAX_COPIES: u32 = 50;
+/// Sunbird tells no plugin where its exports folder is, and it isn't in Sunbird's own folder
+pub const WHERE_IT_IS: &str =
+    "It's in Discord's data folder, under \"sunbird\", \"exports\". The plugin's README says where that is.";
 
 fn explain(e: NoFile) -> io::Error {
     io::Error::other(match e {

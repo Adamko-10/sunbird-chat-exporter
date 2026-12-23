@@ -10,6 +10,7 @@ use crate::progress::{Panel, PanelButton, Report};
 use crate::remembered::{self, Place};
 use crate::rows::{new_since, row_for, Row, EVERYTHING};
 use crate::run::{run, Job, Options};
+use crate::saving::WHERE_IT_IS;
 use chat_exporter_core::date_range::describe_range;
 use chat_exporter_core::engine::Later;
 use chat_exporter_core::export::Format;
@@ -37,8 +38,9 @@ use sunbird::plugin::{discord, files, host, http, storage};
 const PANEL_STAYS_MS: u32 = 60_000;
 /// Discord's window needs a moment after the start before it can show anything
 const AFTER_START_MS: u32 = 5_000;
-/// the list of DMs is asked for again when it's older than this
-const DMS_OLD_MS: u64 = 10 * 60_000;
+/// the list of DMs isn't asked for again before this long, or this long when it didn't come
+const DMS_AGAIN_MS: u64 = 10 * 60_000;
+const DMS_FAILED_MS: u64 = 60_000;
 /// what "Details" shows at most
 const MAX_NOTES: usize = 40;
 const LONGEST_NOTE: usize = 800;
@@ -142,7 +144,7 @@ struct Page {
     #[setting(
         key = "embed-images",
         title = "Pictures in HTML",
-        description = "Show pictures and videos in the page. They load from Discord, and its links stop working after about a day.",
+        description = "Show pictures and videos in the page. They load from Discord when you open it, and its links stop working after about a day.",
         default = true
     )]
     embed_images: bool,
@@ -187,6 +189,25 @@ fn options() -> Options {
         message_links: page.message_links,
         month_first: page.dates == Dates::MonthFirst,
     }
+}
+
+// ---------- memory ----------
+/// WebAssembly has 4 GB, in pages of 64 KB, and what it took once it keeps. Below half of that there's always enough.
+const PAGES_TO_LOOK_FROM: usize = 32_768;
+/// Kept for everything after reading: planning and fetching files, writing, and lists of all messages
+const NEEDED_LATER: usize = 1536 * 1024 * 1024;
+
+/// The memory's size doesn't tell how much of it is in use: after a big export most of it is free again. So this
+/// tries to get what will be needed, and gives it back.
+fn memory_is_full() -> bool {
+    if core::arch::wasm32::memory_size::<0>() < PAGES_TO_LOOK_FROM {
+        return false;
+    }
+    let mut room: Vec<u8> = Vec::new();
+    let full = room.try_reserve_exact(NEEDED_LATER).is_err();
+    // (or the compiler may leave out memory that nobody uses, and then this always works)
+    std::hint::black_box(&mut room);
+    full
 }
 
 // ---------- Sunbird, as the rest of the plugin sees it ----------
@@ -236,6 +257,9 @@ impl Host for Sunbird {
     fn sleep(&self, ms: u32) -> Later<'_, ()> {
         Box::pin(host::sleep(ms))
     }
+    fn memory_full(&self) -> bool {
+        memory_is_full()
+    }
     fn get(&self, path: String) -> Later<'_, Result<(u16, String), NoAnswer>> {
         Box::pin(async move {
             match discord::get(path).await {
@@ -253,6 +277,7 @@ impl Host for Sunbird {
                 Ok(http::Response { status, headers, body }) => Ok(Piece { status, headers, body }),
                 Err(http::FetchError::TooLarge) => Err(NoPiece::TooLarge),
                 Err(http::FetchError::Timeout) => Err(NoPiece::Timeout),
+                Err(http::FetchError::BadUrl) => Err(NoPiece::Refused),
                 Err(e) => Err(NoPiece::Other(e.into())),
             }
         })
@@ -291,8 +316,8 @@ struct Live {
 struct Dms {
     user: u64,
     channels: HashMap<u64, u64>,
-    /// when it was asked for last
-    at: u64,
+    /// not asked for before then
+    again_at: u64,
 }
 
 #[derive(Default)]
@@ -551,12 +576,12 @@ fn place_of(target: MenuTarget, id: u64) -> Option<Place> {
             let (channel, ask) = with(|state| {
                 let dms = &mut state.dms;
                 let now = host::now();
-                let ask = dms.user != user || now.saturating_sub(dms.at) > DMS_OLD_MS;
+                let ask = dms.user != user || now >= dms.again_at;
                 if dms.user != user {
                     *dms = Dms { user, ..Dms::default() };
                 }
                 if ask {
-                    dms.at = now;
+                    dms.again_at = now + DMS_AGAIN_MS;
                 }
                 (dms.channels.get(&id).copied(), ask)
             });
@@ -580,7 +605,7 @@ async fn load_dms() {
     };
     with(|state| match channels {
         Some(channels) if Some(state.dms.user) == user => state.dms.channels = dm_partners(&channels).collect(),
-        _ => state.dms.at = 0, // the next menu asks again
+        _ => state.dms.again_at = host::now() + DMS_FAILED_MS,
     });
 }
 
@@ -770,7 +795,7 @@ impl Plugin for ChatExporter {
                 let folder = with(|state| state.folder.clone());
                 if let Some(folder) = folder {
                     if folder.show().await.is_err() {
-                        toast("The folder couldn't be opened. It's in Sunbird's folder, under \"exports\".");
+                        toast(&format!("The folder couldn't be opened. {WHERE_IT_IS}"));
                     }
                 }
             }

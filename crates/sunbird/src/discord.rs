@@ -39,6 +39,16 @@ struct Pace {
     asked: Cell<u32>,
 }
 
+/// A search for a channel's active threads, as far as it got
+#[derive(Default)]
+struct Search {
+    channel: String,
+    /// where the next page starts
+    offset: usize,
+    threads: Vec<Channel>,
+    joined: Vec<String>,
+}
+
 #[derive(Default)]
 struct Known {
     users: HashMap<String, User>,
@@ -59,6 +69,8 @@ pub struct Discord<'a> {
     delay_ms: u32,
     extra_ms: Cell<u32>,
     known: RefCell<Known>,
+    /// left behind by a try that failed: the next one asks for the same page, not for all of them again
+    search: RefCell<Option<Search>>,
     /// are names of mentioned roles and channels wanted (only HTML shows them), and were any mentioned?
     wants_names: bool,
     saw_role: Cell<bool>,
@@ -75,6 +87,7 @@ impl<'a> Discord<'a> {
             delay_ms,
             extra_ms: Cell::new(0),
             known: RefCell::default(),
+            search: RefCell::default(),
             wants_names,
             saw_role: Cell::new(false),
             saw_channel: Cell::new(false),
@@ -232,21 +245,36 @@ impl<'a> Discord<'a> {
     }
 
     async fn search_active(&self, channel_id: &str) -> Result<ActiveThreads, SourceError> {
-        let (mut threads, mut joined) = (Vec::new(), Vec::new());
-        for offset in (0..=MAX_OFFSET).step_by(SEARCH_PAGE) {
-            if offset > 0 {
+        let begun = self.search.take().filter(|s| s.channel == channel_id);
+        let mut search = begun.unwrap_or_else(|| Search { channel: channel_id.into(), ..Search::default() });
+        let done = self.search_on(&mut search).await;
+        if let Err(e) = done {
+            self.search.replace(Some(search));
+            return Err(e);
+        }
+        Ok((search.threads, search.joined))
+    }
+
+    /// The pages from where the search is up to the last one
+    async fn search_on(&self, search: &mut Search) -> Result<(), SourceError> {
+        while search.offset <= MAX_OFFSET {
+            if search.offset > 0 {
                 self.wait_ms(self.delay_ms.into()).await;
+                if self.shown.cancelled() {
+                    return Err(SourceError::Network("cancelled".into()));
+                }
             }
-            let text = self.get(&active_threads_path(channel_id, offset)).await?;
+            let text = self.get(&active_threads_path(&search.channel, search.offset)).await?;
             let page: ThreadList = parse(&text)?;
-            joined.extend(page.joined());
+            search.joined.extend(page.joined());
             let more = page.has_more && !page.threads.is_empty();
-            threads.extend(page.threads);
+            search.threads.extend(page.threads);
             if !more {
                 break;
             }
+            search.offset += SEARCH_PAGE;
         }
-        Ok((threads, joined))
+        Ok(())
     }
 
     async fn list_archived(&self, channel_id: &str, before: Option<&str>) -> Result<ThreadPage, SourceError> {
@@ -314,6 +342,10 @@ impl AsyncSource for Discord<'_> {
             self.host.sleep(PAUSE_MS).await;
             self.rested();
         }))
+    }
+
+    fn memory_full(&self) -> bool {
+        self.host.memory_full()
     }
 
     fn load_names<'a>(&'a self, guild_id: Option<&'a str>) -> Later<'a, ()> {
@@ -421,6 +453,9 @@ impl Body for Download<'_> {
                 Ok(piece) => self.check(piece),
                 Err(NoPiece::TooLarge) => Err(SourceError::Unsupported(
                     "too big: over 64 MB, and Discord's file server didn't hand it out in pieces".into(),
+                )),
+                Err(NoPiece::Refused) => Err(SourceError::Unsupported(
+                    "Discord sent the download on to another server, and this plugin only asks Discord's own".into(),
                 )),
                 Err(NoPiece::Timeout) => Err(SourceError::Network("no answer for a while".into())),
                 Err(NoPiece::Other(why)) => Err(SourceError::Network(why)),
