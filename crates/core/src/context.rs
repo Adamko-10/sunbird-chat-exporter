@@ -8,8 +8,12 @@ use crate::file_types::FileTypes;
 use crate::model::{Channel, LastMessage, Message, Recipient};
 use crate::source::Names;
 use crate::text::{count_of, filled};
-use crate::time::{Clock, Locale};
+use crate::time::{cmp_id, ms_to_snowflake, snowflake_to_ms, Clock, Locale};
+use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, HashSet};
+
+/// Clocks don't always run evenly, so this much is left between "it was there" and "it wasn't yet"
+const CLOCK_SLACK_MS: i64 = 1000;
 
 /// How things are written down: time zone, language, names, pictures
 #[derive(Clone, Copy)]
@@ -167,6 +171,11 @@ pub struct Summary {
     pub capped: Option<usize>,
     /// what was kept: "messages", or "messages with links" for a links export
     pub kept: &'static str,
+    /// this computer's time right before the channels were listed, which comes before everything else
+    pub started_at: i64,
+    /// The newest message id that certainly belongs to a moment before that list was made. All messages up to here
+    /// were already there, so no channel got one of them after it was dealt with.
+    pub there_at_start: Option<String>,
 }
 
 /// One channel's messages, oldest first
@@ -176,6 +185,28 @@ pub struct Group<'a> {
 }
 
 impl Summary {
+    /// This message was already there when the channels were listed
+    pub(crate) fn was_there(&mut self, id: &str) {
+        if self.there_at_start.as_ref().is_none_or(|newest| cmp_id(id, newest) == Ordering::Greater) {
+            self.there_at_start = Some(id.to_string());
+        }
+    }
+
+    /// This message is there now. It may have been posted after the channels were listed, but its id tells Discord's
+    /// time, and only so much time has passed since then: that gives a moment before the list. This computer's clock
+    /// may be wrong for that, as long as it runs.
+    pub(crate) fn is_there(&mut self, id: &str, now: i64) {
+        match now - self.started_at {
+            0 => self.was_there(id),
+            passed @ 1.. => {
+                if let Some(at) = snowflake_to_ms(id) {
+                    self.was_there(&ms_to_snowflake(at - passed - CLOCK_SLACK_MS));
+                }
+            }
+            _ => {} // the clock was set back meanwhile, so nothing can be told
+        }
+    }
+
     /// What was left out and why, one line each
     pub fn skipped_lines(&self) -> Vec<String> {
         let mut lines = Vec::new();

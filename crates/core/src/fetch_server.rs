@@ -8,11 +8,12 @@ use crate::date_range::DateRange;
 use crate::engine::breathe;
 use crate::fetch::{time_fraction, FetchError, Fetcher, Reading, Refusal, PAGE};
 use crate::marks::{ExportMark, ALL_THREADS};
-use crate::model::{Channel, LastMessage, Message};
+use crate::model::{Channel, LastMessage, Message, Messages};
 use crate::select::Limits;
 use crate::text::{count, plural};
 use crate::time::{cmp_id, ms_to_snowflake, next_id, parse_iso, snowflake_to_ms};
 use std::cmp::Ordering;
+use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
 
 /// channels with their own messages: text, announcement, and the chat inside voice / stage channels
@@ -32,7 +33,7 @@ const TOP: &str = "99999999999999999999";
 /// One channel's messages, oldest first
 pub struct KeptGroup {
     pub target: Target,
-    pub messages: Vec<Message>,
+    pub messages: Messages,
 }
 
 fn is_older(id: &str, than: &str) -> bool {
@@ -349,7 +350,9 @@ impl Fetcher<'_> {
         since: Option<&ExportMark>,
     ) -> Result<(Vec<Target>, Summary), FetchError> {
         let guild_name = self.source.guild_name(guild_id).unwrap_or_else(|| "Unknown server".into());
-        let mut summary = Summary { guild_id: guild_id.into(), guild_name, kept: "messages", ..Summary::default() };
+        let started_at = self.clock.now_ms();
+        let mut summary =
+            Summary { guild_id: guild_id.into(), guild_name, kept: "messages", started_at, ..Summary::default() };
         let channels = self.readable_channels(guild_id, &mut summary).await?;
         let mut threads = self.find_threads(guild_id, &channels, range, since, &mut summary).await;
 
@@ -392,6 +395,15 @@ impl Fetcher<'_> {
                 let name = format!("{name} / {}", t.name.as_deref().unwrap_or(&t.id));
                 let parent_id = Some(c.id.clone());
                 targets.push(Target { id: t.id, name, kind: t.kind, parent_id, last_message: t.last_message_id });
+            }
+        }
+        let now = self.clock.now_ms();
+        for t in &targets {
+            match (&t.last_message, &t.parent_id) {
+                (LastMessage::Id(id), None) => summary.was_there(id),
+                // (the lists of threads came later)
+                (LastMessage::Id(id), Some(_)) => summary.is_there(id, now),
+                _ => {}
             }
         }
         Ok((targets, summary))
@@ -441,7 +453,7 @@ impl Fetcher<'_> {
         since: Option<&ExportMark>,
     ) -> (Vec<KeptGroup>, Reading) {
         let mut reading = Reading { cancelled: summary.unfinished, ..Reading::default() };
-        let mut kept: Vec<Vec<Message>> = targets.iter().map(|_| Vec::new()).collect();
+        let mut kept: Vec<Messages> = targets.iter().map(|_| Messages::new()).collect();
         let max = limits.max.unwrap_or(usize::MAX);
         let start_before = self.start_before(range);
         let base_min = limits.min_id.clone().or_else(|| range.after.map(ms_to_snowflake));
@@ -483,6 +495,12 @@ impl Fetcher<'_> {
                 if !c.done {
                     self.fill(&mut c, target, summary).await;
                 }
+                let all_read = c.buf.is_empty() && c.done && heap.is_empty();
+                if !all_read && self.source.memory_full() {
+                    // (what's kept is newer than everything that isn't)
+                    reading.broken_off = Some(self.memory_full(reading.oldest_kept.as_deref()));
+                    break;
+                }
                 if c.buf.is_empty() && c.done {
                     channels_done += 1;
                 } else {
@@ -505,12 +523,15 @@ impl Fetcher<'_> {
                 reading.scanned += 1;
                 newest_ms = newest_ms.or_else(|| snowflake_to_ms(&m.id));
                 // the first one taken from a channel is its newest
-                reading.newest_by_target.entry(target.id.clone()).or_insert_with(|| m.id.clone());
+                if let Entry::Vacant(newest) = reading.newest_by_target.entry(target.id.clone()) {
+                    newest.insert(m.id.clone());
+                    summary.is_there(&m.id, self.clock.now_ms());
+                }
                 if limits.keeps(&m) {
                     if !limits.keep_raw {
                         m.raw = None;
                     }
-                    kept[c.index].push(m);
+                    kept[c.index].push(Box::new(m));
                     total += 1;
                 }
             }

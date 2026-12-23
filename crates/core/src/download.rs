@@ -8,7 +8,7 @@ use crate::names::{unique_zip_name, zip_part_name};
 use crate::select::{Plan, PlannedFile};
 use crate::source::{Progress, SourceError};
 use crate::text::{count, fmt_size, plural};
-use crate::time::full_date;
+use crate::time::{full_date, next_id};
 use crate::zip_writer::{AsyncZipWriter, ZipError, ZipLimits};
 use std::collections::HashSet;
 use std::io;
@@ -20,6 +20,11 @@ const MAX_ATTEMPTS: usize = 4;
 /// how long to wait before trying a failed download again
 const RETRY_WAITS_MS: [u64; MAX_ATTEMPTS - 1] = [1000, 3000, 7000];
 const MAX_WAIT_MS: u64 = 60_000;
+/// After this many files in a row that failed because nothing could be reached, the next one gets as much patience as
+/// reading messages does (about 6 minutes). If that doesn't help either, the rest isn't tried anymore.
+const LOST_AFTER: usize = 3;
+const PATIENT_ATTEMPTS: usize = 20;
+const PATIENT_STEP_MS: u64 = 2000;
 /// waits are cut into pieces this long, so a cancel doesn't take a minute
 const WAIT_STEP_MS: u64 = 250;
 const PHOTO_EXTENSIONS: [&str; 7] = [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".avif"];
@@ -45,16 +50,22 @@ pub fn allowed_url(url: &str) -> bool {
 /// Why one file didn't make it
 enum Failure {
     Cancelled,
+    /// nothing could be reached
+    Lost(String),
     /// just this file, although it could work another time
     File(String),
-    /// just this file, and another try won't help (deleted, too big...)
+    /// just this file, and another try won't help (too big...)
     Gone(String),
+    /// the same: the server says it's gone or not for us. It says that too when the link has run out.
+    Refused(String),
     /// nothing else can work either (drive full...)
     Fatal(String),
 }
 
 enum Problem {
     Source(SourceError),
+    /// one piece failed this many times. Starting the file over would only ask for the same piece again.
+    GaveUp(SourceError, usize),
     Zip(ZipError),
     Cancelled,
 }
@@ -76,8 +87,12 @@ fn can_retry(e: &SourceError) -> bool {
 }
 
 /// How long to wait before the next try; None when that was the last one
-fn retry_wait(e: &SourceError, attempt: usize) -> Option<u64> {
-    let usual = RETRY_WAITS_MS.get(attempt - 1).copied().filter(|_| can_retry(e))?;
+fn retry_wait(e: &SourceError, attempt: usize, patient: bool) -> Option<u64> {
+    let usual = match patient {
+        true => (attempt < PATIENT_ATTEMPTS).then_some(PATIENT_STEP_MS * attempt as u64),
+        false => RETRY_WAITS_MS.get(attempt - 1).copied(),
+    };
+    let usual = usual.filter(|_| can_retry(e))?;
     match e {
         SourceError::RateLimited { retry_after_ms } if *retry_after_ms > 0 => Some((*retry_after_ms).min(MAX_WAIT_MS)),
         _ => Some(usual),
@@ -98,6 +113,22 @@ fn describe(e: &SourceError, attempts: usize) -> String {
         SourceError::Network(why) => format!("network problem: {why}{tries}"),
         SourceError::Unsupported(why) => why.clone(),
     }
+}
+
+fn failure(e: &SourceError, attempts: usize) -> Failure {
+    let why = describe(e, attempts);
+    match e {
+        SourceError::Network(_) => Failure::Lost(why),
+        SourceError::Forbidden | SourceError::Http { status: 403 | 404 | 410, .. } => Failure::Refused(why),
+        e if can_retry(e) => Failure::File(why),
+        _ => Failure::Gone(why),
+    }
+}
+
+/// Links to files stop working after about a day. They say when: `ex`, in seconds, as a hexadecimal number.
+fn has_run_out(url: &str, now: i64) -> bool {
+    let ex = url.split(['?', '&']).find_map(|part| part.strip_prefix("ex="));
+    ex.and_then(|ex| i64::from_str_radix(ex, 16).ok()).is_some_and(|ex| ex.saturating_mul(1000) <= now)
 }
 
 fn describe_zip(e: ZipError) -> Failure {
@@ -125,6 +156,8 @@ pub struct Downloader<'a> {
     pub storage: &'a dyn AsyncStorage,
     pub look: Look<'a>,
     pub limits: ZipLimits,
+    /// pause before Discord is asked for something else than files
+    pub delay: Duration,
 }
 
 impl Downloader<'_> {
@@ -137,9 +170,16 @@ impl Downloader<'_> {
         }
     }
 
+    async fn wait_to_retry(&self, ms: u64, attempt: usize, patient: bool) {
+        if patient {
+            self.progress.trying_again(attempt as u64 + 1, PATIENT_ATTEMPTS as u64);
+        }
+        self.wait(ms).await;
+    }
+
     /// The next piece of a file. A piece that didn't come is asked for again when the client can do that, so a
     /// hiccup near the end of a big video doesn't cost everything before it.
-    async fn piece(&self, body: &mut (dyn Body + '_)) -> Result<Option<Vec<u8>>, Problem> {
+    async fn piece(&self, body: &mut (dyn Body + '_), patient: bool) -> Result<Option<Vec<u8>>, Problem> {
         let mut attempt = 1;
         loop {
             if self.progress.cancelled() {
@@ -149,9 +189,12 @@ impl Downloader<'_> {
                 Ok(piece) => return Ok(piece),
                 Err(e) => e,
             };
-            match retry_wait(&e, attempt).filter(|_| body.resumes()) {
-                Some(ms) => self.wait(ms).await,
-                None => return Err(Problem::Source(e)),
+            if !body.resumes() {
+                return Err(Problem::Source(e));
+            }
+            match retry_wait(&e, attempt, patient) {
+                Some(ms) => self.wait_to_retry(ms, attempt, patient).await,
+                None => return Err(Problem::GaveUp(e, attempt)),
             }
             attempt += 1;
         }
@@ -163,13 +206,14 @@ impl Downloader<'_> {
         zip: &mut AsyncZipWriter<'_>,
         body: &mut (dyn Body + '_),
         first: impl IntoIterator<Item = Vec<u8>>,
+        patient: bool,
     ) -> Result<u64, Problem> {
         let mut bytes = 0;
         for piece in first {
             bytes += piece.len() as u64;
             zip.write(piece).await?;
         }
-        while let Some(piece) = self.piece(body).await? {
+        while let Some(piece) = self.piece(body, patient).await? {
             bytes += piece.len() as u64;
             zip.write(piece).await?;
             breathe(self.source).await;
@@ -179,17 +223,24 @@ impl Downloader<'_> {
     }
 
     /// One download into the zip. Whatever goes wrong, the zip then has nothing of this file.
-    async fn try_once(&self, zip: &mut AsyncZipWriter<'_>, file: &PlannedFile, name: &str) -> Result<u64, Problem> {
+    async fn try_once(
+        &self,
+        zip: &mut AsyncZipWriter<'_>,
+        url: &str,
+        file: &PlannedFile,
+        name: &str,
+        patient: bool,
+    ) -> Result<u64, Problem> {
         if !self.storage.append_only() {
             zip.begin(name, file.at, file.size).await?;
-            let mut body = self.source.open_file(&file.url).await.map_err(Problem::Source)?;
-            return self.stream(zip, body.as_mut(), None).await;
+            let mut body = self.source.open_file(url).await.map_err(Problem::Source)?;
+            return self.stream(zip, body.as_mut(), None, patient).await;
         }
         // nothing can be taken back here, so a file only goes in once it's clear that it comes; and one that's
         // complete already doesn't need its sizes behind the data
-        let mut body = self.source.open_file(&file.url).await.map_err(Problem::Source)?;
-        let first = self.piece(body.as_mut()).await?;
-        let second = if first.is_some() { self.piece(body.as_mut()).await? } else { None };
+        let mut body = self.source.open_file(url).await.map_err(Problem::Source)?;
+        let first = self.piece(body.as_mut(), patient).await?;
+        let second = if first.is_some() { self.piece(body.as_mut(), patient).await? } else { None };
         let first = first.unwrap_or_default();
         let Some(second) = second else {
             let bytes = first.len() as u64;
@@ -197,16 +248,23 @@ impl Downloader<'_> {
             return Ok(bytes);
         };
         zip.begin(name, file.at, file.size).await?;
-        self.stream(zip, body.as_mut(), [first, second]).await
+        self.stream(zip, body.as_mut(), [first, second], patient).await
     }
 
-    async fn fetch(&self, zip: &mut AsyncZipWriter<'_>, file: &PlannedFile, name: &str) -> Result<u64, Failure> {
-        if !allowed_url(&file.url) {
+    async fn fetch(
+        &self,
+        zip: &mut AsyncZipWriter<'_>,
+        url: &str,
+        file: &PlannedFile,
+        name: &str,
+        patient: bool,
+    ) -> Result<u64, Failure> {
+        if !allowed_url(url) {
             return Err(Failure::Gone("skipped for safety: not a link to Discord's own file servers".into()));
         }
         let mut attempt = 1;
         loop {
-            let tried = self.try_once(zip, file, name).await;
+            let tried = self.try_once(zip, url, file, name, patient).await;
             if tried.is_err() {
                 zip.discard().await;
             }
@@ -214,16 +272,60 @@ impl Downloader<'_> {
                 Ok(bytes) => return Ok(bytes),
                 Err(Problem::Cancelled) => return Err(Failure::Cancelled),
                 Err(Problem::Zip(e)) => return Err(describe_zip(e)),
-                Err(Problem::Source(e)) => match retry_wait(&e, attempt) {
-                    Some(ms) => self.wait(ms).await,
-                    None if can_retry(&e) => return Err(Failure::File(describe(&e, attempt))),
-                    None => return Err(Failure::Gone(describe(&e, attempt))),
+                Err(Problem::GaveUp(e, attempts)) => return Err(failure(&e, attempts)),
+                Err(Problem::Source(e)) => match retry_wait(&e, attempt, patient) {
+                    Some(ms) => self.wait_to_retry(ms, attempt, patient).await,
+                    None => return Err(failure(&e, attempt)),
                 },
             }
             if self.progress.cancelled() {
                 return Err(Failure::Cancelled);
             }
             attempt += 1;
+        }
+    }
+
+    /// Asks for the message again: its link to this file is a new one then. None when the message or the file in it
+    /// is gone.
+    async fn new_link(&self, file: &PlannedFile) -> Result<Option<String>, SourceError> {
+        let before = next_id(&file.message_id);
+        let mut attempt = 1;
+        loop {
+            self.source.wait(self.delay).await;
+            let e = match self.source.messages(&file.channel_id, Some(&before), 1).await {
+                Ok(page) => {
+                    let files = page.iter().filter(|m| m.id == file.message_id).flat_map(|m| m.files());
+                    let link = files.filter(|a| a.id == file.id).find_map(|a| a.url.clone());
+                    return Ok(link.filter(|url| *url != file.url));
+                }
+                Err(SourceError::Http { status: 404, .. }) => return Ok(None),
+                Err(e) => e,
+            };
+            let Some(ms) = retry_wait(&e, attempt, false).filter(|_| !self.progress.cancelled()) else {
+                return Err(e);
+            };
+            self.wait(ms).await;
+            attempt += 1;
+        }
+    }
+
+    /// One file into the zip, with a new link when its own has run out meanwhile
+    async fn get(
+        &self,
+        zip: &mut AsyncZipWriter<'_>,
+        file: &PlannedFile,
+        name: &str,
+        patient: bool,
+    ) -> Result<u64, Failure> {
+        let first = self.fetch(zip, &file.url, file, name, patient).await;
+        if !matches!(first, Err(Failure::Refused(_))) || !has_run_out(&file.url, self.look.clock.now_ms()) {
+            return first;
+        }
+        match self.new_link(file).await {
+            Ok(Some(url)) => self.fetch(zip, &url, file, name, patient).await,
+            Ok(None) => first,
+            Err(_) if self.progress.cancelled() => Err(Failure::Cancelled),
+            Err(_) => Err(Failure::File("its link has run out, and Discord didn't give a new one".into())),
         }
     }
 
@@ -249,6 +351,8 @@ impl Downloader<'_> {
         // set when something stops all further downloads: for the list of missing files, and for the message
         let mut stopped: Option<(String, String)> = None;
         let mut missing = false;
+        // files in a row that failed because nothing could be reached
+        let mut lost = 0;
 
         for (i, file) in list.iter().enumerate() {
             if let Some((why, _)) = &stopped {
@@ -272,16 +376,20 @@ impl Downloader<'_> {
             }
             // the plan's names are already safe and different; this only guards against surprises
             let name = unique_zip_name(&file.name, &mut names);
-            let fetched = self.fetch(&mut zip, file, &name).await;
-            missing |= !matches!(fetched, Ok(_) | Err(Failure::Gone(_)));
+            let patient = lost >= LOST_AFTER;
+            let fetched = self.get(&mut zip, file, &name, patient).await;
+            lost = if matches!(fetched, Err(Failure::Lost(_))) { lost + 1 } else { 0 };
+            missing |= !matches!(fetched, Ok(_) | Err(Failure::Gone(_) | Failure::Refused(_)));
             match fetched {
                 Ok(bytes) => {
                     saved += 1;
                     saved_bytes += bytes;
                 }
                 Err(Failure::Cancelled) => failed.push((file, CANCELLED.into())),
-                Err(Failure::File(why) | Failure::Gone(why)) => failed.push((file, why)),
-                Err(Failure::Fatal(why)) => {
+                // (when patience didn't help, the rest would only fail one by one)
+                Err(Failure::Lost(why)) if !patient => failed.push((file, why)),
+                Err(Failure::File(why) | Failure::Gone(why) | Failure::Refused(why)) => failed.push((file, why)),
+                Err(Failure::Lost(why) | Failure::Fatal(why)) => {
                     stopped = Some((format!("not downloaded: {why}"), format!(" (downloading stopped: {why})")));
                     failed.push((file, why));
                 }

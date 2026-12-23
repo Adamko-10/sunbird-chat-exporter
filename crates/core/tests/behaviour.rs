@@ -5,12 +5,13 @@
 mod common;
 
 use chat_exporter_core::context::{ExportKind, Who};
-use chat_exporter_core::export::{ExportOptions, Exporter, Outcome, Settings};
+use chat_exporter_core::export::{ExportOptions, Exporter, Format, Outcome, Settings};
 use chat_exporter_core::marks::{ExportMark, Marks};
 use chat_exporter_core::memory::MemorySource;
 use chat_exporter_core::model::{Channel, Message, User};
 use chat_exporter_core::source::{Names, Progress, Quiet, Source, SourceError};
 use chat_exporter_core::storage::{Created, MemoryStorage, OutFile, Storage};
+use chat_exporter_core::time::Clock;
 use chat_exporter_core::zip_writer::{ZipLimits, DEFAULT_LIMITS};
 use common::{text, world, Berlin, NOW};
 use serde_json::json;
@@ -184,6 +185,155 @@ fn a_download_that_never_works_is_given_up_and_listed() {
         export(&source, &Quiet, &storage, &settings(true), &build, &ExportOptions::default(), &mut Marks::default());
     assert!(done.text.contains("1 of 2 files") && done.text.contains("the list is inside the zip"), "{}", done.text);
     assert!(contains(&storage.files()[1].1, b"network problem: connection lost (tried 4 times)"));
+}
+
+/// A DM with this many small files
+fn dm_with_files(n: usize) -> (MemorySource, Channel) {
+    let url = |i: usize| format!("https://cdn.discordapp.com/{i}");
+    let file = |i: usize| json!({ "id": i.to_string(), "filename": format!("{i}.txt"), "size": 4, "url": url(i) });
+    let stored: serde_json::Map<_, _> = (1..=n).map(|i| (url(i), json!({ "status": 200, "body": "text" }))).collect();
+    let mut source = MemorySource::from_json(&json!({ "dms": [{ "id": "5", "type": 1 }], "files": stored })).unwrap();
+    source.post(json!({
+        "id": "9", "channel_id": "5", "type": 0, "content": "x", "timestamp": "2026-01-01T00:00:00+00:00",
+        "attachments": (1..=n).map(file).collect::<Vec<_>>()
+    }));
+    let dm = source.channel("5").unwrap().clone();
+    (source, dm)
+}
+
+#[test]
+fn without_a_connection_the_downloads_wait_once_and_then_stop() {
+    let (inner, dm) = dm_with_files(50);
+    let run = |fail_first: usize| {
+        let source = Broken { inner: &inner, tries: Cell::new(0), fail_first };
+        let storage = MemoryStorage::default();
+        let done =
+            export(&source, &Quiet, &storage, &settings(true), &dm, &ExportOptions::default(), &mut Marks::default());
+        (done, source.tries.get())
+    };
+    // three files with 4 tries, one with 20, and the other 46 aren't tried
+    let (done, tries) = run(usize::MAX);
+    assert_eq!(tries, 3 * 4 + 20);
+    assert!(done.text.contains("None of the 50 files") && done.files_missing, "{}", done.text);
+    // it comes back while the fourth file is tried
+    let (done, tries) = run(3 * 4 + 15);
+    assert_eq!((done.files_saved, tries), (47, 3 * 4 + 15 + 47), "{}", done.text);
+}
+
+/// A DM with two files whose links only work for a day. The PC sleeps for 25 hours after the first download.
+struct Signed {
+    now: Cell<i64>,
+    /// what Discord says when the message is asked for again
+    again: Result<bool, SourceError>,
+    asked: Cell<usize>,
+    opened: RefCell<Vec<String>>,
+}
+
+const HOUR: i64 = 3_600_000;
+
+impl Names for Signed {}
+
+impl Clock for Signed {
+    fn now_ms(&self) -> i64 {
+        self.now.get()
+    }
+    fn offset_seconds(&self, _: i64) -> i32 {
+        0
+    }
+}
+
+impl Source for Signed {
+    fn messages(&self, _: &str, _: Option<&str>, _: usize) -> Result<Vec<Message>, SourceError> {
+        self.asked.set(self.asked.get() + 1);
+        if self.asked.get() > 1 && !self.again.clone()? {
+            return Ok(Vec::new()); // deleted meanwhile
+        }
+        let ends = self.now.get() / 1000 + 24 * 3600;
+        let url = |i: usize| format!("https://cdn.discordapp.com/{i}.txt?ex={ends:x}&is=1&hm=2");
+        let file = |i: usize| json!({ "id": i.to_string(), "filename": format!("{i}.txt"), "size": 4, "url": url(i) });
+        let raw = json!({
+            "id": "9", "channel_id": "5", "type": 0, "content": "x", "timestamp": "2026-01-01T00:00:00+00:00",
+            "attachments": [file(1), file(2)]
+        });
+        Ok(vec![Message::from_json(raw).unwrap()])
+    }
+    fn open_file(&self, url: &str) -> Result<Box<dyn Read + '_>, SourceError> {
+        self.opened.borrow_mut().push(url.into());
+        let ends = url.split("ex=").nth(1).unwrap().split('&').next().unwrap();
+        if i64::from_str_radix(ends, 16).unwrap() * 1000 <= self.now.get() {
+            return Err(SourceError::Http { status: 404, message: String::new() });
+        }
+        if self.opened.borrow().len() == 1 {
+            self.now.set(self.now.get() + 25 * HOUR);
+        }
+        Ok(Box::new(&b"text"[..]))
+    }
+    fn wait(&self, _: Duration) {}
+}
+
+#[test]
+fn a_link_that_has_run_out_is_not_taken_for_a_deleted_file() {
+    let run = |again: Result<bool, SourceError>| {
+        let source = Signed { now: Cell::new(NOW), again, asked: Cell::new(0), opened: RefCell::default() };
+        let (storage, settings, mut marks) = (MemoryStorage::default(), settings(true), Marks::default());
+        let exporter =
+            Exporter { source: &source, progress: &Quiet, storage: &storage, clock: &source, settings: &settings };
+        let dm = Channel { id: "5".into(), kind: 1, ..Channel::default() };
+        let only_files = ExportOptions { only_files: true, ..ExportOptions::default() };
+        let done = exporter.chat(&dm, &only_files, &mut marks);
+        (done, source.asked.get(), source.opened.borrow().len(), marks.0.len())
+    };
+    // a new link, and the file is there
+    let (done, asked, opened, remembered) = run(Ok(true));
+    assert_eq!((done.files_saved, asked, opened, remembered), (2, 2, 3, 1), "{}", done.text);
+    // the message is gone: so is the file, and nothing waits for it
+    let (done, asked, opened, remembered) = run(Ok(false));
+    assert_eq!((done.files_saved, asked, opened, remembered), (1, 2, 2, 1), "{}", done.text);
+    assert!(!done.files_missing);
+    // nobody knows, so the export doesn't count and the next one tries again
+    let (done, _, _, remembered) = run(Err(SourceError::Forbidden));
+    assert_eq!((done.files_saved, done.files_missing, remembered), (1, true, 0), "{}", done.text);
+}
+
+#[test]
+fn pictures_only_load_from_discord_and_only_when_wanted() {
+    let mut source = MemorySource::from_json(&json!({ "dms": [{ "id": "5", "type": 1 }] })).unwrap();
+    let media = |name: &str, copy: bool| {
+        let proxy = copy.then(|| format!("https://images-ext-1.discordapp.net/{name}"));
+        json!({ "url": format!("https://other.example.com/{name}"), "proxy_url": proxy })
+    };
+    source.post(json!({
+        "id": "9", "channel_id": "5", "type": 0, "content": "x", "timestamp": "2026-01-01T00:00:00+00:00",
+        "embeds": [
+            { "type": "image", "url": "https://other.example.com/1", "thumbnail": media("a.png", true) },
+            { "type": "image", "url": "https://other.example.com/2", "thumbnail": media("b.png", false) },
+            { "type": "gifv", "url": "https://other.example.com/3", "video": media("c.mp4", true) },
+            { "type": "gifv", "url": "https://other.example.com/4", "video": media("d.mp4", false) },
+            { "type": "rich", "title": "t", "image": media("e.png", true) },
+            { "type": "rich", "title": "t", "image": media("f.png", false) }
+        ]
+    }));
+    let dm = source.channel("5").unwrap().clone();
+    let html = |embed_images: bool| {
+        let storage = MemoryStorage::default();
+        let settings = Settings { format: Format::Html, embed_images, ..settings(false) };
+        export(&source, &Quiet, &storage, &settings, &dm, &ExportOptions::default(), &mut Marks::default());
+        String::from_utf8(storage.files()[0].1.clone()).unwrap()
+    };
+    let (on, off) = (html(true), html(false));
+    for page in [&on, &off] {
+        assert!(!page.contains("src=\"https://other.example.com"), "loads from somebody else's server");
+        assert!(
+            page.contains("<a href=\"https://other.example.com/2\"")
+                && page.contains("<a href=\"https://other.example.com/4\"")
+        );
+    }
+    assert_eq!(on.matches("src=\"https://images-ext-1.discordapp.net/").count(), 3);
+    assert_eq!(off.matches("src=\"https://images-ext-1.discordapp.net/").count(), 0);
+    assert!(
+        off.contains("<a href=\"https://other.example.com/1\"")
+            && on.contains("<a href=\"https://other.example.com/f.png\"")
+    );
 }
 
 #[test]

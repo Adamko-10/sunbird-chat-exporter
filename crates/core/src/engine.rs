@@ -58,6 +58,10 @@ pub trait AsyncSource: Names {
     fn breathe(&self) -> Option<Later<'_, ()>> {
         None
     }
+    /// Is there hardly any memory left? Asked after every page: reading stops then, and what's there is saved.
+    fn memory_full(&self) -> bool {
+        false
+    }
     /// The messages are in, writing starts: the last chance to load names they mention
     fn load_names<'a>(&'a self, _guild_id: Option<&'a str>) -> Later<'a, ()> {
         at_once(())

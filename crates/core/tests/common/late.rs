@@ -43,11 +43,20 @@ pub struct Late<'a> {
     serial: Cell<u32>,
     /// how often an export asked whether others should have a turn
     pub breaths: Cell<usize>,
+    /// the memory is full after this many pages of messages
+    pub room_for: Cell<usize>,
+    pages: Cell<usize>,
 }
 
 impl<'a> Late<'a> {
     pub fn new(source: &'a dyn Source) -> Self {
-        Self { inner: Waiting(source), serial: Cell::new(0), breaths: Cell::new(0) }
+        Self {
+            inner: Waiting(source),
+            serial: Cell::new(0),
+            breaths: Cell::new(0),
+            room_for: Cell::new(usize::MAX),
+            pages: Cell::new(0),
+        }
     }
 
     fn times(&self) -> u32 {
@@ -89,6 +98,7 @@ impl AsyncSource for Late<'_> {
         before: Option<&'a str>,
         limit: usize,
     ) -> Later<'a, Result<Vec<Message>, SourceError>> {
+        self.pages.set(self.pages.get() + 1);
         late!(self, self.inner.messages(channel_id, before, limit))
     }
     fn open_file<'a>(&'a self, url: &'a str) -> Later<'a, Result<Box<dyn Body + 'a>, SourceError>> {
@@ -100,6 +110,9 @@ impl AsyncSource for Late<'_> {
     fn breathe(&self) -> Option<Later<'_, ()>> {
         self.breaths.set(self.breaths.get() + 1);
         self.breaths.get().is_multiple_of(3).then(|| Box::pin(come_back(1)) as Later<()>)
+    }
+    fn memory_full(&self) -> bool {
+        self.pages.get() >= self.room_for.get()
     }
     fn server_channels<'a>(&'a self, guild_id: &'a str) -> Later<'a, Result<Vec<Channel>, SourceError>> {
         late!(self, self.inner.server_channels(guild_id))

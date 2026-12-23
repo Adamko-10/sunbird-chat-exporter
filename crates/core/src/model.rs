@@ -233,6 +233,15 @@ pub struct Message {
     pub raw: Option<Box<str>>,
 }
 
+/// The messages an export keeps. Each has a place of its own in memory: a growing list of whole messages needs room
+/// for itself twice whenever it moves, and WebAssembly has 4 GB in all.
+#[allow(clippy::vec_box)]
+pub type Messages = Vec<Box<Message>>;
+
+pub fn each(list: &[Box<Message>]) -> impl Iterator<Item = &Message> + Clone {
+    list.iter().map(|m| &**m)
+}
+
 impl Message {
     fn read(raw: &Value) -> Result<Self, serde_json::Error> {
         let mut m = Self::deserialize(raw)?;

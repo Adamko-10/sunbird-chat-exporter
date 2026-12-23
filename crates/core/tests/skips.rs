@@ -303,11 +303,13 @@ impl Progress for Server {
     }
 }
 
-struct Now(i64);
+/// The computer's clock: wrong maybe, but it runs like time does
+struct Now<'a>(&'a Server);
 
-impl Clock for Now {
+impl Clock for Now<'_> {
     fn now_ms(&self) -> i64 {
-        self.0
+        let s = self.0 .0.borrow();
+        s.now + s.skew
     }
     fn offset_seconds(&self, _: i64) -> i32 {
         0
@@ -391,9 +393,9 @@ impl Trial {
         (s.calls, s.cancelled, s.during) = (0, false, during);
         s.notes.clear();
         let channel = s.as_channel(0);
-        let clock = Now(s.now + s.skew);
         let storage = MemoryStorage::default();
         let server = &self.server;
+        let clock = Now(server);
         let exporter =
             Exporter { source: server, progress: server, storage: &storage, clock: &clock, settings: &self.settings };
         match request.resolve(&channel, &self.marks, &exporter) {
@@ -693,6 +695,33 @@ fn a_clock_that_runs_ahead_skips_nothing() {
 }
 
 #[test]
+fn nor_what_is_posted_while_the_export_runs() {
+    for by_channel in [false, true] {
+        let mut t = Trial::new();
+        t.s().by_channel = by_channel;
+        let (quiet, busy) = (t.channel(), t.channel());
+        let thread = t.thread(busy, THREAD);
+        t.say(&[quiet, busy, thread], 3);
+        t.s().skew = 300_000;
+        t.run(all());
+        t.say(&[busy], 1);
+        // the channels are listed, #quiet has nothing new and isn't read; then all get a message, and only that of the
+        // other two is seen
+        let post = move |s: &mut State, n: usize| {
+            if n == 1 {
+                [quiet, busy, thread].into_iter().for_each(|chat| s.say(chat, FOX));
+            }
+        };
+        t.run_while(new_in_all(), Some(Box::new(post)));
+        assert_eq!(t.missing(), 1, "#quiet's message comes next time");
+        t.say(&[busy], 1);
+        t.run(new_in_all());
+        t.assert_all_once();
+        assert!(t.run(new_in_all()).ids.is_empty());
+    }
+}
+
+#[test]
 fn a_files_only_export_counts_once_its_files_are_there() {
     let mut t = Trial::new();
     let c = t.channel();
@@ -872,8 +901,7 @@ fn history(seed: u64, by_channel: bool) -> (usize, usize, String) {
             t.s().active_fails = 403;
         }
         let cancel = if !calm && t.s().rnd.one_in(3) { 1 + t.s().rnd.below(14) } else { 0 };
-        // (with a wrong clock, posts during an export can't be told apart from later ones)
-        let busy_at = if !wrong_clock && t.s().rnd.one_in(3) { 1 + t.s().rnd.below(12) } else { 0 };
+        let busy_at = if t.s().rnd.one_in(3) { 1 + t.s().rnd.below(12) } else { 0 };
         let during = move |s: &mut State, n: usize| {
             s.cancelled |= n == cancel;
             if busy_at > 0 && (busy_at..=busy_at + 2).contains(&n) {

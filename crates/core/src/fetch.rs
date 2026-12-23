@@ -4,11 +4,11 @@
 
 use crate::date_range::DateRange;
 use crate::engine::{breathe, AsyncSource, Later};
-use crate::model::Message;
+use crate::model::{Message, Messages};
 use crate::select::Limits;
 use crate::source::{Progress, SourceError};
 use crate::text::count;
-use crate::time::{cmp_id, ms_to_snowflake, parse_iso, snowflake_to_ms, Clock};
+use crate::time::{cmp_id, local, ms_to_snowflake, parse_iso, snowflake_to_ms, Clock};
 use std::cell::Cell;
 use std::cmp::Ordering;
 use std::collections::HashMap;
@@ -47,6 +47,17 @@ impl FetchError {
     pub fn is_lasting(&self) -> bool {
         matches!(self.kind, Refusal::Forbidden | Refusal::Unsupported)
     }
+
+    /// For the user, when the messages read before this error are saved
+    fn broke_off(&self) -> String {
+        let why = match self.kind {
+            Refusal::NoConnection => "Discord couldn't be reached anymore".to_string(),
+            Refusal::Forbidden => "Discord doesn't let you read this chat anymore".to_string(),
+            Refusal::NotFound => "Discord says this chat doesn't exist anymore".to_string(),
+            _ => format!("Discord didn't give out more messages ({})", self.message.trim_end_matches('.')),
+        };
+        format!("{why}, so this export only has what was read until then.")
+    }
 }
 
 /// What reading found out, besides the messages
@@ -60,8 +71,9 @@ pub struct Reading {
     pub cancelled: bool,
     /// the user was asked where to save and changed their mind
     pub refused: bool,
-    /// stopped because Discord couldn't be reached anymore (only with [`Fetcher::keep_partial`])
-    pub broken_off: bool,
+    /// Why it stopped although nobody wanted that, as a sentence for the user: Discord gave no more messages (only with
+    /// [`Fetcher::keep_partial`]), or the memory is full. Older messages are missing then.
+    pub broken_off: Option<String>,
     /// newest message looked at, for "since last export" (one chat)
     pub newest_id: Option<String>,
     /// the same per channel and thread (whole server)
@@ -79,7 +91,7 @@ pub struct Fetcher<'a> {
     pub clock: &'a dyn Clock,
     /// pause between requests, so Discord isn't asked too often
     pub delay: Duration,
-    /// Discord can't be reached anymore: keep what was read, instead of failing
+    /// Discord gives no more messages (no connection, errors, no permission): keep what was read, instead of failing
     pub keep_partial: bool,
     /// (with `keep_partial`) every try of the last request failed, so the next one gets a single try until one works
     pub lost: Cell<bool>,
@@ -98,7 +110,7 @@ impl Fetcher<'_> {
     }
 
     /// Asks where to save, as soon as there's something to save in these new messages. False = don't export.
-    pub(crate) async fn found(&self, new: &[Message], limits: &Limits, asked: &mut bool) -> bool {
+    pub(crate) async fn found(&self, new: &[Box<Message>], limits: &Limits, asked: &mut bool) -> bool {
         let Some(ask) = self.first_found.as_ref().filter(|_| !*asked) else { return true };
         let Some(first) = new.iter().find(|m| limits.saves(m)) else { return true };
         *asked = true;
@@ -109,6 +121,8 @@ impl Fetcher<'_> {
     pub async fn ask<'f, T>(&self, get: impl Fn() -> Later<'f, Result<T, SourceError>>) -> Result<T, FetchError> {
         let failed = |message: String, kind| Err(FetchError { message, kind });
         let mut reached = false;
+        // what Discord answered last, if it was an error
+        let mut status = None;
         let give_up_early = self.keep_partial && self.lost.get();
         for attempt in 1..=MAX_ATTEMPTS {
             let answer = get().await;
@@ -119,6 +133,10 @@ impl Fetcher<'_> {
             } else if give_up_early {
                 break;
             }
+            status = match &answer {
+                Err(SourceError::Http { status, .. }) => Some(*status),
+                _ => status,
+            };
             let wait_ms = match answer {
                 Ok(answer) => return Ok(answer),
                 Err(SourceError::Forbidden | SourceError::Http { status: 403, .. }) => {
@@ -142,7 +160,17 @@ impl Fetcher<'_> {
         }
         self.lost.set(!reached);
         let kind = if reached { Refusal::Other } else { Refusal::NoConnection };
-        failed("Too many failed attempts, giving up.".into(), kind)
+        let last = status.map(|status| format!(" (HTTP {status})")).unwrap_or_default();
+        failed(format!("Too many failed attempts, giving up{last}."), kind)
+    }
+
+    /// For the user, when the memory is full: everything newer than this message id was read
+    pub(crate) fn memory_full(&self, back_to: Option<&str>) -> String {
+        let day = back_to.and_then(snowflake_to_ms).map(|at| local(self.clock, at));
+        let rest = day.map(|d| format!(" with `to: {}-{:02}-{:02}`", d.year, d.month, d.day)).unwrap_or_default();
+        format!(
+            "This is as much as fits into the memory at once, so older messages are missing. For those, run another export{rest}."
+        )
     }
 
     pub(crate) async fn page(&self, channel_id: &str, before: Option<&str>) -> Result<Vec<Message>, FetchError> {
@@ -166,8 +194,8 @@ impl Fetcher<'_> {
         channel_id: &str,
         range: &DateRange,
         limits: &Limits,
-    ) -> Result<(Vec<Message>, Reading), FetchError> {
-        let mut kept: Vec<Message> = Vec::new();
+    ) -> Result<(Messages, Reading), FetchError> {
+        let mut kept = Messages::new();
         let mut reading = Reading::default();
         let mut before = self.start_before(range);
         let min_id = limits.min_id.clone().or_else(|| range.after.map(ms_to_snowflake));
@@ -188,8 +216,8 @@ impl Fetcher<'_> {
                     reading.cancelled = true;
                     break;
                 }
-                Err(e) if self.keep_partial && e.kind == Refusal::NoConnection && !kept.is_empty() => {
-                    reading.broken_off = true;
+                Err(e) if self.keep_partial && !kept.is_empty() => {
+                    reading.broken_off = Some(e.broke_off());
                     break;
                 }
                 Err(e) => return Err(e),
@@ -214,7 +242,7 @@ impl Fetcher<'_> {
                     if !limits.keep_raw {
                         m.raw = None;
                     }
-                    kept.push(m);
+                    kept.push(Box::new(m));
                 }
             }
             if !self.found(&kept[had..], limits, &mut asked).await {
@@ -231,6 +259,10 @@ impl Fetcher<'_> {
                 format!("Read {} messages", count(kept.len()))
             };
             self.progress.update(fraction, &text);
+            if more && kept.len() < max && self.source.memory_full() {
+                reading.broken_off = Some(self.memory_full(before.as_deref()));
+                break;
+            }
             if more {
                 self.pause().await;
             }

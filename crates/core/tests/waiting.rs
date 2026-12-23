@@ -18,7 +18,7 @@ use chat_exporter_core::source::{Names, Progress, Quiet, Source, SourceError, Th
 use chat_exporter_core::storage::MemoryStorage;
 use chat_exporter_core::zip_writer::{crc32, AsyncZipWriter, DEFAULT_LIMITS};
 use common::late::{wait_for, AddOnly, Late};
-use common::{Berlin, NOW};
+use common::{world, Berlin, NOW};
 use serde_json::{json, Value};
 use std::cell::{Cell, RefCell};
 use std::io::{self, Read};
@@ -182,6 +182,20 @@ fn a_piece_that_did_not_come_is_asked_for_again_without_starting_over() {
     assert_eq!(contents(&files[1].1)[1], (BIG.into(), true));
     // each file's pieces and its end, and the three failures
     assert_eq!(source.asked.get(), 2 + (6 + 3) + 2 + 1);
+}
+
+#[test]
+fn a_piece_that_never_comes_is_asked_for_four_times_and_the_file_not_again_from_the_start() {
+    let source = pieces(99, true);
+    let (done, files) = export_files(&source);
+    assert!(done.text.contains("Saved 3 of 4 files") && done.files_missing, "{}", done.text);
+    // two pieces of big.bin came, the third one failed four times
+    assert_eq!(source.asked.get(), 2 + (2 + 4) + 2 + 1);
+    let zip = &files[1].1;
+    let started = zip.windows(16).filter(|w| *w == &BIG.as_bytes()[..16]).count();
+    assert_eq!(started, 1, "what came is in the zip once");
+    let list = &contents(zip)[3].0;
+    assert!(list.contains("big.bin") && list.contains("network problem: gone (tried 4 times)"), "{list}");
 }
 
 #[test]
@@ -350,10 +364,12 @@ fn where_to_save_is_asked_as_soon_as_there_is_something_to_save() {
     assert_eq!((asked.len(), files), (0, 0), "{}", done.text);
 }
 
-// ---------- the connection stays away ----------
+// ---------- the messages stop coming ----------
 struct Unplugged<'a> {
     inner: &'a MemorySource,
     after: usize,
+    /// what the first, second... failing try says
+    says: fn(usize) -> SourceError,
     tries: Cell<usize>,
 }
 
@@ -363,7 +379,7 @@ impl Source for Unplugged<'_> {
     fn messages(&self, channel_id: &str, before: Option<&str>, limit: usize) -> Result<Vec<Message>, SourceError> {
         self.tries.set(self.tries.get() + 1);
         if self.tries.get() > self.after {
-            return Err(SourceError::Network("no network".into()));
+            return Err((self.says)(self.tries.get() - self.after));
         }
         self.inner.messages(channel_id, before, limit)
     }
@@ -382,12 +398,20 @@ impl Progress for Notes {
     }
 }
 
+fn no_network(_: usize) -> SourceError {
+    SourceError::Network("no network".into())
+}
+
+fn status(status: u16) -> SourceError {
+    SourceError::Http { status, message: "no reason given".into() }
+}
+
 #[test]
-fn what_was_read_is_kept_when_the_connection_stays_away() {
+fn what_was_read_is_kept_whatever_ends_it() {
     let inner = long_dm(450, 0);
     let dm = inner.channel("5").unwrap().clone();
-    let run = |keep_partial: bool, after: usize| {
-        let source = Unplugged { inner: &inner, after, tries: Cell::new(0) };
+    let run_with = |keep_partial: bool, after: usize, says: fn(usize) -> SourceError| {
+        let source = Unplugged { inner: &inner, after, says, tries: Cell::new(0) };
         let (storage, notes, mut marks) = (MemoryStorage::default(), Notes::default(), Marks::default());
         let settings = Settings { keep_partial, ..Settings::default() };
         let clock = Berlin(NOW);
@@ -397,6 +421,7 @@ fn what_was_read_is_kept_when_the_connection_stays_away() {
         assert!(marks.0.is_empty(), "never remembered as finished");
         (done, notes.0.take(), source.tries.get())
     };
+    let run = |keep_partial, after| run_with(keep_partial, after, no_network);
     let (done, _, _) = run(false, 2);
     assert!(!done.ok && done.saved.is_none(), "as the original does");
     let (done, notes, tries) = run(true, 2);
@@ -405,6 +430,74 @@ fn what_was_read_is_kept_when_the_connection_stays_away() {
     assert!(notes.contains("doesn't count as your last export"), "{notes}");
     let (done, _, _) = run(true, 0);
     assert!(!done.ok && done.saved.is_none(), "nothing was read, so nothing is saved");
+
+    let cases: [(fn(usize) -> SourceError, usize, &str); 4] = [
+        (|_| status(503), 20, "didn't give out more messages (Too many failed attempts, giving up (HTTP 503))"),
+        // one answer, then the connection is gone too
+        (|n| if n == 1 { status(502) } else { no_network(n) }, 20, "(HTTP 502)"),
+        (|_| SourceError::Forbidden, 1, "doesn't let you read this chat anymore"),
+        (|_| status(404), 1, "this chat doesn't exist anymore"),
+    ];
+    for (says, tries, why) in cases {
+        let (done, notes, asked) = run_with(true, 2, says);
+        assert_eq!((done.text.as_str(), done.cut_short, asked), ("Saved 200 messages", true, 2 + tries), "{why}");
+        assert!(notes.contains(why) && notes.contains("only has what was read until then"), "{why}: {notes}");
+        assert!(notes.contains("doesn't count as your last export"), "{notes}");
+        let (done, _, _) = run_with(false, 2, says);
+        assert!(!done.ok && done.saved.is_none(), "{why}: as the original does");
+    }
+}
+
+// ---------- the memory is full ----------
+#[test]
+fn a_full_memory_ends_the_reading_and_what_is_there_is_saved() {
+    let source = long_dm(450, 0);
+    let dm = source.channel("5").unwrap().clone();
+    let run = |room_for: usize| {
+        let (storage, notes, mut marks) = (MemoryStorage::default(), Notes::default(), Marks::default());
+        let (late, clock, settings) = (Late::new(&source), Berlin(NOW), Settings::default());
+        late.room_for.set(room_for);
+        let add_only = AddOnly(&storage);
+        let exporter =
+            AsyncExporter { source: &late, progress: &notes, storage: &add_only, clock: &clock, settings: &settings };
+        let done = wait_for(exporter.chat(&dm, &ExportOptions::default(), &mut marks));
+        (done, notes.0.take(), marks.0.len())
+    };
+    let (done, notes, remembered) = run(2);
+    assert_eq!((done.text.as_str(), done.cut_short, remembered), ("Saved 200 messages", true, 0));
+    // (the ids in this test are from Discord's very first day)
+    assert!(notes.contains("as much as fits into the memory") && notes.contains("`to: 2015-01-01`"), "{notes}");
+    // full with the last page: nothing is missing
+    let (done, notes, remembered) = run(5);
+    assert_eq!((done.text.as_str(), done.cut_short, remembered), ("Saved 450 messages", false, 1), "{notes}");
+}
+
+#[test]
+fn a_full_memory_ends_a_whole_server_too_and_keeps_the_newest() {
+    let (raw, source) = world();
+    let run = |room_for: usize| {
+        let (storage, notes, mut marks) = (MemoryStorage::default(), Notes::default(), Marks::default());
+        let (late, clock) = (Late::new(&source), Berlin(NOW));
+        let settings = Settings { save_files: false, format: Format::Json, ..Settings::default() };
+        late.room_for.set(room_for);
+        let add_only = AddOnly(&storage);
+        let exporter =
+            AsyncExporter { source: &late, progress: &notes, storage: &add_only, clock: &clock, settings: &settings };
+        let guild = raw["guild"]["id"].as_str().unwrap();
+        let done = wait_for(exporter.server(guild, &ExportOptions::default(), &mut marks));
+        let export: Value = serde_json::from_slice(&storage.files()[0].1).unwrap();
+        let channels = export["channels"].as_array().unwrap().iter();
+        let messages = channels.flat_map(|c| c["messages"].as_array().unwrap());
+        let mut ids: Vec<u64> = messages.map(|m| m["id"].as_str().unwrap().parse().unwrap()).collect();
+        ids.sort_unstable();
+        (done, notes.0.take(), marks.0.len(), ids)
+    };
+    let (_, _, remembered, all) = run(usize::MAX);
+    assert_eq!(remembered, 1);
+    let (done, notes, remembered, some) = run(2);
+    assert!(done.cut_short && remembered == 0 && notes.contains("as much as fits into the memory"), "{notes}");
+    assert!(!some.is_empty() && some.len() < all.len());
+    assert_eq!(some, all[all.len() - some.len()..], "the newest ones of all channels, without a gap");
 }
 
 #[test]

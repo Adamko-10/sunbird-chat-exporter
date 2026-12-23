@@ -94,8 +94,9 @@ fn first_difference(got: &[u8], want: &[u8]) -> String {
 }
 
 /// The links in HTML that differ from the original on purpose (PORT-MAP.md, 3 and 4): what the original writes, and
-/// what's right. Everything else in the HTML files has to be the same.
-const CORRECTED_LINKS: [(&str, &str); 4] = [
+/// what's right. The last two are pictures and videos on other people's servers, which are never loaded (16). Everything
+/// else in the HTML files has to be the same.
+const CORRECTED_LINKS: [(&str, &str); 6] = [
     // <https://...>: the > isn't part of it
     (
         r#"&lt;<a href="https://example.net/x?y=1&amp;z=2&gt;" target="_blank">https://example.net/x?y=1&amp;z=2&gt;</a>"#,
@@ -114,6 +115,14 @@ const CORRECTED_LINKS: [(&str, &str); 4] = [
     (
         r#"<a href="https://example.org/wiki/Foo_(bar))" target="_blank">https://example.org/wiki/Foo_(bar))</a>"#,
         r#"<a href="https://example.org/wiki/Foo_(bar)" target="_blank">https://example.org/wiki/Foo_(bar)</a>)"#,
+    ),
+    (
+        r#"<div class="att"><img loading="lazy" src="https://img.example.com/i.png"></div>"#,
+        r#"<div class="att"><a href="https://img.example.com/i.png" target="_blank">https://img.example.com/i.png</a></div>"#,
+    ),
+    (
+        r#"<div class="att"><video autoplay loop muted src="https://gif.example.com/v.mp4"></video></div>"#,
+        r#"<div class="att"><a href="https://gif.example.com/v" target="_blank">https://gif.example.com/v</a></div>"#,
     ),
 ];
 

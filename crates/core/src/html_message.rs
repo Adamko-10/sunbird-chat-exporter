@@ -72,14 +72,33 @@ fn attachment(out: Out, a: &Attachment, info: &ExportInfo, look: &Look) -> io::R
     }
 }
 
+/// Where to load an embed's picture or video from. None when pictures aren't wanted, and when only the original address
+/// is known: that's somebody else's server, and it would learn who opens the page and when.
+fn discords_copy<'m>(media: &'m Media, look: &Look) -> Option<&'m str> {
+    filled(&media.proxy_url).filter(|_| look.embed_images)
+}
+
+/// For a picture or video that isn't shown
+fn media_link(out: Out, e: &Embed, media: &Media) -> io::Result<()> {
+    let url = esc(filled(&e.url).or(filled(&media.url)).unwrap_or(""));
+    write!(out, "<div class=\"att\"><a href=\"{url}\" target=\"_blank\">{url}</a></div>")
+}
+
 fn embed(out: Out, e: &Embed, m: &Message, guild_id: Option<&str>, look: &Look) -> io::Result<()> {
-    let src = |media: &Media| esc(media.best_url());
     match (e.kind.as_deref(), &e.thumbnail, &e.video) {
         (Some("image"), Some(picture), _) => {
-            return write!(out, "<div class=\"att\"><img loading=\"lazy\" src=\"{}\"></div>", src(picture));
+            return match discords_copy(picture, look) {
+                Some(src) => write!(out, "<div class=\"att\"><img loading=\"lazy\" src=\"{}\"></div>", esc(src)),
+                None => media_link(out, e, picture),
+            };
         }
         (Some("gifv"), _, Some(video)) => {
-            return write!(out, "<div class=\"att\"><video autoplay loop muted src=\"{}\"></video></div>", src(video));
+            return match discords_copy(video, look) {
+                Some(src) => {
+                    write!(out, "<div class=\"att\"><video autoplay loop muted src=\"{}\"></video></div>", esc(src))
+                }
+                None => media_link(out, e, video),
+            };
         }
         _ => {}
     }
@@ -104,7 +123,13 @@ fn embed(out: Out, e: &Embed, m: &Message, guild_id: Option<&str>, look: &Look) 
         write!(out, "<div class=\"ef\"><b>{}</b>{value}</div>", esc(f.name.as_deref().unwrap_or("")))?;
     }
     if let Some(picture) = e.image.as_ref().or(e.thumbnail.as_ref()).filter(|_| look.embed_images) {
-        write!(out, "<img loading=\"lazy\" src=\"{}\">", src(picture))?;
+        match discords_copy(picture, look) {
+            Some(src) => write!(out, "<img loading=\"lazy\" src=\"{}\">", esc(src))?,
+            None => {
+                let url = esc(picture.url.as_deref().unwrap_or(""));
+                write!(out, "<div class=\"ed\"><a href=\"{url}\" target=\"_blank\">{url}</a></div>")?;
+            }
+        }
     }
     if let Some(text) = e.footer.as_ref().and_then(|f| filled(&f.text)) {
         write!(out, "<div class=\"sub\">{}</div>", esc(text))?;

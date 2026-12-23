@@ -8,7 +8,6 @@ use crate::date_range::DateRange;
 use crate::fetch::Reading;
 use crate::fetch_server::{MESSAGE_KINDS, THREAD_PARENT_KINDS};
 use crate::marks::{ExportMark, Points, ALL_THREADS};
-use crate::model::LastMessage;
 use crate::time::{cmp_id, ms_to_snowflake, prev_id};
 use std::cmp::Ordering;
 use std::collections::HashSet;
@@ -21,25 +20,20 @@ fn is_newer(id: &str, than: &str) -> bool {
 
 /// The place an export covered up to. Everything that existed when it started was looked at (channels are read one
 /// after another, so a single "newest message" could skip a quiet channel's later ones).
-fn covered_up_to(
-    reading: &Reading,
-    summary: &Summary,
-    range: &DateRange,
-    prior: Option<&ExportMark>,
-    started_at: i64,
-) -> String {
+fn covered_up_to(summary: &Summary, range: &DateRange, prior: Option<&ExportMark>, started_at: i64) -> String {
     let until = range.before.map_or(started_at, |b| b.min(started_at));
     let by_clock = prev_id(&ms_to_snowflake(until));
-    // not past the newest message there is, or a computer clock that runs ahead would skip the ones posted right after this
-    let last_ids = summary.searched.iter().filter_map(|t| match &t.last_message {
-        LastMessage::Id(id) => Some(id.as_str()),
-        _ => None,
-    });
-    let seen = reading.newest_by_target.values().map(String::as_str).chain(last_ids);
-    let newest_seen =
-        seen.chain(prior.map(|p| p.up_to_id.as_str())).max_by(|a, b| cmp_id(a, b)).unwrap_or(FROM_THE_START);
-    if is_newer(&by_clock, newest_seen) {
-        newest_seen.to_string()
+    // Not past what was there when it started, or a computer clock that runs ahead would skip messages: the ones posted
+    // right after this, and the ones that came into a channel this export was already done with. What was read beyond
+    // this point is remembered channel by channel.
+    let earlier = prior.map(|p| p.up_to_id.as_str());
+    let was_there = earlier
+        .into_iter()
+        .chain(summary.there_at_start.as_deref())
+        .max_by(|a, b| cmp_id(a, b))
+        .unwrap_or(FROM_THE_START);
+    if is_newer(&by_clock, was_there) {
+        was_there.to_string()
     } else {
         by_clock
     }
@@ -55,7 +49,7 @@ pub fn server_mark(
     is_since: bool,
     started_at: i64,
 ) -> ExportMark {
-    let up_to_id = covered_up_to(reading, summary, range, prior, started_at);
+    let up_to_id = covered_up_to(summary, range, prior, started_at);
     // read later than that, with newer messages already in this export
     let mut channels: Points = reading
         .newest_by_target

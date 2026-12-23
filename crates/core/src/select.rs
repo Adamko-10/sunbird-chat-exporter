@@ -157,6 +157,10 @@ pub(crate) async fn in_posted_order<'m>(groups: &[Group<'m>], source: &dyn Async
 // ---------- the files for the zip ----------
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PlannedFile {
+    /// the file's own id, and the message it's in: for a new link, when this one has run out
+    pub id: String,
+    pub message_id: String,
+    pub channel_id: String,
     pub url: String,
     /// its name inside the zip
     pub name: String,
@@ -211,7 +215,17 @@ pub async fn plan_files(
             let name = unique_zip_name(&zip_name_for(clock, at, &author, &original), &mut taken);
             plan.saved_as.insert(a.id.clone(), name.clone());
             seen.insert(same, name.clone());
-            plan.files.push(PlannedFile { url: url.clone(), name, original, size: a.size, at, author });
+            plan.files.push(PlannedFile {
+                id: a.id.clone(),
+                message_id: m.id.clone(),
+                channel_id: m.channel_id.clone(),
+                url: url.clone(),
+                name,
+                original,
+                size: a.size,
+                at,
+                author,
+            });
         }
         breathe(source).await;
     }

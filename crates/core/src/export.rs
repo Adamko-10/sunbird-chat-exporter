@@ -10,7 +10,7 @@ use crate::fetch::{Fetcher, FirstFound, Reading, Refusal};
 use crate::file_types::FileTypes;
 use crate::json::{self, List};
 use crate::marks::{guild_scope, mark_key, ExportMark, Marks, Since};
-use crate::model::{Channel, Message};
+use crate::model::{each, Channel, Message, Messages};
 use crate::names::{clean_export_name, safe_file_name};
 use crate::select::{files_summary, in_posted_order, plan_files, Limits, Links, Plan};
 use crate::server_mark::server_mark;
@@ -74,8 +74,8 @@ pub struct Settings {
     pub system_locale: Locale,
     pub discord_locale: Locale,
     pub zip_limits: ZipLimits,
-    /// Discord can't be reached anymore while a chat is read: save what's there (it isn't remembered as finished)
-    /// instead of throwing it away, as the original does
+    /// Discord gives no more messages while a chat is read (no connection, only errors, no permission anymore): save
+    /// what's there (it isn't remembered as finished) instead of throwing it away, as the original does
     pub keep_partial: bool,
 }
 
@@ -154,8 +154,12 @@ pub struct Outcome {
     pub files_wanted: usize,
     /// channels and threads that failed while reading (not the ones that can't be opened)
     pub unread: usize,
-    /// the user stopped it, or Discord couldn't be reached anymore: the messages aren't complete
+    /// channels with threads that couldn't all be listed (a list for the whole server counts as one)
+    pub unlisted: usize,
+    /// the user stopped it, Discord gave no more messages, or the memory was full: the messages aren't complete
     pub cut_short: bool,
+    /// files aren't in the zip that could be another time (not the ones that are gone from Discord)
+    pub files_missing: bool,
 }
 
 impl Outcome {
@@ -211,7 +215,6 @@ enum Content<'b> {
 
 const CANCELLED_EMPTY: &str = "Export cancelled before any messages were found, nothing was saved.";
 const REFUSED: &str = "Export cancelled, nothing was saved.";
-const BROKEN_OFF: &str = "Discord couldn't be reached anymore, so this export only has what was read until then.";
 
 fn in_range_text(range: &DateRange) -> &'static str {
     if range.after.is_some() || range.before.is_some() {
@@ -443,12 +446,14 @@ impl<'a> AsyncExporter<'a> {
             }
             let (source, progress, storage) = (self.source, self.progress, self.storage);
             let (look, limits) = (self.look(), self.settings.zip_limits);
-            let done = Downloader { source, progress, storage, look, limits }.run(plan, name).await;
+            let delay = self.settings.delay;
+            let done = Downloader { source, progress, storage, look, limits, delay }.run(plan, name).await;
             self.progress.note(&done.text);
             files_missing = done.missing;
             let text = done.text.replace('`', "");
             outcome = Outcome { text, ok: done.ok, zips: done.zips, files_saved: done.saved, ..outcome };
         }
+        outcome.files_missing = files_missing;
         Ok((outcome, files_missing))
     }
 
@@ -512,9 +517,9 @@ impl<'a> AsyncExporter<'a> {
         files_missing: bool,
         mark: Option<ExportMark>,
     ) -> bool {
-        let whole = !reading.cancelled && !reading.broken_off;
+        let whole = !reading.cancelled && reading.broken_off.is_none();
         if !(whole && (opts.kind() == ExportKind::Messages || !files_missing)) {
-            self.progress.note(&self.incomplete_note(marks, scope, opts, reading.broken_off));
+            self.progress.note(&self.incomplete_note(marks, scope, opts, reading.broken_off.is_some()));
             return false;
         }
         let key = mark_key(scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref());
@@ -540,21 +545,24 @@ impl<'a> AsyncExporter<'a> {
             return self.nothing(REFUSED.into(), &[], false).not_ok();
         }
         if let Some(author) = &mut opts.author {
-            author.learn_names(self.source, all.iter()).await;
+            author.learn_names(self.source, each(&all)).await;
         }
-        let kept: Vec<&Message> = all.iter().collect();
+        let kept: Vec<&Message> = each(&all).collect();
         let mut messages = kept.clone();
         if opts.links {
             messages.retain(|m| !m.links.is_empty());
         }
         if messages.is_empty() {
-            return self.nothing(self.nothing_in_chat(&opts, &reading), &[], reading.cancelled);
+            let nothing = self.nothing(self.nothing_in_chat(&opts, &reading), &[], reading.cancelled);
+            let Some(why) = &reading.broken_off else { return nothing };
+            self.progress.note(why); // there could be something in the part that wasn't read
+            return Outcome { ok: false, cut_short: true, ..nothing };
         }
         if reading.hit_cap {
             self.progress.note(&self.cap_note(kept.len(), &limits));
         }
-        if reading.broken_off {
-            self.progress.note(BROKEN_OFF);
+        if let Some(why) = &reading.broken_off {
+            self.progress.note(why);
         }
 
         let new = opts.since.is_some();
@@ -575,7 +583,7 @@ impl<'a> AsyncExporter<'a> {
             Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
-        outcome.cut_short = reading.cancelled || reading.broken_off;
+        outcome.cut_short = reading.cancelled || reading.broken_off.is_some();
         // the next "since last export" carries on right after the newest message looked at
         let mark = reading.newest_id.clone().map(|up_to_id| ExportMark {
             up_to_id,
@@ -592,7 +600,7 @@ impl<'a> AsyncExporter<'a> {
     }
 
     /// Giving back the memory of a million messages takes a while too
-    async fn let_go(&self, messages: Vec<Message>) {
+    async fn let_go(&self, messages: Messages) {
         for m in messages {
             drop(m);
             breathe(self.source).await;
@@ -650,23 +658,41 @@ impl<'a> AsyncExporter<'a> {
             return self.nothing(REFUSED.into(), &[], false).not_ok();
         }
         if let Some(author) = &mut opts.author {
-            author.learn_names(self.source, kept.iter().flat_map(|g| &g.messages)).await;
+            author.learn_names(self.source, kept.iter().flat_map(|g| each(&g.messages))).await;
         }
-        let all_kept: Vec<&Message> = kept.iter().flat_map(|g| &g.messages).collect();
+        let all_kept: Vec<&Message> = kept.iter().flat_map(|g| each(&g.messages)).collect();
         let wanted = |m: &&Message| !opts.links || !m.links.is_empty();
         let groups: Vec<Group> = kept
             .iter()
-            .map(|g| Group { target: &g.target, messages: g.messages.iter().filter(wanted).collect() })
+            .map(|g| Group { target: &g.target, messages: each(&g.messages).filter(wanted).collect() })
             .filter(|g| !g.messages.is_empty())
             .collect();
         summary.kept = limits.kept_kind();
         summary.capped = reading.hit_cap.then_some(all_kept.len());
         let notes = summary.skipped_lines();
         if groups.is_empty() {
-            return self.nothing(self.nothing_in_server(&opts, &reading, &summary), &notes, reading.cancelled);
+            let nothing = self.nothing(self.nothing_in_server(&opts, &reading, &summary), &notes, reading.cancelled);
+            if let Some(why) = &reading.broken_off {
+                self.progress.note(why);
+            }
+            if reading.cancelled {
+                return nothing;
+            }
+            // "nothing" is only an answer for what was looked at
+            let (unread, unlisted, cut_short) = left_out(&reading, &summary);
+            return Outcome {
+                ok: nothing.ok && unread + unlisted == 0 && !cut_short,
+                unread,
+                unlisted,
+                cut_short,
+                ..nothing
+            };
         }
 
         self.progress.note(&self.searched_note(&opts, &summary, groups.len(), &notes));
+        if let Some(why) = &reading.broken_off {
+            self.progress.note(why);
+        }
         let messages: Vec<&Message> = groups.iter().flat_map(|g| g.messages.iter().copied()).collect();
         let new = opts.since.is_some();
         let channels = format!("from {}", plural(groups.len(), "channel"));
@@ -690,8 +716,7 @@ impl<'a> AsyncExporter<'a> {
             Ok(saved) => saved,
             Err(e) => return self.failed(&e.to_string()),
         };
-
-        (outcome.cut_short, outcome.unread) = (reading.cancelled, summary.failed.len());
+        (outcome.unread, outcome.unlisted, outcome.cut_short) = left_out(&reading, &summary);
 
         let scope = guild_scope(guild_id);
         let own_key = mark_key(&scope, opts.author.as_ref(), opts.kind(), opts.file_types.as_ref());
@@ -753,6 +778,12 @@ impl<'a> AsyncExporter<'a> {
         let first = format!("Searched {searched} channels and threads, {found} had {new}{things}{from}{when}.");
         std::iter::once(&first).chain(notes).map(String::as_str).collect::<Vec<_>>().join(" ")
     }
+}
+
+/// What a whole-server export doesn't have: how many channels couldn't be read, how many had threads that couldn't be
+/// listed, and whether older messages are missing
+fn left_out(reading: &Reading, summary: &Summary) -> (usize, usize, bool) {
+    (summary.failed.len(), summary.unlisted.len(), reading.cancelled || reading.broken_off.is_some())
 }
 
 fn list_of(kind: ExportKind) -> List {
