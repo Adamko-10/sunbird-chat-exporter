@@ -281,7 +281,8 @@ fn a_link_that_has_run_out_is_not_taken_for_a_deleted_file() {
         let dm = Channel { id: "5".into(), kind: 1, ..Channel::default() };
         let only_files = ExportOptions { only_files: true, ..ExportOptions::default() };
         let done = exporter.chat(&dm, &only_files, &mut marks);
-        (done, source.asked.get(), source.opened.borrow().len(), marks.0.len())
+        let opened = source.opened.borrow().len();
+        (done, source.asked.get(), opened, marks.0.len())
     };
     // a new link, and the file is there
     let (done, asked, opened, remembered) = run(Ok(true));
