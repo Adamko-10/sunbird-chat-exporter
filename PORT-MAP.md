@@ -102,7 +102,10 @@ are still in it.
 | 12 | index.tsx:864 with 886 | `__` in a server emoji's name puts `<u>` into its hover text (run). | same |
 | 13 | index.tsx:762 | "Stopped at N" can be shown although nothing was cut off, when the limit is reached exactly and the other channels only have too-old messages (read, not run). | same |
 | 14 | index.tsx:1907, 1921 | The export is written before the downloads, so files that then fail still say "saved as" (run). The list in the zip names them. | same |
-| 15 | index.tsx:388, 2070 | If the connection stays away for 20 tries while one chat is read, everything read so far is thrown away (read, not run). | same, unless the client sets `keep_partial`: then it's saved, but not remembered as finished. The Sunbird plugin does |
+| 15 | index.tsx:388, 2070 | If the connection stays away for 20 tries while one chat is read, everything read so far is thrown away (read, not run). | same, unless the client sets `keep_partial`: then it's saved, but not remembered as finished, also after errors or a lost permission. The Sunbird plugin does |
+
+| 16 | index.tsx:1081, 1085, 1095 | HTML loads embedded pictures and GIFs from the server they came from when Discord sent no copy of its own, which then learns who opens the page and when; and it does so with "Embed images" off too (run). | **fixed** here only: only Discord's copy is loaded, else there is a link |
+| 17 | native.ts: `zipAddUrl` | Links to files run out after about a day and then answer like deleted files. An `only_files` export that takes longer is remembered as complete, and the files never come again (read, not run). | **fixed** here only: the message is asked for a new link |
 
 Not a bug: when a quiet thread is caught up on, "Searched 2 channels" doesn't count it if it turns out to have nothing new.
 Other quiet threads aren't counted either. The port does the same.
@@ -111,7 +114,8 @@ Known limits of `since_last`, the same in both:
 
 - If Discord never gives the list of active threads, an active thread the client hasn't loaded only comes once it is archived
   or loaded.
-- If the computer's clock runs ahead, a message posted during a long export can still be missed.
+- (Only in the plugin.) If the computer's clock runs ahead, a message posted during a long export can still be missed. Here
+  the mark never goes past what was there when the channels were listed (`Summary::there_at_start`).
 - A private thread that was archived before any export saw it stays left out.
 - Exports with dates, or cut short by "Max messages", count as the last export; what they left out doesn't come later.
 - If a file keeps failing with a server error, a files-only export never counts, and `since_last` repeats from the same point.

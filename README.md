@@ -40,6 +40,9 @@ lists the bugs found in it.
 
 ## What was checked
 
+> **Changed since then, on 2026-12-23, without compiling:** the fixes after two reviews, and 15 new tests for them. They still
+> have to be built and run.
+
 With Rust 1.100 on Windows, 2026-12-22:
 
 - `cargo test`: 55 tests pass. `cargo clippy --all-targets -- -D warnings` is clean.
@@ -52,8 +55,8 @@ With Rust 1.100 on Windows, 2026-12-22:
 runs in Node with pretend Vencord, Discord and Electron parts around it, on an invented server with invented people:
 
 - 67 whole exports (`/exportchat` with all kinds of options): same notes, same 76 files byte for byte, zips included,
-  and the same remembered "last export". The only exception: four links in the HTML files, corrected on purpose. The
-  test has them as a list (`CORRECTED_LINKS`).
+  and the same remembered "last export". The only exception: four links and two embedded pictures in the HTML files,
+  corrected on purpose. The test has them as a list (`CORRECTED_LINKS`).
 - 2,524 texts through the formatting (480 of them with links corrected on purpose, see below), 1,750 typed dates,
   707 texts with links, 716 file names, and zips split into parts
 
@@ -91,8 +94,13 @@ downloads, full drives, links to other sites. The 2 GB limit was tested with sma
 - Long file names are the same in the export and in the zip.
 - Dates are written in American or British English only. The original follows the system's language.
 - Two kinds of nonsense input get an explanation instead of an error (PORT-MAP.md, 6 and 7).
-- When Discord can't be reached anymore, a client can choose to save what was read so far (`Settings::keep_partial`). It
-  isn't remembered as finished. Without it, everything read is thrown away, as in the original.
+- When Discord gives no more messages (no connection, only errors, no access anymore), a client can choose to save what was
+  read so far (`Settings::keep_partial`). It isn't remembered as finished. Without it, everything read is thrown away, as in
+  the original.
+- Embedded pictures and videos in HTML are only loaded from Discord's copy, and not at all with "Embed images" off. The
+  original also loads them from the servers they came from.
+- A link to a file that has run out isn't taken for a deleted file: the message is asked for a new one.
+- When nothing can be reached during the downloads, the export waits once for about 6 minutes and then stops them.
 
 ## Not there yet
 
