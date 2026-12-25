@@ -1,10 +1,11 @@
 # ChatExporter for Sunbird
 
 Saves a whole Discord chat, or every channel of a server, to a file, with a `.zip` of the pictures, videos and files people sent.
-It's the plugin [ChatExporter](https://github.com/Adamko-10/vencord-chat-exporter), made new for **Sunbird**, a mod for Discord's new desktop app.
+A new plugin for **Sunbird**, a mod for Discord's new desktop app.
 
-> **Not tried in Discord yet.** It was tested in Sunbird's own plugin engine with a made-up Discord, never with the real one.
-> What that leaves open is listed under [What hasn't been tried](#what-hasnt-been-tried). Try a small chat first.
+> **New, and barely tried.** In the real Discord it has exported one chat so far (about 37,000 lines and 300 files, 2026-12-24). Everything else, whole servers
+> above all, was only tested in Sunbird's own plugin engine with a made-up Discord. What that leaves open is listed under
+> [What hasn't been tried](#what-hasnt-been-tried). Try a small chat first.
 
 > **Against Discord's rules.** Client mods, and reading chats automatically with your account, are against Discord's Terms of Service.
 > The plugin only reads what you can see anyway, slowly and one request at a time. Using it is still at your own risk.
@@ -119,13 +120,13 @@ and so does what `since_last` remembers: the names of exported chats and people,
 
 ## What hasn't been tried
 
-Only the real Discord can show these:
+One export of a direct message worked in the real Discord: the menu row, the panel and the zip were fine. Still open:
 
 - whether Discord gives normal accounts its list of **active threads** channel by channel. If not, the panel says so at the end, and active threads are
   missing from exports of a whole server (`/exportchat` inside the thread still works).
 - whether Discord tells **which channels you can read**. If not, each one is just tried.
 - whether its file servers hand out **files in pieces**. If not, files over 64 MB are left out and listed.
-- how the panel, the menus and the windows **look**, and whether everything is where Discord's new app expects it
+- **servers, groups, threads and forums**, and most of the options, in the real app
 - what happens when the **memory really is full** in Discord. The test for it (`bash build.sh full-memory`) needs 5 GB of free memory.
 - how it gets along with an update of Discord or Sunbird. Sunbird is young and changes every week.
 - Mac and Linux. (It should work there, but was only built and run on Windows.)
